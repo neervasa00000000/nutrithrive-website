@@ -30,7 +30,7 @@ const SITE = path.join(ROOT, "site");
 const OUT = __dirname;
 const ASSET_VERSION = "20261119-price-40";
 const FONT_ASSET_VERSION = "20260831-7";
-const PAYMENT_ASSET_VERSION = "20261122-paypal-fix";
+const PAYMENT_ASSET_VERSION = "20261130-checkout-loading";
 const THANK_YOU_ASSET_VERSION = "20261121-meta-1";
 const CSS_ASSET_VERSION = "20261119-shopping-2";
 const CART_CSS_ASSET_VERSION = "20261023-engagement-1";
@@ -2730,14 +2730,7 @@ function pdpPage(slug, d) {
       },
     }));
   }
-  if (slug === "moringa-powder") {
-    productSchema.aggregateRating = {
-      "@type": "AggregateRating",
-      ratingValue: "4.9",
-      reviewCount: "12",
-      bestRating: "5",
-    };
-  }
+  // Google Business Profile ratings describe the business, not these product variants.
   verifyProductOfferSchema(productSchema, canonicalPath);
   const crumbTrail = [
     { name: "Home", item: `${LIVE}/` },
@@ -4880,15 +4873,10 @@ function articlePage(meta, prose, allArticles, liveSeo = null) {
           </nav>`
     : "";
   const earlyLinks = relatedArticles.slice(0, 2).map((article) => `<a href="${r.article(article.slug)}" data-funnel-event="article_context_link_click" data-article="${esc(meta.slug)}">${esc(relatedLabel(article))}</a>`).join(" · ");
-  const powderAnchors = `<a href="/products/moringa-powder/">moringa powder $11</a> · <a href="/products/moringa-powder/">Shop moringa powder</a>`;
   const nextStep = firstScreen
     ? (meta.slug === "diwali-hampers-australia"
         ? `<p class="article-next-step"><a href="/products/christmas-gift-box/" data-funnel-event="article_early_product_click" data-article="${esc(meta.slug)}" data-product="diwali-gift-box">Shop Christmas gift box</a></p>`
-        : meta.slug === "moringa-chemist-warehouse-vs-nutrithrive-quality-test-2025"
-        ? `<p class="article-next-step"><a href="/products/moringa-powder/">Try a 100g pouch, $11</a>. ${powderAnchors}</p>`
-        : meta.slug === "rosabella-moringa-reviews-legit-or-overhyped-2026"
-        ? `<p class="article-next-step"><a href="/products/moringa-powder/">Try a 100g pouch, $11</a>. ${powderAnchors} · <a href="/blog/moringa-brands-comparison-australia-2026">Best moringa powder Australia</a></p>`
-        : `<p class="article-next-step"><a href="/products/moringa-powder/">Try a 100g pouch, ${MORINGA_PRICES.p100}</a>. ${powderAnchors}</p>`)
+        : `<p class="article-next-step"><a href="${shownQuickHref}" data-funnel-event="article_early_product_click" data-article="${esc(meta.slug)}" data-product="${esc(isMoringaPowder ? "moringa-powder" : shop.id)}">${esc(shownQuickLabel)}</a></p>`)
     : "";
   if (firstScreen && relatedNav && !proseHtml.includes('class="article-related"')) proseHtml = insertAfterFirstH2Section(proseHtml, relatedNav);
   const conversionCta = conversionPath.cta || cta;
@@ -4933,7 +4921,7 @@ function articlePage(meta, prose, allArticles, liveSeo = null) {
           <div class="quick-verdict">
             <h2>Our verdict: the best moringa powder in Australia for 2026</h2>
             <p><strong>Best overall for value and freshness: NutriThrive moringa leaf powder.</strong> It is farm-grown on our family farm in Gujarat, sun-dried, lab-tested by NMI in Australia and packed in Truganina, VIC. The 100g pouch is ${MORINGA_PRICES.p100}, 200g is ${MORINGA_PRICES.p200}, and 400g is ${MORINGA_PRICES.p400} (${MORINGA_PRICES.per100In400} per 100g, our best value). Shipping is free across Australia on orders from $49.</p>
-            <p><a href="/products/moringa-powder/">Try a 100g pouch, $11</a>. <a href="/products/moringa-powder/">moringa powder $11</a> · <a href="/products/moringa-powder/">Shop moringa powder</a></p>
+            <p><a href="/products/moringa-powder/100g/">Try a 100g pouch, $11</a></p>
             <p><strong>Best if you want capsules:</strong> a pharmacy capsule brand, such as those on the Chemist Warehouse shelf. They are easy to carry, but you pay far more per gram of leaf.</p>
             <p>Yes, we sell one of these. That is why every brand below is judged on the same label facts, and why you can check each one yourself.</p>
           </div>`

@@ -31,7 +31,7 @@ for (const [slug, edit] of Object.entries(config)) {
   assert.ok((text.match(/\$11/g) || []).length <= 10, `${slug}: too many $11 mentions`);
   assert.ok((text.match(/Try a 100g pouch, \$11/gi) || []).length <= 1, `${slug}: repeated trial CTA`);
   assert.doesNotMatch(html, /\$44|400g[^.\n]{0,65}\bbundle\b|\bbundle\b[^.\n]{0,65}400g/i, `${slug}: stale price or terminology`);
-  assert.match(article, /href="\/products\/moringa-powder\/"[^>]*>(?:moringa powder \$11|Shop moringa powder)<\/a>/, `${slug}: body product link`);
+  assert.match(article, /href="\/products\/moringa-powder\/(?:100g\/)?"[^>]*>(?:moringa powder \$11|Shop moringa powder)<\/a>/, `${slug}: body product link`);
   assert.match(article, /href="\/blog\/moringa-brands-comparison-australia-2026"/, `${slug}: brands link`);
   const terms = keywordTerms.find(([prefix]) => slug.startsWith(prefix))[1];
   for (const field of [title, h1, edit.description, text.split(' ').slice(0,100).join(' ')]) {
@@ -57,7 +57,7 @@ for (const [slug, edit] of Object.entries(config)) {
     assert.doesNotMatch(article,/nt-article-cta|nt-blog-product-card/,'kids: redundant sales blocks removed');
   }
   if (slug.startsWith('what-does')) {
-    assert.equal((article.match(/href="\/products\/moringa-powder\/"/g)||[]).length,1,'taste: one product link');
+    assert.equal((article.match(/href="\/products\/moringa-powder\/(?:100g\/)?"/g)||[]).length,1,'taste: one product link');
     assert.equal((article.match(/href="\/blog\/moringa-capsules-vs-powder-which-is-better-2026"/g)||[]).length,1,'taste: one capsules link');
     assert.ok(text.split(' ').length <= edit.originalWordCount,'taste: must not get longer');
   }

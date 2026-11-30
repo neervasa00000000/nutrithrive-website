@@ -1,0 +1,32 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import fg from 'fast-glob';
+import { normalizeCommerceHtml } from './lib/storefront-commerce.mjs';
+
+const trial = '<a href="/products/moringa-powder/" data-product="moringa-400g"><strong>Try 100g for $11</strong></a>';
+assert.equal(normalizeCommerceHtml(trial), '<a href="/products/moringa-powder/100g/" data-product="moringa-powder"><strong>Try 100g for $11</strong></a>');
+for (const label of ['Choose your pouch', '400g for $40', '100g $11, 400g $40', '200g for $22']) {
+  const a = `<a href="/products/moringa-powder/">${label}</a>`;
+  assert.equal(normalizeCommerceHtml(a), a, 'Keep size-comparison and 400g destinations');
+}
+assert.equal(normalizeCommerceHtml('$11 per 100g in the 400g pouch'), '$10 per 100g in the 400g pouch');
+assert.equal(normalizeCommerceHtml('$11 per 100g in the 200g pouch'), '$11 per 100g in the 200g pouch');
+let pages=0;
+for (const file of await fg('site/**/*.html', {ignore:['site/nutrithrive_labs/**']})) {
+  const html=fs.readFileSync(file,'utf8');
+  if (!html.includes('/assets/css/storefront-system')) continue;
+  assert.equal(normalizeCommerceHtml(html), html, `${file}: mismatched trial destination or 400g unit price`);
+  pages++;
+}
+for (const size of ['', '100g/', '200g/']) {
+  const html=fs.readFileSync(`site/products/moringa-powder/${size}index.html`,'utf8');
+  const nodes=[...html.matchAll(/<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)].map(m=>JSON.parse(m[1]));
+  for (const node of nodes) if (['Product','ProductGroup'].includes(node['@type'])) {
+    assert.equal(node.aggregateRating, undefined, 'Business ratings must not be labelled as product ratings');
+  }
+}
+const women=fs.readFileSync('site/blog/moringa-benefits-for-women-comprehensive-2026.html','utf8');
+assert.equal((women.match(/Iron deficiency affects a significant number of Australian women:/g)||[]).length,1);
+const brands=fs.readFileSync('site/blog/moringa-brands-comparison-australia-2026.html','utf8');
+assert.doesNotMatch(brands, /<summary>Which moringa brand is best in Australia\?<\/summary>/);
+console.log(`Commerce consistency passed for ${pages} pages: size destinations, unit prices, duplicate copy and review markup.`);

@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { PRODUCTS, auSoloShippingRate } from '../storefront/js/data.js';
 // Run after the storefront and asset builds. No PayPal account or network calls.
 import assert from 'node:assert/strict';
 import { createHmac } from 'node:crypto';
@@ -186,6 +187,13 @@ async function checkCart(items, expectedTotal, expectedShipping) {
 }
 
 try {
+  // Every displayed product must be purchasable at its advertised price.
+  // Also verify that server pricing ignores a tampered browser price.
+  for (const product of PRODUCTS) {
+    const shipping = product.price >= 49 ? 0 : auSoloShippingRate(product.weight);
+    await checkCart([{ id: product.id, quantity: 1, price: 0.01 }],
+      (product.price + shipping).toFixed(2), shipping.toFixed(2));
+  }
   await checkCart([{ id: 'moringa-powder', quantity: 1 }], '20.69', '9.69');
   await checkCart([{ id: 'moringa-400g', quantity: 1 }], '51.12', '11.12');
   await checkCart([{ id: 'moringa-400g', quantity: 1 }, { id: 'moringa-powder', quantity: 1 }], '51.00', '0.00');

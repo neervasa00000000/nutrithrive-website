@@ -1019,13 +1019,10 @@ function bootCheckout() {
 }
 
 function startCheckout() {
+  // Order details must not wait for a third-party SDK. updateShippingAndTotal
+  // schedules the existing PayPal loader and mount independently.
+  bootCheckout();
   loadApplePaySdk().catch(function () {});
-  loadPayPalSdkForCheckout()
-    .then(bootCheckout)
-    .catch(function (err) {
-      console.error("PayPal SDK failed to load:", err);
-      bootCheckout();
-    });
 }
 
 function bindPaymentPage() {

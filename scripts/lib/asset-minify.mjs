@@ -1,3 +1,4 @@
+import { normalizeCommerceHtml } from './storefront-commerce.mjs';
 import fs from 'fs';
 import path from 'path';
 import { execSync } from 'child_process';
@@ -177,7 +178,7 @@ export async function patchHtmlFiles(manifestEntries) {
     // content is excluded from a storefront rebuild.
     const fp = path.join(SITE, rel);
     const original = fs.readFileSync(fp, 'utf8');
-    const optimized = optimizeStorefrontLoading(original);
+    const optimized = normalizeCommerceHtml(optimizeStorefrontLoading(original));
     if (optimized !== original) { fs.writeFileSync(fp, optimized); changed += 1; }
     if (process.env.STOREFRONT_PAGES_ONLY === "1" && /^blog\//.test(rel)) continue;
     // HOLD articles must retain their existing published HTML.
