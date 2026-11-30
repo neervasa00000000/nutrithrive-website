@@ -599,6 +599,16 @@ if (thanksJs) {
 
 const redirects = read("_redirects");
 if (redirects) {
+  // Netlify carries query parameters into a redirect destination by default.
+  // A query-conditioned redirect to the same path therefore loops forever.
+  for (const line of redirects.split("\n")) {
+    const parts = line.trim().split(/\s+/);
+    if (parts[0]?.startsWith("#") || parts.length < 4) continue;
+    const destination = parts.at(-2);
+    if (/^30[1278]!?$/.test(parts.at(-1)) && parts.slice(1, -2).some(part => part.includes("=")) && destination === parts[0]) {
+      errors.push(`_redirects query redirect loops on itself: ${line.trim()}`);
+    }
+  }
   if (!redirects.includes("/shop /products/ 301")) errors.push("_redirects missing /shop → /products/");
   if (!redirects.includes("/journal/:slug /blog/:slug 301")) errors.push("_redirects missing /journal/:slug → /blog/:slug");
   if (!redirects.includes("/journal /blog/ 301")) errors.push("_redirects missing /journal → /blog/");

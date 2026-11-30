@@ -313,13 +313,13 @@
 /buy-moringa-powder-australia /products/moringa-powder/ 301!
 /buy-moringa-powder-australia/index.html /products/moringa-powder/ 301!
 
-# Clean powder size URLs — retire ?v= query variants
+# The main page already selects 400g. Serve its old ?v=moringa-400g URL
+# with the clean canonical: redirecting to itself preserves v and loops.
+# Clean powder size URLs — retire other ?v= query variants
 /products/moringa-powder/ v=moringa-powder /products/moringa-powder/100g/ 301!
 /products/moringa-powder v=moringa-powder /products/moringa-powder/100g/ 301!
 /products/moringa-powder/ v=moringa-200g /products/moringa-powder/200g/ 301!
 /products/moringa-powder v=moringa-200g /products/moringa-powder/200g/ 301!
-/products/moringa-powder/ v=moringa-400g /products/moringa-powder/ 301!
-/products/moringa-powder v=moringa-400g /products/moringa-powder/ 301!
 /products/moringa-powder/ v=combo-pack /products/combo-pack/ 301!
 /products/moringa-powder v=combo-pack /products/combo-pack/ 301!
 /products/moringa-powder/400g /products/moringa-powder/ 301!
