@@ -2507,11 +2507,19 @@ function offerShippingAndReturns(weightGrams) {
       returnPolicyCategory: "https://schema.org/MerchantReturnFiniteReturnWindow",
       merchantReturnDays: 7,
       returnMethod: "https://schema.org/ReturnByMail",
+      returnFees: "https://schema.org/ReturnFeesCustomerResponsibility",
     },
   };
 }
 
 function verifyProductOfferSchema(productSchema, contextLabel = "Product") {
+  if (productSchema?.["@type"] === "ProductGroup") {
+    if (!productSchema.productGroupID || !productSchema.hasVariant?.length) {
+      throw new Error(`${contextLabel} ProductGroup missing identifier or variants`);
+    }
+    productSchema.hasVariant.forEach((variant) => verifyProductOfferSchema(variant, `${contextLabel} ${variant.sku}`));
+    return;
+  }
   const offers = productSchema?.offers;
   if (!offers || !["Offer", "AggregateOffer"].includes(offers["@type"])) {
     throw new Error(`${contextLabel} schema missing Offer/AggregateOffer`);
@@ -2657,29 +2665,27 @@ function pdpPage(slug, d) {
   };
   if (slug === "moringa-powder") {
     productSchema.sku = buyProduct.sku;
-    productSchema.offers = mainPowder
-      ? {
-          "@type": "AggregateOffer",
-          url: offerUrl,
-          priceCurrency: "AUD",
-          lowPrice: "11",
-          highPrice: "40",
-          offerCount: 3,
-          availability: "https://schema.org/InStock",
-          seller: { "@id": `${LIVE}/#localbusiness` },
-          ...offerShippingAndReturns(powder100?.weight || 100),
-        }
-      : {
-          "@type": "Offer",
-          name: buyProduct.variant,
-          sku: buyProduct.sku,
-          url: offerUrl,
-          priceCurrency: "AUD",
-          price: String(buyProduct.price),
-          availability: "https://schema.org/InStock",
-          seller: { "@id": `${LIVE}/#localbusiness` },
-          ...offerShippingAndReturns(buyProduct.weight),
-        };
+    productSchema.name = `Moringa Powder ${buyProduct.variant}`;
+    productSchema.size = buyProduct.variant;
+    productSchema.inProductGroupWithID = "NT-MORINGA";
+    productSchema.isVariantOf = {
+      "@type": "ProductGroup",
+      "@id": `${LIVE}/products/moringa-powder/#product-group`,
+      name: "Moringa Powder",
+      productGroupID: "NT-MORINGA",
+      variesBy: ["https://schema.org/size"],
+    };
+    productSchema.offers = {
+      "@type": "Offer",
+      name: buyProduct.variant,
+      sku: buyProduct.sku,
+      url: offerUrl,
+      priceCurrency: "AUD",
+      price: String(buyProduct.price),
+      availability: "https://schema.org/InStock",
+      seller: { "@id": `${LIVE}/#localbusiness` },
+      ...offerShippingAndReturns(buyProduct.weight),
+    };
   } else {
     productSchema.sku = p.sku;
     productSchema.offers = {
@@ -2692,11 +2698,26 @@ function pdpPage(slug, d) {
       ...offerShippingAndReturns(p.weight),
     };
   }
-  if (slug === "moringa-powder") {
+  if (mainPowder) {
+    // hasVariant belongs to ProductGroup, not Product. Each child has its own purchasable offer.
+    productSchema["@type"] = "ProductGroup";
+    productSchema["@id"] = `${LIVE}/products/moringa-powder/#product-group`;
+    productSchema.name = "Moringa Powder";
+    productSchema.productGroupID = "NT-MORINGA";
+    productSchema.variesBy = ["https://schema.org/size"];
+    delete productSchema.sku;
+    delete productSchema.size;
+    delete productSchema.inProductGroupWithID;
+    delete productSchema.isVariantOf;
+    delete productSchema.offers;
     productSchema.hasVariant = [powder100, powder200, powder400].filter(Boolean).map((item) => ({
       "@type": "Product",
       name: `Moringa Powder ${item.id === "moringa-400g" ? "400g" : item.variant}`,
+      "@id": `${LIVE}${item.href}#product`,
       sku: item.sku,
+      size: item.variant,
+      inProductGroupWithID: "NT-MORINGA",
+      description: `${item.variant} of 100% moringa leaf powder. ${d.description}`,
       image: absUrl(item.image),
       offers: {
         "@type": "Offer",
@@ -2708,6 +2729,8 @@ function pdpPage(slug, d) {
         ...offerShippingAndReturns(item.weight),
       },
     }));
+  }
+  if (slug === "moringa-powder") {
     productSchema.aggregateRating = {
       "@type": "AggregateRating",
       ratingValue: "4.9",
