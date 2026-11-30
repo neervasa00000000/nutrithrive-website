@@ -8,5 +8,11 @@ export function normalizeCommerceHtml(html) {
       .replace(/data-product="moringa-400g"/, 'data-product="moringa-powder"');
     return `<a${fixed}>${content}</a>`;
   });
+  // Some CTAs put the size and price in the sentence, with a generic link label.
+  out = out.replace(/<p\b([^>]*)>([\s\S]*?)<\/p>/gi, (paragraph, attrs, content) => {
+    const text = content.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ');
+    if (!/100\s*g\b/i.test(text) || !/\$11\b/.test(text) || /(?:200\s*g|400\s*g|\$22|\$40)\b/i.test(text)) return paragraph;
+    return `<p${attrs}>${content.replace(/(<a\b[^>]*href=")\/products\/moringa-powder\/("[^>]*>)/gi, '$1/products/moringa-powder/100g/$2')}</p>`;
+  });
   return out;
 }

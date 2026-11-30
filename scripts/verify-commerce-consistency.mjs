@@ -11,6 +11,10 @@ for (const label of ['Choose your pouch', '400g for $40', '100g $11, 400g $40', 
 }
 assert.equal(normalizeCommerceHtml('$11 per 100g in the 400g pouch'), '$10 per 100g in the 400g pouch');
 assert.equal(normalizeCommerceHtml('$11 per 100g in the 200g pouch'), '$11 per 100g in the 200g pouch');
+const contextual = '<p>Fresh batch, try 100g for $11. <a href="/products/moringa-powder/">Shop moringa powder</a>.</p>';
+assert.ok(normalizeCommerceHtml(contextual).includes('href="/products/moringa-powder/100g/"'));
+const mixed = '<p>100g $11 or 400g $40. <a href="/products/moringa-powder/">Compare sizes</a>.</p>';
+assert.equal(normalizeCommerceHtml(mixed), mixed);
 let pages=0;
 for (const file of await fg('site/**/*.html', {ignore:['site/nutrithrive_labs/**']})) {
   const html=fs.readFileSync(file,'utf8');
@@ -27,6 +31,8 @@ for (const size of ['', '100g/', '200g/']) {
 }
 const women=fs.readFileSync('site/blog/moringa-benefits-for-women-comprehensive-2026.html','utf8');
 assert.equal((women.match(/Iron deficiency affects a significant number of Australian women:/g)||[]).length,1);
+const effects=fs.readFileSync('site/blog/moringa-side-effects-what-happens-take-too-much-2026.html','utf8');
+assert.doesNotMatch(effects, /<p >The most common side effects are mild digestive upset/);
 const brands=fs.readFileSync('site/blog/moringa-brands-comparison-australia-2026.html','utf8');
 assert.doesNotMatch(brands, /<summary>Which moringa brand is best in Australia\?<\/summary>/);
 console.log(`Commerce consistency passed for ${pages} pages: size destinations, unit prices, duplicate copy and review markup.`);
