@@ -305,6 +305,15 @@ window.NT_BLOG_ARTICLES = [
     "href": "/blog/how-to-strengthen-immune-system-naturally-australia-2026"
   },
   {
+    "slug": "how-to-use-moringa-powder-indian-cooking",
+    "title": "How to Use Moringa Powder in Indian Cooking",
+    "seoTitle": "How to Use Moringa Powder in Indian Cooking: 6 Everyday Recipes",
+    "description": "Six ways to use moringa powder in Indian cooking: thepla, dal, chaas, raita, lemon rice and podi. Taste tips, recipe amounts and leaf powder from $11.",
+    "category": "Moringa",
+    "href": "/blog/how-to-use-moringa-powder-indian-cooking",
+    "image": "/assets/images/product_webp/moringa-powder-texture.webp"
+  },
+  {
     "slug": "iron-deficiency-australian-women-symptoms-plant-based-sources-2026",
     "title": "Low iron in Australian women: signs and food sources",
     "description": "Common signs of low iron in Australian women, which blood tests to ask your GP about, and plant-based foods that support iron intake.",

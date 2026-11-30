@@ -138,7 +138,7 @@ export const PRODUCTS = [
     price: 20,
     weight: 225,
     image: "/assets/images/product_webp/darjeeling-black-tea-100g-main.webp",
-    href: "/products/diwali-gift-box/",
+    href: "/products/christmas-gift-box/",
     unit: "",
     lab: false,
     detail:

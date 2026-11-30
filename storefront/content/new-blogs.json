@@ -267,11 +267,11 @@
     "title": "Moringa Powder Smoothie Recipes Australia: 5 Easy Ones That Actually Taste Good",
     "h1": "Moringa Powder Smoothie Recipes Australia: 5 Easy Ones That Actually Taste Good",
     "description": "Five moringa powder smoothie recipes for Australia: banana, mango, berries, greens and chocolate. Taste tips and measured-cost examples from $11/100g.",
-    "bylineHtml": "By <a href=\"/about#founder\" rel=\"author\">Neer Vasa, NutriThrive founder</a> · Published <time datetime=\"2026-11-20\">20 November 2026</time>",
+    "bylineHtml": "By <a href=\"/about#founder\" rel=\"author\">Neer Vasa, NutriThrive founder</a> · Published <time datetime=\"2026-11-20\">20 November 2026</time> · Updated <time datetime=\"2026-11-30\">30 November 2026</time>",
     "shortAnswerHtml": "<div class=\"answer-box\"><p><strong>Short answer</strong></p><p>A moringa powder smoothie is the easiest way to use moringa powder every day. Blend 1/2 to 1 teaspoon into a smoothie you already like, and the taste mostly disappears.</p>\n<p>Use a small culinary amount that suits the label and your taste. Spoon weights vary; a measured 3g costs $0.33 at $11/100g. This is a recipe-cost example, not a daily dose recommendation.</p>\n<p>Moringa is food, not medicine. It is dried leaf powder, and it fits into breakfast the same way spinach or cocoa does. Below: five simple recipes, honest taste tips, and the real cost per smoothie.</p></div>",
     "source": "new-blogs/moringa-powder-smoothie-recipes-australia-2026.html",
     "published": "2026-11-20",
-    "modified": "2026-11-20",
+    "modified": "2026-11-30",
     "faqs": [
       [
         "How much moringa powder should I put in a smoothie?",
@@ -363,11 +363,11 @@
     "title": "Your Curry Leaf Plant Isn't Dead: Why It Yellows in a Cold Winter",
     "h1": "Your Curry Leaf Plant Isn't Dead",
     "description": "Why a curry leaf plant yellows in a cold Australian winter, how to tell rest from rot or iron chlorosis, and when the leaves come back.",
-    "bylineHtml": "By <a href=\"/about#founder\" rel=\"author\">Neer Vasa, NutriThrive founder</a> · Published <time datetime=\"2026-11-26\">26 November 2026</time>",
+    "bylineHtml": "By <a href=\"/about#founder\" rel=\"author\">Neer Vasa, NutriThrive founder</a> · Published <time datetime=\"2026-11-26\">26 November 2026</time> · Updated <time datetime=\"2026-11-30\">30 November 2026</time>",
     "shortAnswerHtml": "<div class=\"answer-box\"><p><strong>Short answer</strong></p><p>In a cold-winter city like Melbourne, Canberra or the Adelaide Hills, yellow leaves and winter leaf drop are usually the cold. Curry leaf, <em>Murraya koenigii</em>, is a tropical plant. If the stems are still alive, it is most likely resting, and new leaves tend to arrive once nights warm up, often between September and November.</p><p>The two problems that look similar are soggy roots from winter watering, and iron chlorosis, which shows as yellow new leaves with green veins. While the plant rests, cook with whole <a href=\"/products/curry-leaves/\">dried curry leaves, 30g for $7</a>, instead of picking the yellow ones.</p></div>",
     "source": "new-blogs/curry-leaf-plant-yellow-winter-australia.html",
     "published": "2026-11-26",
-    "modified": "2026-11-26",
+    "modified": "2026-11-30",
     "faqs": [
       [
         "Why do curry leaf plants turn yellow in winter?",
@@ -394,5 +394,37 @@
     "category": "Curry leaves",
     "image": "/assets/images/product_webp/dried-curry-leaves-texture.webp",
     "ctaHtml": "<p class=\"article-next-step\"><a href=\"/products/curry-leaves/\">Dried curry leaves, 30g for $7</a></p>"
+  },
+  "how-to-use-moringa-powder-indian-cooking": {
+    "title": "How to Use Moringa Powder in Indian Cooking: 6 Everyday Recipes",
+    "h1": "How to Use Moringa Powder in Indian Cooking",
+    "description": "Six ways to use moringa powder in Indian cooking: thepla, dal, chaas, raita, lemon rice and podi. Taste tips, recipe amounts and leaf powder from $11.",
+    "bylineHtml": "By <a href=\"/about#founder\" rel=\"author\">Neer Vasa, NutriThrive founder</a> · Published <time datetime=\"2026-11-30\">30 November 2026</time>",
+    "shortAnswerHtml": "<div class=\"answer-box\"><p><strong>Short answer</strong></p><p>Use moringa leaf powder like a dried leafy ingredient: knead it into thepla, stir it into dal or rice near serving, blend it into chaas, mix it into raita or add it to podi. Start with a small culinary amount and adjust for taste. Lemon, cumin and yoghurt help balance its earthy flavour.</p><p>These are cooking ideas, not medical doses. Our moringa powder is $11 for 100g, $22 for 200g and $40 for 400g. Free AU shipping starts at $49.</p></div>",
+    "source": "new-blogs/how-to-use-moringa-powder-indian-cooking.html",
+    "published": "2026-11-30",
+    "modified": "2026-11-30",
+    "faqs": [
+      [
+        "Can you cook with moringa powder?",
+        "Yes. Use leaf powder as a food ingredient in dough, dal, rice or chutney powder. Cook flour-based recipes through; add the powder late in dishes where that suits the method."
+      ],
+      [
+        "How do you use moringa powder in Indian cooking?",
+        "Try thepla dough, dal, chaas, cucumber raita, lemon rice or podi. Start with a small culinary amount and adjust for flavour, following the food label."
+      ],
+      [
+        "Does cooking destroy moringa powder?",
+        "Cooking can change nutrients, colour and flavour, but it does not make the whole ingredient disappear. Adding it near serving is useful for dal and rice; dough still needs to be cooked properly."
+      ],
+      [
+        "Are moringa powder and curry leaves interchangeable?",
+        "No. They come from different plants and taste different. Use moringa for an earthy leaf note and curry leaves for their aromatic role in a tadka."
+      ]
+    ],
+    "category": "Moringa",
+    "image": "/assets/images/product_webp/moringa-powder-texture.webp",
+    "ctaHtml": "<p class=\"article-next-step\"><a href=\"/products/moringa-powder/\">Shop moringa leaf powder — 100g $11</a></p>",
+    "disclaimerHtml": ""
   }
 }

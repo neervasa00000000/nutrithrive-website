@@ -1041,11 +1041,9 @@ http://www.nutrithrive.com.au/* https://nutrithrive.com.au/:splat 301
 # Waking at 3am → Darjeeling caffeine guide (traffic/sales: keep indexable tea content)
 /blog/waking-up-at-3am-every-night-australia-2026.html /blog/how-much-caffeine-in-darjeeling-tea-vs-coffee-green-tea-2026 301!
 /blog/waking-up-at-3am-every-night-australia-2026 /blog/how-much-caffeine-in-darjeeling-tea-vs-coffee-green-tea-2026 301!
-
 # Christmas gift box: keep cart/product id diwali-gift-box; prefer christmas URL
-/products/christmas-gift-box /products/diwali-gift-box/index.html 200
-/products/christmas-gift-box/ /products/diwali-gift-box/index.html 200
-/products/christmas-gift-box/index.html /products/diwali-gift-box/index.html 200
+/products/christmas-gift-box /products/christmas-gift-box/index.html 200
+/products/christmas-gift-box/ /products/christmas-gift-box/index.html 200
 /products/diwali-gift-box /products/christmas-gift-box/ 301!
 /products/diwali-gift-box/ /products/christmas-gift-box/ 301!
 /products/diwali-gift-box/index.html /products/christmas-gift-box/ 301!

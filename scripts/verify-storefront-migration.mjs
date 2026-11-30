@@ -643,8 +643,8 @@ if (redirects) {
   }
   if (!redirects.includes("/products/darjeeling-tea/ /products/black-tea/ 301")) errors.push("_redirects missing D4 darjeeling-tea → black-tea");
   if (!redirects.includes("/checkout /payment 301")) errors.push("_redirects missing D5 /checkout → /payment");
-  if (!redirects.includes("/blog/nutri-thrive-clean-moringa-protein-2026-guide /blog/moringa-vs-whey-protein-comparison-2026 301")) {
-    errors.push("_redirects missing D6 protein guide → whey compare");
+  if (!redirects.includes("/blog/nutri-thrive-clean-moringa-protein-2026-guide /blog/moringa-brands-comparison-australia-2026 301")) {
+    errors.push("_redirects missing D6 protein guide → indexable brands comparison");
   }
   if (!redirects.includes("/blog/gut-health-meal-plan-australia-7-day-guide-2026 /blog/how-to-add-moringa-to-diet 301")) {
     errors.push("_redirects missing D7 gut-plan → how-to-add");

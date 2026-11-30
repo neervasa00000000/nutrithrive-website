@@ -25,6 +25,7 @@ for (const [slug, post] of Object.entries(config)) {
   const articles = blocks.filter(b => ['Article', 'BlogPosting'].includes(b['@type']));
   assert.equal(articles.length, 1, `${slug}: article schema`);
   assert.equal(articles[0].datePublished, post.published, `${slug}: publication date`);
+  assert.equal(articles[0].dateModified, post.modified, `${slug}: modified date`);
   const faqs = blocks.filter(b => b['@type'] === 'FAQPage');
   assert.equal(faqs.length, 1, `${slug}: FAQ schema`);
   assert.equal(faqs[0].mainEntity.length, post.faqs.length, `${slug}: FAQ count`);
