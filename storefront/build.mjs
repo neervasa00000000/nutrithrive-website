@@ -1864,7 +1864,7 @@ function writePage(rel, html, destRoot = OUT) {
   if (process.env.STOREFRONT_PAGES_ONLY === "1" && /^(blog|journal)\//.test(rel)) return;
   // Keep protected published blog snapshots stable during unrelated releases.
   const protectedSlug = rel.match(/^blog\/([^/]+)\.html$/)?.[1];
-  if (LIVE_MODE && destRoot === SITE && protectedSlug &&
+  if (LIVE_MODE && destRoot === SITE && protectedSlug && !MONEY_BLOG_EDITS[protectedSlug] &&
       (NOINDEX_BLOG_SLUGS.has(protectedSlug) || ["moringa-patches-australia-review-do-they-work", "diwali-hampers-australia"].includes(protectedSlug)) &&
       process.env.STOREFRONT_REFRESH_PROTECTED_BLOGS !== "1" && fs.existsSync(path.join(destRoot, rel))) return;
   // Preserve existing HOLD articles during the October growth pass.
@@ -4648,7 +4648,7 @@ function articleEndCta(slug) {
     return `<p class="article-end-cta">If the taste sounds workable, try ${price}. ${shop}.</p>`;
   }
   if (slug === "moringa-patches-australia-review-do-they-work") {
-    return `<p class="article-end-cta">If you want the full dose for less, try the powder: ${price}. ${shop}.</p>`;
+    return `<p class="article-end-cta article-next-step">Looking for leaf powder as a food ingredient? <a href="/products/moringa-powder/100g/">View the 100g pouch, $11</a>. Our 400g pack is $40; free AU shipping starts at $49.</p>`;
   }
   if (slug === "moringa-capsules-vs-powder-which-is-better-2026") {
     return `<p class="article-end-cta">Try a 100g pouch, $11. ${price}. ${shop}.</p>`;
@@ -4937,21 +4937,6 @@ function articlePage(meta, prose, allArticles, liveSeo = null) {
             <p><strong>Best if you want capsules:</strong> a pharmacy capsule brand, such as those on the Chemist Warehouse shelf. They are easy to carry, but you pay far more per gram of leaf.</p>
             <p>Yes, we sell one of these. That is why every brand below is judged on the same label facts, and why you can check each one yourself.</p>
           </div>`
-    : meta.slug === "moringa-patches-australia-review-do-they-work"
-    ? `
-          <div class="quick-verdict">
-            <h2>Quick verdict</h2>
-            <ul>
-              <li>We found no published human trial showing that moringa from Glorenda or Healrize patches gets into the body through the skin.</li>
-              <li>Many buyer reviews describe small patches, slow shipping and hard-to-get refunds.</li>
-              <li>Chemist Warehouse did not list moringa patches when we checked in October 2026.</li>
-              <li>If you'd rather buy moringa from a seller you can check: one ingredient, an Australian ABN and address (Truganina, VIC) and a 7-day refund or replacement.</li>
-            </ul>
-          </div>
-          <aside class="answer-box" aria-label="Patches compared with powder">
-            <h2>Patches vs powder</h2>
-            <p>Patches vs powder: a patch is a small dose, powder is $0.11/g. NutriThrive <a href="/products/moringa-powder/">moringa powder $11</a> for 100g, and 400g is $40. <a href="/products/moringa-powder/">Shop moringa powder</a>, or read <a href="/blog/moringa-capsules-vs-powder-which-is-better-2026">moringa capsules vs powder</a>.</p>
-          </aside>`
     : "";
   const dosageSchemas = meta.slug === "how-much-moringa-powder-per-day-dosage-guide"
     ? dosageGuideHead(url, breadcrumbItems)
@@ -4990,20 +4975,20 @@ function articlePage(meta, prose, allArticles, liveSeo = null) {
           ${nextStep}
           ${moneyBlog ? "" : `<p class="lede">${ledeHtml}</p>`}
           ${!moneyBlog && meta.slug === "moringa-vs-ashwagandha-comparison-2026" ? articleEndCta(meta.slug) : ""}
-          <div class="article-hero"><img src="${heroSrc}" alt="${esc(seoOverride?.heroAlt || title)}" width="${seoOverride?.heroWidth || 1200}" height="${seoOverride?.heroHeight || 675}" fetchpriority="high"></div>
+          ${meta.slug === "moringa-patches-australia-review-do-they-work" ? "" : `<div class="article-hero"><img src="${heroSrc}" alt="${esc(seoOverride?.heroAlt || title)}" width="${seoOverride?.heroWidth || 1200}" height="${seoOverride?.heroHeight || 675}" fetchpriority="high"></div>`}
           ${seoOverride?.heroCaptionHtml || ""}
           ${moneyBlog || firstScreen ? "" : `<aside class="article-quick-product" aria-label="Related NutriThrive product">
             <div><span>Related product</span><strong>${esc(shownQuickLabel)}</strong>${isMoringaPowder && !isHealth ? `<small class="article-quick-facts">100g ${MORINGA_PRICES.p100} · 400g ${MORINGA_PRICES.p400} (${MORINGA_PRICES.per100In400}/100g) · <a href="${LAB_PDF}" data-funnel-event="article_lab_click" data-article="${esc(meta.slug)}">NMI lab report</a></small>` : ""}</div>
             <a href="${shownQuickHref}" data-funnel-event="article_early_product_click" data-article="${esc(meta.slug)}" data-product="${esc(firstScreen && isMoringaPowder ? "moringa-powder" : shop.id)}">${esc(cta)}</a>
           </aside>`}
           ${enhancedProse.contents}
-          ${conversionPath.methodology ? `<aside class="article-methodology" aria-labelledby="method-${esc(meta.slug)}">
+          ${conversionPath.methodology && meta.slug !== "moringa-patches-australia-review-do-they-work" ? `<aside class="article-methodology" aria-labelledby="method-${esc(meta.slug)}">
             <h2 id="method-${esc(meta.slug)}">How we made this comparison</h2>
             <p>${meta.slug === "how-to-choose-moringa-powder-australia-2026" ? "We sell moringa leaf powder, so read this as a seller's guide and check our sources. The short version: look for one ingredient, a bright green colour, a readable batch date and lab paperwork you can open. Our powder is grown on our family farm in Gujarat, sun-dried and packed in Truganina, Melbourne." : "We checked public product information, available labels, prices and cited evidence. NutriThrive sells moringa powder, so we have a commercial interest in this comparison. Use the linked sources and product details to check our conclusions."}</p>
           </aside>
           ` : ""}<div class="prose">${proseHtml}</div>
           ${!moneyBlog && isHealth ? `<aside class="article-safety"><p>This is general food information. If you're pregnant, breastfeeding, on medication or managing a health condition, check with your GP first.</p></aside>` : ""}
-          ${moneyBlog || meta.slug === "moringa-vs-ashwagandha-comparison-2026" ? "" : articleEndCta(meta.slug)}
+          ${(moneyBlog && meta.slug !== "moringa-patches-australia-review-do-they-work") || meta.slug === "moringa-vs-ashwagandha-comparison-2026" ? "" : articleEndCta(meta.slug)}
           ${!moneyBlog && isMoringaPowder && !isHealth && CALC_SLUGS.has(meta.slug) ? per100Calculator(meta.slug) : ""}
           ${moneyBlog ? "" : objectionHtml}
           ${diwaliGiftListingOpen() && ["moringa-patches-australia-review-do-they-work", "moringa-chemist-warehouse-vs-nutrithrive-quality-test-2025"].includes(meta.slug) ? DIWALI_GROWTH_LINKS : ""}
@@ -5214,7 +5199,7 @@ function main() {
       const file = path.join(SITE, "blog", `${slug}.html`);
       emit(`blog/${slug}.html`, articlePage(meta, extractArticleProse(slug, ""), articles, extractSeo(file)), `blog/${slug}.html`);
     }
-    console.log("Rebuilt the seven money blogs only; no other pages or assets written.");
+    console.log("Rebuilt the configured money blogs only; no other pages or assets written.");
     return;
   }
   if (LIVE_PAGES.has("cities") || LIVE_PAGES.has("shipping")) {
