@@ -322,6 +322,18 @@ function main() {
     });
   }
 
+  // Christmas gift box is served via 200 rewrite from products/diwali-gift-box/;
+  // the diwali path is a 301 source so walk skips it — publish the live Christmas URL.
+  const christmasAbs = path.join(SITE_ROOT, "products/diwali-gift-box/index.html");
+  if (fs.existsSync(christmasAbs)) {
+    entries.push({
+      loc: `${BASE}/products/christmas-gift-box/`,
+      lastmod: lastmodDate(christmasAbs, "products/diwali-gift-box/index.html"),
+      priority: "0.9",
+      changefreq: "weekly",
+    });
+  }
+
   const seen = new Set();
   const unique = [];
   for (const e of entries.sort((a, b) => a.loc.localeCompare(b.loc))) {

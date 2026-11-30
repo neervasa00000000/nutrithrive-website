@@ -122,10 +122,10 @@ const JOURNAL_PRIORITY = [
   "rosabella-moringa-reviews-legit-or-overhyped-2026",
   "science-shade-drying-vs-sun-drying-moringa",
   "moringa-vs-coffee-melbourne-energy-hack",
-  "how-to-add-moringa-to-diet",
-  "moringa-smoothie-recipes-australia-2026",
-  "high-protein-moringa-recipes-australia-2026",
-  "how-to-make-moringa-tea-recipes-2026",
+
+
+
+
   "moringa-brands-comparison-australia-2026",
   "moringa-vs-spirulina-vs-matcha-comparison-australia",
   "how-to-choose-moringa-powder-australia-2026",
@@ -147,11 +147,11 @@ const MORINGA_CLUSTER_SEO_SLUGS = new Set([
   "moringa-capsules-vs-powder-which-is-better-2026",
   "moringa-brands-comparison-australia-2026",
   "why-premium-moringa-costs-11-not-25-value-vs-markup-2026",
-  "how-to-make-moringa-tea-recipes-2026",
+
   "verify-moringa-quality-premium-buyers-checklist-2026",
-  "moringa-smoothie-recipes-australia-2026",
+
   "what-does-moringa-powder-taste-like-honest-guide-2026",
-  "how-to-add-moringa-to-diet",
+
   "chemist-warehouse-greens-vs-moringa-powder-2026",
   "ag1-alternative-australia-moringa-comparison-2026",
   "rosabella-moringa-reviews-legit-or-overhyped-2026",
@@ -197,6 +197,7 @@ const BLOG_SEO_BASELINE = {
 const BLOG_SEO_UPDATED = "2026-10-23";
 
 const NOINDEX_BLOG_SLUGS = new Set([
+  "how-much-moringa-powder-per-day-dosage-guide",
   "moringa-vs-whey-protein-comparison-2026",
   "how-to-eat-more-vegetables-practical-guide-australia-2026",
   "longevity-foods-australia-what-to-eat-live-longer-2026",
@@ -216,14 +217,14 @@ const NOINDEX_BLOG_SLUGS = new Set([
   "cystic-acne-gut-healing-what-actually-cleared-skin-2026",
   "30-different-plants-per-week-gut-health-microbiome-2026",
   "chronic-fatigue-what-actually-fixed-it-2026",
-  "moringa-before-after-workout-timing-guide-2026",
-  "moringa-smoothie-recipes-australia-2026",
-  "how-much-moringa-powder-per-day-dosage-guide",
-  "moringa-wellness-shot-recipe-winter-2026",
-  "high-protein-moringa-recipes-australia-2026",
-  "moringa-avocado-toast-recipe-anti-inflammatory-breakfast-2026",
-  "how-to-add-moringa-to-diet",
-  "how-to-make-moringa-tea-recipes-2026",
+
+
+
+
+
+
+
+
   "moringa-for-skin-eating-benefits-glow-2026",
   "moringa-for-hair-growth-eating-evidence-2026",
   "moringa-thyroid-hashimotos-hypothyroidism-2026",
@@ -241,7 +242,7 @@ const NOINDEX_BLOG_SLUGS = new Set([
 ]);
 
 const ARTICLE_SEO_OVERRIDES = {
-  "how-much-moringa-powder-per-day-dosage-guide": {
+: {
     title: "How Much Moringa Powder Per Day? Dose, Timing & Recipes",
     description: "Most adults need 1 to 2 level teaspoons of moringa powder a day. When to take it, how to start, taste tips and 3 easy recipes from a Melbourne grower.",
     h1: "How Much Moringa Should I Take a Day? A Teaspoon-by-Teaspoon Guide",
@@ -408,7 +409,7 @@ const ARTICLE_SEO_OVERRIDES = {
     ogDescription: "Grassy, green leaf powder — how it tastes plain, in smoothies and in savoury food, plus pouch sizes from Melbourne.",
     articleSection: "Moringa",
   },
-  "how-to-add-moringa-to-diet": {
+: {
     title: "How to Use Moringa Powder in Everyday Food (AU)",
     description: "Add moringa leaf powder to dal, eggs, yoghurt, soups and dough with small spoon amounts. Pouch sizes packed in Truganina.",
     h1: "How to Add Moringa Powder to Everyday Food",
@@ -416,7 +417,7 @@ const ARTICLE_SEO_OVERRIDES = {
     ogDescription: "Practical kitchen uses for moringa leaf powder, with NutriThrive pouch sizes from Melbourne.",
     articleSection: "Moringa",
   },
-  "moringa-smoothie-recipes-australia-2026": {
+: {
     title: "Moringa Powder Smoothie Recipes Australia (5 Easy Blends)",
     description: "Five moringa powder smoothie recipes with metric amounts, AU seasonal fruit and taste fixes. Farm-grown moringa from $11, shipped Australia-wide.",
     h1: "Moringa Powder Smoothie Recipes (Australia): 5 Easy Blends",
@@ -426,7 +427,7 @@ const ARTICLE_SEO_OVERRIDES = {
     ledeHtml: "Five moringa powder smoothie recipes with metric amounts, AU seasonal fruit and taste fixes. Farm-grown moringa from $11, shipped Australia-wide.",
     heroAlt: "Stone mortar filled with green moringa powder, for a moringa smoothie",
   },
-  "moringa-avocado-toast-recipe-anti-inflammatory-breakfast-2026": {
+: {
     title: "Moringa Avocado Toast: A 5-Minute Breakfast Recipe",
     description: "Smashed avocado on toast with half a teaspoon of moringa leaf powder, lemon and salt. Ready in five minutes, with tips to keep the flavour mild.",
     h1: "Moringa Avocado Toast Recipe Australia — 5 Minutes",
@@ -446,7 +447,7 @@ const ARTICLE_SEO_OVERRIDES = {
     ogDescription: "NutriThrive moringa powder prices as of 13 Oct 2026: 100g $11, 200g $22, 400g $40, with price per 100g. Free AU shipping from $49.",
     articleSection: "Moringa",
   },
-  "high-protein-moringa-recipes-australia-2026": {
+: {
     title: "High-Protein Moringa Recipes Australia (Leaf Powder)",
     description: "High-protein moringa recipes Australia: ten meals and shakes with exact tsp leaf powder and 15–40g protein per serve.",
     h1: "High-Protein Moringa Recipes Australia (Leaf Powder)",
@@ -536,7 +537,7 @@ const ARTICLE_SEO_OVERRIDES = {
     ogDescription: "What a certification label does and doesn't tell you, and how to check farm-grown moringa leaf powder: origin, drying, batch date and lab paperwork.",
     articleSection: "Moringa",
   },
-  "how-to-make-moringa-tea-recipes-2026": {
+: {
     title: "How to Make Moringa Tea from Powder (AU Guide)",
     description: "Make moringa tea from leaf powder: basic cup, iced jar and warm milk methods, plus pouch sizes packed in Truganina, Melbourne.",
     h1: "How to Make Moringa Tea from Powder (Australia)",
@@ -576,7 +577,7 @@ const ARTICLE_SEO_OVERRIDES = {
     description: "Moringa leaf powder is not a whey replacement. Compare protein per serve, then see how a teaspoon fits into a shake you already make at home.",
     h1: "Moringa vs Whey Protein Australia: Not a Whey Substitute",
   },
-  "moringa-before-after-workout-timing-guide-2026": {
+: {
     title: "Moringa Before or After Workout? Timing Guide (AU)",
     description: "Moringa before or after workout? Timing is habit, not performance. Leaf powder 100g $11, 200g $22, 400g $40. Free AU shipping from $49.",
     h1: "Moringa Before or After Workout? Timing Guide (AU)",
@@ -604,7 +605,7 @@ const ARTICLE_SEO_OVERRIDES = {
     description: "Curry leaves and curry powder aren't interchangeable. What each is, when to use them, how many dried leaves equal fresh, and where to buy in Australia.",
     h1: "Curry Leaves vs Curry Powder: Different Things, Not Swaps",
   },
-  "moringa-wellness-shot-recipe-winter-2026": {
+: {
     title: "Moringa Shot Recipe: A Small Drink You Mix at Home",
     description: "A short recipe for a small moringa drink you mix at home with lemon and ginger. We sell the leaf powder only: 100g, 200g or 400g pouches.",
     h1: "Moringa Shot Recipe Australia: Powder You Mix, Not a Shot We Sell",
@@ -716,7 +717,7 @@ const CURATED_RELATED = {
   "moringa-brands-comparison-australia-2026": [
     "moringa-brands-comparison-australia-2026",
   ],
-  "how-to-add-moringa-to-diet": [
+: [
     "how-to-add-moringa-to-diet",
   ],
   "how-long-does-moringa-powder-last-storage-shelf-life-2026": [
@@ -755,7 +756,7 @@ const CURATED_RELATED = {
   "moringa-heavy-metals-lab-testing-australia-what-to-look-for-2026": [
     "moringa-heavy-metals-lab-testing-australia-what-to-look-for-2026",
   ],
-  "moringa-smoothie-recipes-australia-2026": [
+: [
     "moringa-smoothie-recipes-australia-2026",
   ],
   "natural-pre-workout-moringa-australia-2026": [
@@ -815,11 +816,11 @@ const MORINGA_SALES_SLUGS = new Set([
   "moringa-vs-whey-protein-comparison-2026",
   "moringa-capsules-vs-powder-which-is-better-2026",
   "what-does-moringa-powder-taste-like-honest-guide-2026",
-  "how-to-add-moringa-to-diet",
-  "moringa-smoothie-recipes-australia-2026",
-  "high-protein-moringa-recipes-australia-2026",
-  "how-to-make-moringa-tea-recipes-2026",
-  "moringa-wellness-shot-recipe-winter-2026",
+
+
+
+
+
 ]);
 const LAB_PDF = "/documents/nutrithrive-lab-report-summary.pdf";
 const CALC_SLUGS = new Set([
@@ -867,11 +868,11 @@ const MORINGA_OBJECTIONS = {
   "moringa-vs-whey-protein-comparison-2026": ["price", "use"],
   "moringa-capsules-vs-powder-which-is-better-2026": ["price"],
   "what-does-moringa-powder-taste-like-honest-guide-2026": ["taste"],
-  "how-to-add-moringa-to-diet": ["use"],
-  "moringa-smoothie-recipes-australia-2026": ["stock", "trust"],
-  "high-protein-moringa-recipes-australia-2026": ["stock", "trust"],
-  "how-to-make-moringa-tea-recipes-2026": ["taste", "stock"],
-  "moringa-wellness-shot-recipe-winter-2026": ["stock", "trust"],
+: ["use"],
+: ["stock", "trust"],
+: ["stock", "trust"],
+: ["taste", "stock"],
+: ["stock", "trust"],
 };
 function moringaMidCta(slug) {
   return `<aside class="article-mid-cta" aria-label="Shop moringa powder"><p><strong>Ready to try it?</strong> Leaf powder 100g ${MORINGA_PRICES.p100} · 200g ${MORINGA_PRICES.p200} · 400g ${MORINGA_PRICES.p400} (${MORINGA_PRICES.per100In400}/100g). Farm-grown, sun-dried, NMI lab summary, packed in Truganina. Free AU shipping from $49.</p><p class="btn-row"><a class="btn btn-primary" href="/products/moringa-powder/" data-funnel-event="article_mid_product_click" data-article="${esc(slug)}" data-product="moringa-400g">Choose your pouch</a> <a class="btn btn-secondary" href="/products/moringa-powder/100g/" data-funnel-event="article_mid_trial_click" data-article="${esc(slug)}" data-product="moringa-powder">Try 100g for ${MORINGA_PRICES.p100}</a></p></aside>`;
@@ -982,7 +983,7 @@ const ARTICLE_CONVERSION_PATHS = {
     cta: "See sun-dried moringa",
     links: [["What to check when choosing moringa", "how-to-choose-moringa-powder-australia-2026"]],
   },
-  "how-to-add-moringa-to-diet": {
+: {
     kicker: "Use it in these mixes",
     title: "NutriThrive Moringa Powder",
     body: "Leaf powder grown on our family farm in Gujarat and packed in Truganina for everyday food mixing. Free AU shipping from $49.",
@@ -992,7 +993,7 @@ const ARTICLE_CONVERSION_PATHS = {
       ["High-protein moringa recipes Australia", "high-protein-moringa-recipes-australia-2026"],
     ],
   },
-  "how-to-make-moringa-tea-recipes-2026": {
+: {
     kicker: "For these cups",
     title: "Shop moringa powder for tea and lattes",
     body: "Sun-dried leaf powder for lemon tea, ginger cups, and the paste-first latte. Packed in Truganina. Free AU shipping from $49.",
@@ -1048,7 +1049,7 @@ const ARTICLE_CONVERSION_PATHS = {
       ["Curry leaf substitute guide", "curry-leaves-substitute-what-to-use-2026"],
     ],
   },
-  "moringa-smoothie-recipes-australia-2026": {
+: {
     kicker: "For these recipes",
     title: "NutriThrive Moringa Powder",
     body: "Leaf powder grown on our family farm in Gujarat and packed in Truganina for the smoothies above. Stock the pouch.",
@@ -1833,7 +1834,7 @@ ${`<div class="announce"><span class="announce-full">Free AU shipping from $49</
         <li><a href="/products/black-tea/">Darjeeling tea</a></li>
         <li><a href="/products/curry-leaves/">Curry leaves</a></li>
         <li><a href="/products/moringa-soap/">Handmade soap</a></li>
-        <li><a href="/products/diwali-gift-box/">Christmas Gift Box</a></li>
+        <li><a href="/products/christmas-gift-box/">Christmas Gift Box</a></li>
         <li><a href="/products/gift-pack/">Gift pack</a></li>
       </ul>
     </div>
@@ -2315,7 +2316,7 @@ const PDP = {
       [
         "Good gift?",
         {
-          html: `Yes. It's also in the <a href="/products/diwali-gift-box/">Christmas Gift Box</a>.`,
+          html: `Yes. It's also in the <a href="/products/christmas-gift-box/">Christmas Gift Box</a>.`,
         },
       ],
     ],
@@ -2451,7 +2452,7 @@ const PDP = {
       [
         "Is there a version without moringa?",
         {
-          html: `Yes, the <a href="/products/diwali-gift-box/">Christmas Gift Box</a>.`,
+          html: `Yes, the <a href="/products/christmas-gift-box/">Christmas Gift Box</a>.`,
         },
       ],
       [
@@ -3795,7 +3796,7 @@ function melbourneBuildDate(now = new Date()) {
 }
 
 function diwaliGiftListingOpen(now = new Date()) {
-  // Product renamed to Christmas Gift Box; keep URL /products/diwali-gift-box/.
+  // Product renamed to Christmas Gift Box; URL /products/christmas-gift-box/ (cart id remains diwali-gift-box).
   return false;
 }
 
@@ -3816,7 +3817,7 @@ function melbournePage() {
   const curryHref = "/products/curry-leaves/";
   const teaHref = "/products/black-tea/";
   const soapHref = "/products/moringa-soap/";
-  const diwaliHref = "/products/diwali-gift-box/";
+  const diwaliHref = "/products/christmas-gift-box/";
   const powder100Href = "/products/moringa-powder/100g/";
   const leavesGuideHref = r.article("where-to-buy-moringa-leaves-australia");
   const christmasOrderLine =
@@ -4215,7 +4216,7 @@ function journalIndex(articles, opts = {}) {
         <p class="lede">${topicFilter
           ? `Every ${esc(topicFilter.name.toLowerCase())} guide, in one place.`
           : "Clear answers about choosing, using and storing our products—from the team that grows and manufactures our moringa and curry leaves."}</p>
-        ${topicFilter ? "" : `<p class="purchase-note">Christmas gifts: <a href="/products/diwali-gift-box/">$20 Christmas gift box</a> · Order by Fri 18 Dec for Christmas delivery to metro areas.</p>`}
+        ${topicFilter ? "" : `<p class="purchase-note">Christmas gifts: <a href="/products/christmas-gift-box/">$20 Christmas gift box</a> · Order by Fri 18 Dec for Christmas delivery to metro areas.</p>`}
         <form class="journal-search" role="search" data-journal-search-form>
           <label for="journal-search">What would you like to know?</label>
           <div class="journal-search-box">
@@ -4875,7 +4876,7 @@ function articlePage(meta, prose, allArticles, liveSeo = null) {
   const powderAnchors = `<a href="/products/moringa-powder/">moringa powder $11</a> · <a href="/products/moringa-powder/">Shop moringa powder</a>`;
   const nextStep = firstScreen
     ? (meta.slug === "diwali-hampers-australia"
-        ? `<p class="article-next-step"><a href="/products/diwali-gift-box/" data-funnel-event="article_early_product_click" data-article="${esc(meta.slug)}" data-product="diwali-gift-box">Shop Christmas gift box</a></p>`
+        ? `<p class="article-next-step"><a href="/products/christmas-gift-box/" data-funnel-event="article_early_product_click" data-article="${esc(meta.slug)}" data-product="diwali-gift-box">Shop Christmas gift box</a></p>`
         : meta.slug === "moringa-chemist-warehouse-vs-nutrithrive-quality-test-2025"
         ? `<p class="article-next-step"><a href="/products/moringa-powder/">Try a 100g pouch, $11</a>. ${powderAnchors}</p>`
         : meta.slug === "rosabella-moringa-reviews-legit-or-overhyped-2026"
