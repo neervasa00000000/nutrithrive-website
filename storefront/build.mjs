@@ -4259,7 +4259,7 @@ function journalIndex(articles, opts = {}) {
             const extra = preview ? cards.slice(JOURNAL_PREVIEW_LIMIT) : [];
             const moreHref = topicHref(topic.slug);
             return `<section class="journal-section" aria-labelledby="${id}">
-              <div class="section-head"><div><p class="kicker">${topicFilter ? "All guides" : "Browse by topic"}</p><h2 id="${id}">${esc(topic.name)}</h2></div>${preview ? `<a href="${moreHref}">Explore all ${total}</a>` : ""}</div>
+              <div class="section-head"><div><p class="kicker">${topicFilter ? "All guides" : "Browse by topic"}</p><h2 id="${id}">${esc(topic.name)}</h2></div>${!topicFilter ? `<a href="${moreHref}">Explore all ${total}</a>` : ""}</div>
               <div class="journal-grid${preview ? " journal-grid--preview" : ""}">${shown.map((article) => articleCard(article)).join("")}${extra.map((article) => articleCard(article, true)).join("")}</div>
               ${preview ? `<p class="journal-more"><a class="btn btn-secondary" href="${moreHref}">Explore all ${total} guides</a></p>` : ""}
             </section>`;
