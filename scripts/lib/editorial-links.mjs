@@ -17,6 +17,10 @@ export function improveEditorialLinks(html) {
   const canonical = html.match(/<link\b[^>]*rel="canonical"[^>]*href="[^"]*\/blog\/([^"/]+)\/?"/i)?.[1];
   if (!canonical) return html;
   let out = html.replace(/<strong>Cluster hub:<\/strong>/g, '<strong>Related guide:</strong>');
+  // Legacy sections disappeared when the buying guides were consolidated.
+  out = out.replaceAll('/blog/dried-curry-leaves-australia-guide#woolworths-coles-aldi', '/blog/curry-leaves-coles-woolworths-australia-2026#curry-leaves-at-coles');
+  out = out.replaceAll('/blog/darjeeling-black-tea-australia-guide#where-to-buy', '/blog/darjeeling-black-tea-australia-guide#quick-answer');
+  out = out.replaceAll('/blog/darjeeling-black-tea-australia-guide#first-flush-vs-second-flush', '/blog/darjeeling-black-tea-australia-guide#what-to-check');
   const self = new RegExp(`<a\\b([^>]*?)href="(?:https://nutrithrive\\.com\\.au)?/blog/${canonical}/?"([^>]*)>([\\s\\S]*?)</a>`, 'g');
   out = out.replace(self, (anchor, before, after, text) => {
     // Preserve the breadcrumb's current-page semantics.

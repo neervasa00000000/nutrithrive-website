@@ -21,6 +21,11 @@ const errors = [];
 const deskSeo = JSON.parse(fs.readFileSync(path.join(ROOT, "storefront/seo-desk-2026-10-15.json"), "utf8"));
 const notes = [];
 const approvedSeoChanges = {
+  // Australia buying-intent refresh, 1 December 2026.
+  "blog/curry-leaves-coles-woolworths-australia-2026.html": {
+    title: "Curry Leaves at Coles & Woolworths: Fresh vs Dried (AU)",
+    description: "Buying curry leaves in Australia? Check Coles and Woolworths local stock, compare fresh and dried leaves, or order whole dried leaves: $7 for 30g.",
+  },
   "blog/moringa-powder-hair-growth-australia-2026.html": {
     description: "Moringa powder for hair growth in Australia: food, not a hair-loss treatment. Evidence, nutrition limits and when to see your GP. Leaf powder $11/100g.",
   },

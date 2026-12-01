@@ -1,0 +1,45 @@
+{
+  "updated": "2026-12-01",
+  "market": "Australia",
+  "language": "en-AU",
+  "reporting": "Search Console Country: Australia; compare equal complete periods by query, landing page and device",
+  "objective": "More Australian organic product visits and purchases; top-five query positions are goals, not guaranteed results",
+  "priorities": [
+    {
+      "page": "/blog/curry-leaves-coles-woolworths-australia-2026",
+      "keywords": ["curry leaves coles", "curry leaves woolworths", "dried curry leaves coles", "dried curry leaves woolworths"],
+      "basis": "Observed in Australia-filtered Search Console, 2–29 November 2026",
+      "intent": "Find fresh versus dried leaves and check local stock",
+      "purchaseDestination": "/products/curry-leaves/"
+    },
+    {
+      "page": "/blog/darjeeling-black-tea-australia-guide",
+      "keywords": ["darjeeling tea woolworths", "darjeeling tea coles"],
+      "basis": "Observed in Australia-filtered Search Console, 2–29 November 2026",
+      "intent": "Compare tea bags and loose leaf, local stock and delivered cost",
+      "purchaseDestination": "/products/black-tea/"
+    },
+    {
+      "page": "/blog/darjeeling-tea-vs-english-breakfast-comparison-2026",
+      "keywords": ["darjeeling tea vs english breakfast"],
+      "basis": "Observed in Australia-filtered Search Console; lower priority than supermarket buying queries because local impressions are limited",
+      "intent": "Choose a tea style",
+      "purchaseDestination": "/products/black-tea/"
+    },
+    {
+      "page": "/blog/handmade-soap-australia-melt-and-pour-guide",
+      "keywords": ["handmade soap australia", "melt and pour soap australia"],
+      "basis": "Research candidates; not validated by the current top-query sample",
+      "intent": "Understand soap ingredients and manufacture",
+      "purchaseDestination": "/products/moringa-soap/"
+    }
+  ],
+  "guardrails": [
+    "Prices in AUD; Australian delivery information; free AU shipping from $49",
+    "Preserve ranking URLs and use existing guides rather than create near-duplicate keyword pages",
+    "Do not imply a national retailer listing confirms local stock",
+    "Keep historical retailer checks dated; do not fabricate current checks or test results",
+    "Resolve moringa retail-food status before expanding food promotions",
+    "Prioritize relevant Australian editorial links and real business relationships; no purchased ranking links"
+  ]
+}
