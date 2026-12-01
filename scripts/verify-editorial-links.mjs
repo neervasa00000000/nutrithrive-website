@@ -34,6 +34,13 @@ assert.equal((curry.match(/class="answer-box"/g) || []).length, 1, 'Curry buying
 assert.ok(curry.includes('id="compare-dried-packs"'), 'Dried-pack comparison checklist missing');
 assert.ok(curry.includes('9 November 2026'), 'Historical curry retailer checks must stay dated');
 assert.ok(curry.includes('Postage applies below $49'), 'Curry pack price must disclose postage');
+for (const file of ['dried-curry-leaves-australia-guide', 'darjeeling-black-tea-australia-guide']) {
+  const html = fs.readFileSync(`site/blog/${file}.html`, 'utf8');
+  const related = html.match(/<nav class="article-related"[\s\S]*?<\/nav>/)?.[0] || '';
+  assert.ok(related, `Missing recommendations: ${file}`);
+  assert.ok(!related.includes('moringa-patches'), `Unrelated patch recommendation: ${file}`);
+  assert.ok(!related.includes(`href="/blog/${file}"`), `Self recommendation after merge: ${file}`);
+}
 // Inspect the links readers actually follow, including cross-page fragments.
 const sitemap = fs.readFileSync('site/sitemap.xml', 'utf8');
 for (const file of fs.readdirSync('site/blog').filter(f => f.endsWith('.html'))) {

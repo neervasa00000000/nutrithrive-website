@@ -763,7 +763,8 @@ const CURATED_RELATED = {
     "natural-pre-workout-moringa-australia-2026",
   ],
   "dried-curry-leaves-australia-guide": [
-    "dried-curry-leaves-australia-guide",
+    "curry-leaves-coles-woolworths-australia-2026",
+    "curry-leaves-dahl-recipe-30-minutes-australia-2026",
   ],
   "dried-curry-leaves-quality-guide-how-to-use": [
     "dried-curry-leaves-quality-guide-how-to-use",
@@ -4747,12 +4748,12 @@ function articlePage(meta, prose, allArticles, liveSeo = null) {
   const priorityArticle = JOURNAL_PRIORITY.map((slug) => topicArticles.find((article) => article.slug === slug))
     .find((article) => article && article.slug !== meta.slug);
   const curatedRelated = (CURATED_RELATED[meta.slug] || []).map((slug) => allArticles.find((article) => article.slug === slug)).filter(Boolean);
-  const globalRelated = JOURNAL_PRIORITY.map((slug) => allArticles.find((article) => article.slug === slug)).filter(Boolean);
-  const currentGlobalIndex = allArticles.findIndex((article) => article.slug === meta.slug);
-  const neighboringArticles = allArticles.length > 1
-    ? [allArticles[(currentGlobalIndex + 1) % allArticles.length], allArticles[(currentGlobalIndex + 2) % allArticles.length]]
-    : [];
-  const relatedArticles = [...curatedRelated, priorityArticle,...nextArticles,...globalRelated,...neighboringArticles]
+  // Resolve merged articles before choosing three links. Global popularity and
+  // file order are not useful recommendations for an unrelated product topic.
+  const relatedArticles = [...curatedRelated, priorityArticle, ...nextArticles, ...topicArticles]
+    .filter(Boolean)
+    .map((article) => allArticles.find((candidate) => candidate.slug === (JOURNAL_REDIRECTS[article.slug] || article.slug)))
+    .filter((article) => article && !NOINDEX_BLOG_SLUGS.has(article.slug) && !JOURNAL_EXTERNAL_REDIRECTS[article.slug] && !REDIRECTED_JOURNAL_SLUGS.has(article.slug))
     .filter((article, index, list) => article && article.slug !== meta.slug && list.findIndex((item) => item?.slug === article.slug) === index)
     .slice(0, 3);
   const dates = articleDates(prose);
