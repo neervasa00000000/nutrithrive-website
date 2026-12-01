@@ -100,7 +100,9 @@
       return;
     }
     const dedupeKey = `nt-purchase-sent-${orderId}`;
-    if (localStorage.getItem(dedupeKey)) {
+    let alreadySent = false;
+    try { alreadySent = Boolean(localStorage.getItem(dedupeKey)); } catch { /* storage may be blocked */ }
+    if (alreadySent) {
       const snapshot = readPurchaseSnapshot();
       const items = snapshotItems(snapshot);
       persistLastOrder(items);
@@ -112,17 +114,21 @@
     persistLastOrder(items);
     renderRetention(items);
 
+    // URL parameters display a receipt, but are not evidence of a captured payment.
+    // Only the snapshot saved after capture may trigger the recovery purchase event.
+    if (!snapshot || !items.length) return;
+
     if (window._ntPurchaseInflight === orderId) return;
     window._ntPurchaseInflight = orderId;
 
-    const purchaseValue = Number(snapshot?.value || (hasValue ? value : 0));
-    const shippingValue = Number(snapshot?.shipping || 0);
+    const shippingValue = Number(snapshot.shipping || 0);
+    const purchaseValue = Math.max(0, Number((Number(snapshot.value) - shippingValue).toFixed(2)));
     let analyticsSent = false;
     let recorded = false;
     const recordPurchase = () => {
       if (recorded) return;
       recorded = true;
-      localStorage.setItem(dedupeKey, new Date().toISOString());
+      try { localStorage.setItem(dedupeKey, new Date().toISOString()); } catch { /* keep receipt usable */ }
     };
 
     if (items.length && window.NT?.trackEcommerce) {

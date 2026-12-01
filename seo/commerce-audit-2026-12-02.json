@@ -1,0 +1,96 @@
+{
+  "date": "2026-12-02",
+  "timezone": "Australia/Melbourne",
+  "market": "Australia",
+  "merchantCenter": {
+    "accountId": "5715011465",
+    "initialStatus": {
+      "total": 10,
+      "approved": 8,
+      "limited": 1,
+      "notApproved": 1
+    },
+    "completed": [
+      {
+        "action": "Restricted active products-feed.csv source to Australia only",
+        "sourceId": "10739360827",
+        "evidence": "Saved source setup displayed Countries: Australia; previously Australia plus 92 countries."
+      },
+      {
+        "action": "Restricted automatically discovered website source to Australia only",
+        "sourceId": "10604478789",
+        "evidence": "Saved source setup displayed Countries: Australia; processed product-country table still showed old regions immediately after save."
+      },
+      {
+        "action": "Disabled Google/ads product visibility for incorrectly discovered fibre article",
+        "offerId": "8693541826411914466",
+        "evidence": "Show on Google once approved became unchecked; ads became unchecked and disabled. Blog remains published and indexed normally."
+      },
+      {
+        "action": "Updated obsolete Diwali gift title to current Christmas gift title",
+        "offerId": "NT-DIWALI-BOX",
+        "title": "NutriThrive Christmas Gift Box \u2014 Darjeeling Tea, Curry Leaves & Handmade Soap",
+        "evidence": "Product table displayed the updated title and A$20.00 price."
+      }
+    ],
+    "verified": {
+      "freeListings": "Enabled on active uploaded feed",
+      "australianDeliveryThresholdAUD": 49,
+      "accountIssue": "No Google Ads account linked. No paid account linking or advertising initiated.",
+      "pricesAUD": {
+        "100g": 11,
+        "200g": 22,
+        "400g": 40,
+        "tea100g": 7.5,
+        "curryLeaves30g": 7,
+        "giftPack": 35,
+        "christmasBox": 20
+      }
+    },
+    "unresolved": [
+      {
+        "issue": "Soap missing shipping_weight",
+        "offerId": "nt-soap-95g",
+        "catalogueWeight": "95 g",
+        "attempt": "Entered 95 g and equivalent 0.095 kg in product editor. Save returned No changes. Correction not confirmed; issue remains unresolved."
+      },
+      {
+        "issue": "Manual feed freshness",
+        "detail": "products-feed.csv latest upload shown as 17 October 2026. Generated XML feed exists but was not substituted; would require reconciling current Merchant IDs to prevent duplicates."
+      },
+      {
+        "issue": "Country processing",
+        "detail": "Source settings saved Australia only. Allow Google processing before interpreting product-level country counts."
+      }
+    ]
+  },
+  "checkout": {
+    "liveChecks": [
+      "Curry leaves add-to-cart showed confirmation",
+      "Cart and payment totals matched at AUD 56.50 with free AU shipping",
+      "PayPal and card iframe controls loaded",
+      "390 x 844 mobile layout showed summary and payment controls",
+      "Removed the one test-added curry-leaf quantity; original cart subtotal AUD 49.50 with free shipping restored",
+      "Temporary viewport reset"
+    ],
+    "paidOrderPlaced": false,
+    "captureEndToEndVerified": false,
+    "codeFixes": [
+      "GA4 purchase value excludes shipping on approval and thank-you recovery",
+      "Thank-you URL parameters alone cannot emit purchase without matching captured-order snapshot",
+      "Receipt recovery handles blocked persistent storage",
+      "Regression tests cover shipping/free shipping, matching snapshot, duplicate suppression and blocked storage"
+    ],
+    "checks": [
+      "npm run ci passed",
+      "npm run verify:purchase passed",
+      "node scripts/verify-payment-checkout.mjs passed after limiting generated changes"
+    ]
+  },
+  "measurement": {
+    "ga4RevenueVerified": false,
+    "reason": "Analytics browser did not finish loading; no real completed order used for verification.",
+    "documentation": "https://developers.google.com/analytics/devguides/collection/ga4/reference/events"
+  },
+  "scope": "No product price changes, paid advertising, new tracking pixels, purchased links or additional outreach in this pass. Ranking gains and sales gains are not yet measured."
+}

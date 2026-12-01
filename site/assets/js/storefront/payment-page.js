@@ -102,8 +102,9 @@ function markPurchaseSent(transactionId) {
 
 function sendPurchaseFromApproval(transactionId, orderValue, shippingValue, items) {
   if (!transactionId || purchaseAlreadySent(transactionId)) return false;
-  const value = Number(orderValue);
   const shipping = Number.isFinite(Number(shippingValue)) ? Number(shippingValue) : 0;
+  // GA4 purchase value excludes delivery; the captured payment total still includes it.
+  const value = Math.max(0, Number((Number(orderValue) - shipping).toFixed(2)));
   const rows = (items || []).map(function (item) {
     return {
       id: item.id || item.sku,

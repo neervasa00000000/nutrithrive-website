@@ -1,7 +1,7 @@
 {
   "prepared": "2026-12-01",
   "market": "Australia",
-  "status": "Drafts only. No messages, applications, payments or product samples sent.",
+  "status": "Three initial enquiries sent on 2026-12-02 (Australia/Melbourne). No listings accepted, backlinks acquired, payments, project commitments or product samples confirmed.",
   "rules": [
     "Verify the existing listing and recipient before contact; do not create duplicate profiles",
     "No requests for guaranteed rankings or compulsory dofollow links",
@@ -13,26 +13,55 @@
       "name": "Wyndham City Business Directory",
       "source": "https://www.wyndham.vic.gov.au/services/business-investment/business-support/promoting-your-business",
       "fit": "Local Truganina business; eligibility depends on a Wyndham address or registered ABN",
-      "nextStep": "Check whether NutriThrive is already listed and verify current business details before using the council registration/update form",
+      "nextStep": "Await council reply about any existing entry and required listing details; do not submit a duplicate.",
       "destination": "https://nutrithrive.com.au/about",
-      "draft": "NutriThrive packs orders in Truganina, including Darjeeling tea, whole dried curry leaves and handmade soap. We would like to check whether our business already has a directory entry and which details are required to keep it accurate. Our website is https://nutrithrive.com.au/."
+      "draft": "NutriThrive packs orders in Truganina, including Darjeeling tea, whole dried curry leaves and handmade soap. We would like to check whether our business already has a directory entry and which details are required to keep it accurate. Our website is https://nutrithrive.com.au/.",
+      "outreach": {
+        "sentDate": "2026-12-02",
+        "timezone": "Australia/Melbourne",
+        "status": "Sent; awaiting reply",
+        "channel": "Gmail from nutrithrive0@gmail.com",
+        "recipient": "mail@wyndham.vic.gov.au",
+        "subject": "NutriThrive Wyndham business directory enquiry",
+        "verification": "Gmail displayed Message sent",
+        "existingListingCheck": "Official directory keyword search for NutriThrive returned no results; requested confirmation before creating an entry."
+      }
     },
     {
       "name": "Australian Tea Masters — Australian Tea Directory",
       "source": "https://wordpress.australianteamasters.com.au/tea-directory/",
       "fit": "Australian directory explicitly includes tea retailers; listings are curated",
-      "nextStep": "Confirm current submission process, eligibility, any fees and existing listing; do not assume acceptance or a ranking benefit",
+      "nextStep": "Await eligibility and process response. Obtain user approval before any paid listing commitment.",
       "destination": "https://nutrithrive.com.au/products/black-tea/",
-      "draft": "NutriThrive is a Truganina-based online retailer offering 100g Darjeeling loose leaf tea sourced from a Darjeeling family farm. Could you advise whether this fits your Tea Retailers directory category and what information you require? Product information is at https://nutrithrive.com.au/products/black-tea/. We are based in Australia; we do not claim the tea is Australian-grown."
+      "draft": "NutriThrive is a Truganina-based online retailer offering 100g Darjeeling loose leaf tea sourced from a Darjeeling family farm. Could you advise whether this fits your Tea Retailers directory category and what information you require? Product information is at https://nutrithrive.com.au/products/black-tea/. We are based in Australia; we do not claim the tea is Australian-grown.",
+      "outreach": {
+        "sentDate": "2026-12-02",
+        "timezone": "Australia/Melbourne",
+        "status": "Sent; awaiting reply",
+        "channel": "Gmail from nutrithrive0@gmail.com",
+        "recipient": "hello@australianteamasters.com.au",
+        "subject": "Australian Tea Directory eligibility enquiry from NutriThrive",
+        "verification": "Gmail displayed Message sent",
+        "existingListingCheck": "Directory displayed one business, Australian Tea Masters. Asked the main official contact to confirm directory availability, eligibility, process and fees."
+      }
     },
     {
       "name": "Cook Republic",
       "source": "https://www.cookrepublic.com/contact/",
       "locationEvidence": "https://www.cookrepublic.com/about/",
       "fit": "Sydney recipe developer offers work with producers and growers; cooking audience is relevant to culinary curry leaves",
-      "nextStep": "Enquire about an independently developed dried-curry-leaf recipe and photography project; obtain scope and quote for user review before any commitment",
+      "nextStep": "Await scope and indicative quote. No project or advertising budget committed; review any proposal with the user.",
       "destination": "https://nutrithrive.com.au/blog/dried-curry-leaves-australia-guide",
-      "draft": "We are NutriThrive in Truganina, Melbourne. Our whole dried curry leaves come from our family farm in Gujarat and are packed here in 30g pouches. We are exploring a practical recipe and photography project showing Australian home cooks how to use dried leaves. Is this a fit for your producer work, and could you share your process and indicative project options? Our buying guide is https://nutrithrive.com.au/blog/dried-curry-leaves-australia-guide. Any coverage and links would remain at your editorial discretion."
+      "draft": "We are NutriThrive in Truganina, Melbourne. Our whole dried curry leaves come from our family farm in Gujarat and are packed here in 30g pouches. We are exploring a practical recipe and photography project showing Australian home cooks how to use dried leaves. Is this a fit for your producer work, and could you share your process and indicative project options? Our buying guide is https://nutrithrive.com.au/blog/dried-curry-leaves-australia-guide. Any coverage and links would remain at your editorial discretion.",
+      "outreach": {
+        "sentDate": "2026-12-02",
+        "timezone": "Australia/Melbourne",
+        "status": "Sent; awaiting reply",
+        "channel": "Official contact form",
+        "recipient": "Cook Republic / Sneh Roy",
+        "subject": "NutriThrive recipe and photography enquiry",
+        "verification": "Contact form displayed: Thank you for your message, I will try to get back to you at the earliest."
+      }
     }
   ]
 }
