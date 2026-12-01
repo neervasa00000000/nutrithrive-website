@@ -1,0 +1,38 @@
+{
+  "prepared": "2026-12-01",
+  "market": "Australia",
+  "status": "Drafts only. No messages, applications, payments or product samples sent.",
+  "rules": [
+    "Verify the existing listing and recipient before contact; do not create duplicate profiles",
+    "No requests for guaranteed rankings or compulsory dofollow links",
+    "Paid collaborations need a separately approved budget and appropriate sponsored or nofollow links",
+    "A prospect is not an acquired backlink; acceptance and referral traffic are unconfirmed"
+  ],
+  "prospects": [
+    {
+      "name": "Wyndham City Business Directory",
+      "source": "https://www.wyndham.vic.gov.au/services/business-investment/business-support/promoting-your-business",
+      "fit": "Local Truganina business; eligibility depends on a Wyndham address or registered ABN",
+      "nextStep": "Check whether NutriThrive is already listed and verify current business details before using the council registration/update form",
+      "destination": "https://nutrithrive.com.au/about",
+      "draft": "NutriThrive packs orders in Truganina, including Darjeeling tea, whole dried curry leaves and handmade soap. We would like to check whether our business already has a directory entry and which details are required to keep it accurate. Our website is https://nutrithrive.com.au/."
+    },
+    {
+      "name": "Australian Tea Masters — Australian Tea Directory",
+      "source": "https://wordpress.australianteamasters.com.au/tea-directory/",
+      "fit": "Australian directory explicitly includes tea retailers; listings are curated",
+      "nextStep": "Confirm current submission process, eligibility, any fees and existing listing; do not assume acceptance or a ranking benefit",
+      "destination": "https://nutrithrive.com.au/products/black-tea/",
+      "draft": "NutriThrive is a Truganina-based online retailer offering 100g Darjeeling loose leaf tea sourced from a Darjeeling family farm. Could you advise whether this fits your Tea Retailers directory category and what information you require? Product information is at https://nutrithrive.com.au/products/black-tea/. We are based in Australia; we do not claim the tea is Australian-grown."
+    },
+    {
+      "name": "Cook Republic",
+      "source": "https://www.cookrepublic.com/contact/",
+      "locationEvidence": "https://www.cookrepublic.com/about/",
+      "fit": "Sydney recipe developer offers work with producers and growers; cooking audience is relevant to culinary curry leaves",
+      "nextStep": "Enquire about an independently developed dried-curry-leaf recipe and photography project; obtain scope and quote for user review before any commitment",
+      "destination": "https://nutrithrive.com.au/blog/dried-curry-leaves-australia-guide",
+      "draft": "We are NutriThrive in Truganina, Melbourne. Our whole dried curry leaves come from our family farm in Gujarat and are packed here in 30g pouches. We are exploring a practical recipe and photography project showing Australian home cooks how to use dried leaves. Is this a fit for your producer work, and could you share your process and indicative project options? Our buying guide is https://nutrithrive.com.au/blog/dried-curry-leaves-australia-guide. Any coverage and links would remain at your editorial discretion."
+    }
+  ]
+}

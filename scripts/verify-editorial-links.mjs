@@ -29,6 +29,11 @@ const tea = fs.readFileSync('site/blog/darjeeling-black-tea-australia-guide.html
 assert.equal((tea.match(/class="answer-box"/g) || []).length, 1, 'Tea buying guide repeats its opening answer');
 assert.ok(tea.includes('9 November 2026'), 'Historical supermarket checks must stay dated');
 assert.ok(tea.includes('Postage applies below $49'), 'Single-pack prices must not imply free delivery');
+const curry = fs.readFileSync('site/blog/dried-curry-leaves-australia-guide.html', 'utf8');
+assert.equal((curry.match(/class="answer-box"/g) || []).length, 1, 'Curry buying guide repeats its opening answer');
+assert.ok(curry.includes('id="compare-dried-packs"'), 'Dried-pack comparison checklist missing');
+assert.ok(curry.includes('9 November 2026'), 'Historical curry retailer checks must stay dated');
+assert.ok(curry.includes('Postage applies below $49'), 'Curry pack price must disclose postage');
 // Inspect the links readers actually follow, including cross-page fragments.
 const sitemap = fs.readFileSync('site/sitemap.xml', 'utf8');
 for (const file of fs.readdirSync('site/blog').filter(f => f.endsWith('.html'))) {

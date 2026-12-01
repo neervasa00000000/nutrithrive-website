@@ -1069,7 +1069,7 @@ const ARTICLE_CONVERSION_PATHS = {
   "dried-curry-leaves-australia-guide": {
     kicker: "Ready for the pantry",
     title: "Dried curry leaves from our farm",
-    body: "Keep a pouch in the pantry. 30g of whole dried curry leaves for $7. Add Darjeeling tea or a handmade soap to reach free shipping from $49.",
+    body: "Whole dried curry leaves, 30g for $7, packed in Truganina. Postage applies below $49; Australian orders of $49 or more ship free.",
     cta: "Get dried curry leaves",
     links: [["Curry leaf recipes beyond dal", "curry-leaves-recipes-beyond-dal"]],
   },

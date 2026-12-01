@@ -6,29 +6,52 @@
   "objective": "More Australian organic product visits and purchases; top-five query positions are goals, not guaranteed results",
   "priorities": [
     {
+      "page": "/blog/dried-curry-leaves-australia-guide",
+      "keywords": [
+        "dried curry leaves",
+        "where to buy dried curry leaves australia"
+      ],
+      "basis": "Australia-filtered Search Console shows this established page receiving most supermarket curry-leaf impressions. Preserve the URL and metadata while clarifying dried-pack comparison intent.",
+      "intent": "Compare whole dried packs, pack size, storage and delivered cost",
+      "purchaseDestination": "/products/curry-leaves/"
+    },
+    {
       "page": "/blog/curry-leaves-coles-woolworths-australia-2026",
-      "keywords": ["curry leaves coles", "curry leaves woolworths", "dried curry leaves coles", "dried curry leaves woolworths"],
+      "keywords": [
+        "curry leaves coles",
+        "curry leaves woolworths",
+        "dried curry leaves coles",
+        "dried curry leaves woolworths"
+      ],
       "basis": "Observed in Australia-filtered Search Console, 2–29 November 2026",
       "intent": "Find fresh versus dried leaves and check local stock",
       "purchaseDestination": "/products/curry-leaves/"
     },
     {
       "page": "/blog/darjeeling-black-tea-australia-guide",
-      "keywords": ["darjeeling tea woolworths", "darjeeling tea coles"],
+      "keywords": [
+        "darjeeling tea woolworths",
+        "darjeeling tea coles"
+      ],
       "basis": "Observed in Australia-filtered Search Console, 2–29 November 2026",
       "intent": "Compare tea bags and loose leaf, local stock and delivered cost",
       "purchaseDestination": "/products/black-tea/"
     },
     {
       "page": "/blog/darjeeling-tea-vs-english-breakfast-comparison-2026",
-      "keywords": ["darjeeling tea vs english breakfast"],
+      "keywords": [
+        "darjeeling tea vs english breakfast"
+      ],
       "basis": "Observed in Australia-filtered Search Console; lower priority than supermarket buying queries because local impressions are limited",
       "intent": "Choose a tea style",
       "purchaseDestination": "/products/black-tea/"
     },
     {
       "page": "/blog/handmade-soap-australia-melt-and-pour-guide",
-      "keywords": ["handmade soap australia", "melt and pour soap australia"],
+      "keywords": [
+        "handmade soap australia",
+        "melt and pour soap australia"
+      ],
       "basis": "Research candidates; not validated by the current top-query sample",
       "intent": "Understand soap ingredients and manufacture",
       "purchaseDestination": "/products/moringa-soap/"
