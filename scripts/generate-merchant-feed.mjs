@@ -137,7 +137,7 @@ function absolute(url) {
   return new URL(url, LIVE).href;
 }
 
-const items = products.map((product) => `    <item>
+const renderItem = (product) => `    <item>
       <g:id>${xml(product.id)}</g:id>
       <g:title>${xml(product.title)}</g:title>
       <g:description>${xml(product.description)}</g:description>
@@ -155,7 +155,8 @@ const items = products.map((product) => `    <item>
       <g:size>${xml(product.size)}</g:size>` : ""}${product.multipack ? `
       <g:multipack>${xml(product.multipack)}</g:multipack>` : ""}${product.isBundle ? `
       <g:is_bundle>yes</g:is_bundle>` : ""}
-    </item>`).join("\n");
+    </item>`;
+const items = products.map(renderItem).join("\n");
 
 const feed = `<?xml version="1.0" encoding="UTF-8"?>
 <rss xmlns:g="http://base.google.com/ns/1.0" version="2.0">
@@ -170,3 +171,18 @@ ${items}
 
 fs.writeFileSync(OUT, feed);
 console.log(`Wrote ${path.relative(ROOT, OUT)} with ${products.length} products.`);
+
+// Manage the existing automatically discovered soap offer from an explicit source.
+// Keep its Merchant ID and product URL stable so Google replaces the discovered
+// entry rather than creating a second offer. The account connects this file to
+// English / AU / free online listings only.
+const soap = products.find((product) => product.dataId === "moringa-soap");
+const soapSource = PRODUCTS.find((product) => product.id === "moringa-soap");
+if (!soap || soap.price !== `${Number(soapSource.price).toFixed(2)} AUD` || !soap.image.startsWith("/assets/images/product_webp/")) {
+  throw new Error("Soap feed price and product image must match the storefront catalogue");
+}
+const soapFeed = feed.slice(0, feed.indexOf("    <item>"))
+  + renderItem({ ...soap, id: "nt-soap-95g" })
+  + "\n  </channel>\n</rss>\n";
+fs.writeFileSync(path.join(ROOT, "site", "google-merchant-soap.xml"), soapFeed);
+console.log("Wrote site/google-merchant-soap.xml for the existing soap offer, with catalogue delivery weight.");

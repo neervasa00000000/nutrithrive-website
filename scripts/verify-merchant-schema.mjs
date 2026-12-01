@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
+import { PRODUCTS } from '../storefront/js/data.js';
 
 // Check the generated JSON-LD that search engines consume, including all purchasable sizes.
 const root = path.resolve('site/products');
@@ -61,3 +62,16 @@ function verify(file) {
 walk(root);
 assert.ok(count >= 9, `Expected at least 9 offers, got ${count}`);
 console.log(`Merchant schema verified: ${count} offers, moringa variants, prices, shipping and returns.`);
+
+const soap = PRODUCTS.find(product => product.id === 'moringa-soap');
+const soapFeed = readFileSync('site/google-merchant-soap.xml', 'utf8');
+assert.equal((soapFeed.match(/<item>/g) || []).length, 1, 'Soap correction must contain only one offer');
+for (const field of [
+  '<g:id>nt-soap-95g</g:id>',
+  `<g:shipping_weight>${soap.weight} g</g:shipping_weight>`,
+  `<g:price>${Number(soap.price).toFixed(2)} AUD</g:price>`,
+  `<g:link>https://nutrithrive.com.au${soap.href}</g:link>`,
+  '<g:country>AU</g:country>',
+]) assert.ok(soapFeed.includes(field), `Soap correction missing ${field}`);
+assert.ok(soapFeed.includes('/assets/images/product_webp/'), 'Soap feed must use approved product imagery');
+console.log('Soap source verified: existing offer ID, catalogue weight/price, approved imagery and AU delivery.');
