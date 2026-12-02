@@ -1,4 +1,5 @@
 import fs from "node:fs";
+import { applyBlogShop, BLOG_SHOP_VERSION } from "../scripts/lib/blog-product-sidebar.mjs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { execFileSync } from "node:child_process";
@@ -37,6 +38,7 @@ const CSS_ASSET_VERSION = "20261119-shopping-2";
 const CART_CSS_ASSET_VERSION = "20261023-engagement-1";
 const LIVE_MODE = process.env.STOREFRONT_PRODUCTION === "1";
 const DESK_SEO = JSON.parse(fs.readFileSync(path.join(__dirname, "seo-desk-2026-10-15.json"), "utf8"));
+const BLOG_REFRESH = JSON.parse(fs.readFileSync(path.join(__dirname, "content/blog-refresh.json"), "utf8"));
 const MONEY_BLOG_EDITS = JSON.parse(fs.readFileSync(path.join(__dirname, "content/money-blogs.json"), "utf8"));
 const NEW_BLOGS = JSON.parse(fs.readFileSync(path.join(__dirname, "content/new-blogs.json"), "utf8"));
 function deskSeo(urlPath) {
@@ -1123,6 +1125,7 @@ const ARTICLE_CONVERSION_PATHS = {
 };
 
 function journalTopic(article) {
+  if (article.slug === "gifts-for-tea-lovers-australia") return "Darjeeling tea";
   if (article.slug === "moringa-vs-curry-leaves-difference-australia") return "Moringa guides";
   const value = `${article.slug} ${article.title} ${article.category}`.toLowerCase();
   if (/curry|karipatta|tadka|dahl|diwali/.test(value)) return "Curry leaves";
@@ -1871,9 +1874,10 @@ function writePage(rel, html, destRoot = OUT) {
       process.env.STOREFRONT_REFRESH_PROTECTED_BLOGS !== "1" && fs.existsSync(path.join(destRoot, rel))) return;
   // Preserve existing HOLD articles during the October growth pass.
   // The kids dosage guide is an exception: its title, meta and end CTA are updated in this build.
-  const heldException = /is-moringa-safe-for-children-kids-dosage-2026/.test(rel) || Boolean(NEW_BLOGS[protectedSlug]);
+  const heldException = /is-moringa-safe-for-children-kids-dosage-2026/.test(rel) || Boolean(NEW_BLOGS[protectedSlug] || BLOG_REFRESH[protectedSlug]);
   if (!heldException && /^(?:blog|journal)\//.test(rel) && /health|pregnan|children|kids|dogs?|medical|blood|thyroid|cholesterol|pcos|menopause|anxiety|stress|gut|weight|sleep|iron|vitamin|magnesium|cortisol|berberine|inflamm|workout|pre-workout|side-effects|safe-for|diabet|allerg|medicat|liver|kidney|breast|detox|fertil|hormone|immune|dosage|powder-per-day|benefits-for-women|deficien/i.test(rel) && fs.existsSync(path.join(destRoot, rel))) return;
   html = applyLivePaths(html);
+  if (LIVE_MODE && /^blog\/[^/]+\.html$/.test(rel) && rel !== "blog/index.html") html = applyBlogShop(html, rel.slice(5, -5));
   const file = path.join(destRoot, rel);
   fs.mkdirSync(path.dirname(file), { recursive: true });
   const cacheBusted = html.replace(
@@ -1882,7 +1886,7 @@ function writePage(rel, html, destRoot = OUT) {
       const version = assetPath.startsWith("/assets/fonts/")
         ? FONT_ASSET_VERSION
         : assetPath.includes("/assets/css/storefront-system")
-        ? (rel === "index.html" ? SHOPPING_ASSET_VERSION : rel === "pages/shop/cart.html" ? CART_CSS_ASSET_VERSION : CSS_ASSET_VERSION)
+        ? (rel.startsWith("blog/") ? BLOG_SHOP_VERSION : rel === "index.html" ? SHOPPING_ASSET_VERSION : rel === "pages/shop/cart.html" ? CART_CSS_ASSET_VERSION : CSS_ASSET_VERSION)
         : assetPath === "/assets/js/storefront/payment-page.js" ||
             assetPath === "/assets/js/storefront/payment-page.min.js"
           ? PAYMENT_ASSET_VERSION
@@ -4371,7 +4375,7 @@ function extractFaqPageSchema(slug) {
 }
 
 function extractArticleProse(slug, fallbackHtml) {
-  const moneyBlog = MONEY_BLOG_EDITS[slug] || NEW_BLOGS[slug];
+  const moneyBlog = BLOG_REFRESH[slug] || MONEY_BLOG_EDITS[slug] || NEW_BLOGS[slug];
   if (moneyBlog) return fs.readFileSync(path.join(__dirname, "content", moneyBlog.source), "utf8");
   const file = path.join(SITE, "blog", `${slug}.html`);
   let html = "";
@@ -4702,7 +4706,7 @@ const FORCE_BLOG_SEO = {
 };
 
 function articlePage(meta, prose, allArticles, liveSeo = null) {
-  const moneyBlog = MONEY_BLOG_EDITS[meta.slug] || NEW_BLOGS[meta.slug];
+  const moneyBlog = BLOG_REFRESH[meta.slug] || MONEY_BLOG_EDITS[meta.slug] || NEW_BLOGS[meta.slug];
   if (moneyBlog) allArticles = allArticles.filter(article => !NOINDEX_BLOG_SLUGS.has(article.slug) && !JOURNAL_REDIRECTS[article.slug] && !JOURNAL_EXTERNAL_REDIRECTS[article.slug] && !REDIRECTED_JOURNAL_SLUGS.has(article.slug));
   const shop = journalProduct(meta) || PRODUCTS[0];
   const seoOverride = ARTICLE_SEO_OVERRIDES[meta.slug];
@@ -4964,7 +4968,7 @@ function articlePage(meta, prose, allArticles, liveSeo = null) {
           ${nextStep}
           ${moneyBlog ? "" : `<p class="lede">${ledeHtml}</p>`}
           ${!moneyBlog && meta.slug === "moringa-vs-ashwagandha-comparison-2026" ? articleEndCta(meta.slug) : ""}
-          ${meta.slug === "moringa-patches-australia-review-do-they-work" ? "" : `<div class="article-hero"><img src="${heroSrc}" alt="${esc(seoOverride?.heroAlt || title)}" width="${seoOverride?.heroWidth || 1200}" height="${seoOverride?.heroHeight || 675}" fetchpriority="high"></div>`}
+          ${(meta.slug === "moringa-patches-australia-review-do-they-work" || BLOG_REFRESH[meta.slug]) ? "" : `<div class="article-hero"><img src="${heroSrc}" alt="${esc(seoOverride?.heroAlt || title)}" width="${seoOverride?.heroWidth || 1200}" height="${seoOverride?.heroHeight || 675}" fetchpriority="high"></div>`}
           ${seoOverride?.heroCaptionHtml || ""}
           ${moneyBlog || firstScreen ? "" : `<aside class="article-quick-product" aria-label="Related NutriThrive product">
             <div><span>Related product</span><strong>${esc(shownQuickLabel)}</strong>${isMoringaPowder && !isHealth ? `<small class="article-quick-facts">100g ${MORINGA_PRICES.p100} · 400g ${MORINGA_PRICES.p400} (${MORINGA_PRICES.per100In400}/100g) · <a href="${LAB_PDF}" data-funnel-event="article_lab_click" data-article="${esc(meta.slug)}">NMI lab report</a></small>` : ""}</div>

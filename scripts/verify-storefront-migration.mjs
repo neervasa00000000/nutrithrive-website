@@ -241,7 +241,7 @@ const approvedSeoChanges = {
 };
 
 // Explicitly approved metadata changes for the seven-blog CTR cleanup.
-const moneyBlogSeo = JSON.parse(fs.readFileSync(path.join(ROOT, "storefront/content/money-blogs.json"), "utf8"));
+const moneyBlogSeo = { ...JSON.parse(fs.readFileSync(path.join(ROOT, "storefront/content/money-blogs.json"), "utf8")), ...JSON.parse(fs.readFileSync(path.join(ROOT, "storefront/content/blog-refresh.json"), "utf8")) };
 for (const [slug, { title, description }] of Object.entries(moneyBlogSeo)) {
   approvedSeoChanges[`blog/${slug}.html`] = { ...approvedSeoChanges[`blog/${slug}.html`], title, description };
 }
@@ -399,7 +399,7 @@ for (const rel of generatedHtml) {
     errors.push(`${rel}: stale $49.50 free-shipping threshold`);
   }
   if (/^blog\/[^/]+\.html$/.test(rel) && rel !== "blog/index.html" && /content="index,\s*follow"/i.test(html)) {
-    if (!html.includes("article-quick-product") && !html.includes("article-next-step")) {
+    if (!html.includes("article-quick-product") && !html.includes("article-next-step") && !html.includes("blog-product-sidebar")) {
       errors.push(`${rel}: missing early article-to-product path`);
     }
     if (!html.includes("article-related")) errors.push(`${rel}: missing related article navigation`);
@@ -440,7 +440,7 @@ for (const [rel, expected, postage] of startHere) {
   const html = read(rel);
   if (!html) continue;
   const h1 = html.match(/<h1[^>]*>([^<]*)<\/h1>/i)?.[1]?.replaceAll("&amp;", "&");
-  if (h1 !== expected) errors.push(`${rel}: H1 is "${h1}"`);
+  if (h1 !== (moneyBlogSeo[rel.replace(/^blog\//, "").replace(/\.html$/, "")]?.h1 || expected)) errors.push(`${rel}: H1 is "${h1}"`);
   if (postage && !html.includes(postage)) errors.push(`${rel}: missing ${postage}`);
 }
 

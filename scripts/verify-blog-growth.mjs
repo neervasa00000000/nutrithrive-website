@@ -1,0 +1,40 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { applyBlogShop, blogShopProducts } from './lib/blog-product-sidebar.mjs';
+import { PRODUCTS } from '../storefront/js/data.js';
+let count = 0;
+for (const file of fs.readdirSync('site/blog').filter(f => f.endsWith('.html'))) {
+  const html = fs.readFileSync(`site/blog/${file}`, 'utf8');
+  if (!html.includes('class="wrap article-layout"')) continue;
+  const slug = file.slice(0, -5);
+  const block = html.match(/<!-- nt-blog-shop:start -->([\s\S]*?)<!-- nt-blog-shop:end -->/)?.[1];
+  assert.ok(block, `${slug}: shop sidebar missing`);
+  assert.equal((html.match(/nt-blog-shop:start/g) || []).length, 1, `${slug}: repeated sidebar`);
+  assert.equal(applyBlogShop(html, slug), html, `${slug}: sidebar must survive repeated builds without accumulating markup`);
+  assert.ok(block.includes('Free AU shipping from $49'), `${slug}: shipping disclosure`);
+  for (const [, src] of block.matchAll(/<img[^>]+src="([^"]+)"/g)) {
+    assert.ok(src.startsWith('/assets/images/product_webp/'), `${slug}: approved product folder`);
+    assert.ok(fs.existsSync(path.join('site', src)), `${slug}: sidebar image missing`);
+  }
+  assert.doesNotMatch(block, /href="\/products\/(?:moringa-powder|combo-pack|gift-pack)\/|width="(?:600|900|1254)"/, `${slug}: no new moringa food offer or oversized image`);
+  for (const id of (blogShopProducts(slug).length ? blogShopProducts(slug) : ['moringa-soap'])) {
+    const p = PRODUCTS.find(p => p.id === id);
+    assert.ok(block.includes(`href="${p.href}"`));
+    assert.ok(block.includes(`$${p.price.toFixed(2)} AUD`));
+  }
+  count++;
+}
+assert.equal(count, 119, 'All existing article layouts, including protected snapshots, need the shared shop component');
+for (const slug of ['ultra-processed-food-australia-what-it-means-how-much-you-eat-2026', 'eye-twitching-causes-magnesium-australia-2026', 'can-you-eat-green-sprouting-potatoes-australia-2026']) {
+  const html = fs.readFileSync(`site/blog/${slug}.html`, 'utf8');
+  assert.match(html, /<meta name="robots" content="noindex,\s*follow">/, `${slug}: keep existing noindex`);
+}
+const refresh = JSON.parse(fs.readFileSync('storefront/content/blog-refresh.json', 'utf8'));
+assert.equal(Object.keys(refresh).length, 12);
+for (const slug of Object.keys(refresh)) {
+  const html = fs.readFileSync(`site/blog/${slug}.html`, 'utf8');
+  assert.doesNotMatch(html, /class="article-hero"/, `${slug}: avoid repeating a large product picture before the answer`);
+  assert.match(html, /id="quick-answer"/);
+}
+console.log(`Blog growth checks passed: ${count} compact sidebars, 12 answer-led refreshes, preserved noindex decisions and catalogue prices.`);

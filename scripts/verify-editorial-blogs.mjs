@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { normalizeMetaText, metaContent } from './lib/seo-meta.mjs';
 
-const config = JSON.parse(fs.readFileSync('storefront/content/new-blogs.json', 'utf8'));
+const config = { ...JSON.parse(fs.readFileSync('storefront/content/new-blogs.json', 'utf8')), ...JSON.parse(fs.readFileSync('storefront/content/blog-refresh.json', 'utf8')) };
 const plain = html => normalizeMetaText(html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '').replace(/<[^>]+>/g, ' '));
 for (const [slug, post] of Object.entries(config)) {
   const html = fs.readFileSync(`site/blog/${slug}.html`, 'utf8');

@@ -8,6 +8,7 @@
  * Run: npm run build
  */
 import fs from 'fs';
+import './apply-blog-product-sidebar.mjs';
 import path from 'path';
 import {
   ROOT,

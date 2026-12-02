@@ -23,9 +23,9 @@ window.NT_BLOG_ARTICLES = [
   },
   {
     "slug": "best-moringa-capsules-australia-2026",
-    "title": "Best Moringa Capsules in Australia 2026",
-    "seoTitle": "Best Moringa Capsules in Australia 2026: Chemist Warehouse, Price Per 100g Compared",
-    "description": "Best moringa capsules Australia? Chemist Warehouse: Forest Super Foods $79 for 60g leaf. NutriThrive powder is $11 for 100g. Price per 100g compared.",
+    "title": "Moringa Capsules Australia: How to Compare Labels",
+    "seoTitle": "Moringa Capsules Australia: How to Compare Labels",
+    "description": "Compare moringa capsules in Australia using the actual label, ARTG details, leaf versus extract and delivered cost. A buying checklist without an untested best-brand claim.",
     "category": "Moringa",
     "href": "/blog/best-moringa-capsules-australia-2026",
     "image": "/assets/images/product_webp/moringa-powder-texture.webp"
@@ -92,9 +92,9 @@ window.NT_BLOG_ARTICLES = [
   },
   {
     "slug": "curry-leaves-coles-woolworths-australia-2026",
-    "title": "Curry Leaves at Coles & Woolworths Australia",
-    "seoTitle": "Curry Leaves at Coles & Woolworths Australia: Where to Buy Dried Curry Leaves",
-    "description": "Where to buy curry leaves at Coles and Woolworths? Fresh vs dried, what to check in store and online, and a dried option packed in Melbourne.",
+    "title": "Curry Leaves at Coles & Woolworths: Fresh or Dried?",
+    "seoTitle": "Curry Leaves at Coles & Woolworths: Fresh or Dried?",
+    "description": "Find curry leaves at Coles and Woolworths, check local availability, compare fresh and dried packs, and see the delivered cost of whole dried leaves.",
     "category": "Curry Leaves",
     "href": "/blog/curry-leaves-coles-woolworths-australia-2026",
     "image": "/assets/images/product_webp/dried-curry-leaves-texture.webp"
@@ -129,8 +129,8 @@ window.NT_BLOG_ARTICLES = [
   },
   {
     "slug": "curry-leaves-tea-how-to-make-benefits-2026",
-    "title": "Curry leaf tea from dried leaves",
-    "description": "How many dried curry leaves to use, how long to steep, and simple add-ins like ginger, lemon or honey for a mild herbal cup.",
+    "title": "Curry Leaf Tea: A Simple Dried-Leaf Infusion",
+    "description": "Make a mild curry leaf infusion with whole dried leaves. A simple starting recipe, flavour adjustments and the difference between curry leaf tea and black tea.",
     "category": "Wellness",
     "href": "/blog/curry-leaves-tea-how-to-make-benefits-2026"
   },
@@ -150,15 +150,15 @@ window.NT_BLOG_ARTICLES = [
   },
   {
     "slug": "darjeeling-tea-vs-english-breakfast-comparison-2026",
-    "title": "Darjeeling or English Breakfast?",
-    "description": "Darjeeling and English Breakfast compared on taste, strength, caffeine and milk, plus how Darjeeling sits next to Earl Grey and Assam.",
+    "title": "Darjeeling vs English Breakfast Tea: Taste & Choosing",
+    "description": "Darjeeling or English Breakfast? Compare flavour, milk, brewing and buying options in Australia, with a clear route to Coles and Woolworths shopping information.",
     "category": "Wellness",
     "href": "/blog/darjeeling-tea-vs-english-breakfast-comparison-2026"
   },
   {
     "slug": "diwali-gift-guide-curry-leaves-tea-australia",
-    "title": "Diwali gifts: tea, spice and soap",
-    "description": "Diwali gift ideas in Australia: Darjeeling tea, curry leaves, handmade soap and ready gift boxes. Diwali orders open until Sunday 8 November.",
+    "title": "Diwali Gift Ideas Australia: Tea & Pantry Gifts",
+    "description": "Plan a small Diwali gift in Australia: choose useful tea and pantry items, check the recipient and arrange delivery. Past festival deadlines are not current promises.",
     "category": "Wellness",
     "href": "/blog/diwali-gift-guide-curry-leaves-tea-australia"
   },
@@ -206,8 +206,8 @@ window.NT_BLOG_ARTICLES = [
   },
   {
     "slug": "gifts-for-tea-lovers-australia",
-    "title": "Gifts for tea lovers",
-    "description": "Gift ideas for tea lovers in Australia: loose leaf Darjeeling, small tea gift sets and packs, and simple add-ons that make a thoughtful gift.",
+    "title": "Tea Gifts Australia: Small Gifts for Tea Lovers",
+    "description": "Choose a tea gift by budget, brewing equipment and taste. Compare a $7.50 loose leaf pack and $20 gift box, with Australian postage shown separately.",
     "category": "Wellness",
     "href": "/blog/gifts-for-tea-lovers-australia"
   },
@@ -248,8 +248,8 @@ window.NT_BLOG_ARTICLES = [
   },
   {
     "slug": "how-much-caffeine-in-darjeeling-tea-vs-coffee-green-tea-2026",
-    "title": "Caffeine in a cup of Darjeeling",
-    "description": "How much caffeine a cup of Darjeeling has next to coffee and green tea, what changes it (leaf, water, steep time) and how to brew a lighter cup.",
+    "title": "Darjeeling Tea Caffeine: Compared with Coffee & Green Tea",
+    "description": "Does Darjeeling tea have caffeine? Yes. Learn why cup size, leaf and brewing matter, why exact milligrams need testing, and how to compare tea with coffee.",
     "category": "Wellness",
     "href": "/blog/how-much-caffeine-in-darjeeling-tea-vs-coffee-green-tea-2026"
   },
@@ -329,15 +329,15 @@ window.NT_BLOG_ARTICLES = [
   },
   {
     "slug": "is-moringa-safe-for-dogs-benefits-dosage-australia-2026",
-    "title": "Is moringa safe for dogs? What Australian owners should know",
-    "description": "Can dogs have moringa? What the limited research shows, why your vet should set any amount, plain leaf powder versus blends, and signs to stop and call the vet.",
+    "title": "Moringa for Dogs: Safety Questions to Ask Your Vet",
+    "description": "Considering moringa for a dog? This guide does not set a dose. Check the exact ingredients, veterinary advice and what to do after an accidental ingestion.",
     "category": "Wellness",
     "href": "/blog/is-moringa-safe-for-dogs-benefits-dosage-australia-2026"
   },
   {
     "slug": "moringa-and-berberine-australia-what-science-says-2026",
-    "title": "Moringa and berberine patches in Australia: what studies have tested",
-    "description": "Moringa and berberine patches sold at Chemist Warehouse explained: what each ingredient is, what studies have and have not tested, and what to check first.",
+    "title": "Moringa and Berberine Together? Evidence & Safety Checks",
+    "description": "Can you take moringa and berberine together? Why separate studies do not establish combination safety, how to check interactions, and what to ask a pharmacist.",
     "category": "Wellness",
     "href": "/blog/moringa-and-berberine-australia-what-science-says-2026"
   },
@@ -472,8 +472,8 @@ window.NT_BLOG_ARTICLES = [
   },
   {
     "slug": "moringa-side-effects-what-happens-take-too-much-2026",
-    "title": "Moringa side effects: what happens if you take too much",
-    "description": "Common moringa side effects such as an upset stomach, how much is too much in a day, who should check with a GP first, and how to start with a quarter teaspoon.",
+    "title": "Moringa Side Effects: What to Check Before Using It",
+    "description": "Moringa side-effect questions in Australia: evidence limits, labels, medicine checks and when to seek help. No universal safe dose or start-small recommendation.",
     "category": "Wellness",
     "href": "/blog/moringa-side-effects-what-happens-take-too-much-2026"
   },
@@ -495,8 +495,8 @@ window.NT_BLOG_ARTICLES = [
   },
   {
     "slug": "moringa-vs-coffee-melbourne-energy-hack",
-    "title": "Does moringa have caffeine? No. Here is how it compares with coffee",
-    "description": "Moringa leaf powder has no caffeine. See how a cup compares with coffee, matcha and Darjeeling tea, and a simple way to swap one coffee a day for moringa.",
+    "title": "Does Moringa Have Caffeine? How It Differs from Coffee",
+    "description": "Does moringa have caffeine? Check pure leaf versus blends, why moringa coffee still contains caffeine, and Australian food-status considerations before using it.",
     "category": "Wellness",
     "href": "/blog/moringa-vs-coffee-melbourne-energy-hack"
   },
@@ -530,8 +530,8 @@ window.NT_BLOG_ARTICLES = [
   },
   {
     "slug": "rosabella-moringa-reviews-legit-or-overhyped-2026",
-    "title": "Rosabella moringa in Australia: where to buy, price, recall and reviews",
-    "description": "Rosabella moringa ships to Australia from Ohio. Its Australian prices on 9 Nov 2026, the Feb 2026 lot recall, what its reviews show, and a local pouch.",
+    "title": "Rosabella Moringa Australia: Reviews, Recall & Buying Checks",
+    "description": "Checking Rosabella moringa in Australia? Separate buyer reviews from evidence, check the official recall by lot, and verify seller, returns and Australian status.",
     "category": "Wellness",
     "href": "/blog/rosabella-moringa-reviews-legit-or-overhyped-2026"
   },

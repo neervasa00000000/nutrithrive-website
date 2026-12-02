@@ -20,6 +20,7 @@ const { spawnSync } = require("child_process");
 const { REPO_ROOT, SITE_ROOT } = require("./lib/paths.cjs");
 
 const BASE = "https://nutrithrive.com.au";
+const articleRefresh = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, "storefront/content/blog-refresh.json"), "utf8"));
 
 /** Paths that must never appear in the sitemap (relative to repo root, posix). */
 const PATH_BLOCKLIST = new Set([
@@ -261,6 +262,9 @@ function lastmodFromMtime(fileAbs) {
 
 /** Prefer git commit date so CI and local runs match; never prefer flaky runner mtime before HEAD. */
 function lastmodDate(fileAbs, relPosix) {
+  const slug = /^blog\/([^/]+)\.html$/.exec(relPosix)?.[1];
+  const editorialDate = articleRefresh[slug]?.modified;
+  if (editorialDate && /^\d{4}-\d{2}-\d{2}$/.test(editorialDate)) return editorialDate;
   const fromGit = lastmodFromGit(relPosix);
   const fromHead = lastmodFromHeadCommit();
   const fromMtime = lastmodFromMtime(fileAbs);

@@ -3,6 +3,7 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import assert from 'node:assert/strict';
 
+const refreshed = JSON.parse(fs.readFileSync('storefront/content/blog-refresh.json', 'utf8'));
 const config = JSON.parse(fs.readFileSync('storefront/content/money-blogs.json', 'utf8'));
 const plain = html => html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '').replace(/<[^>]*>/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
 const attr = (html, name) => html.match(new RegExp(`<meta name="${name}" content="([^"]*)"`))?.[1];
@@ -14,6 +15,8 @@ const keywordTerms = [
 ];
 const results = [];
 for (const [slug, edit] of Object.entries(config)) {
+  // Refreshed articles are checked against their current manifest by verify-editorial-blogs.
+  if (refreshed[slug]) continue;
   if (slug === "moringa-patches-australia-review-do-they-work") continue;
   const html = fs.readFileSync(`site/blog/${slug}.html`, 'utf8');
   const article = html.match(/<article\b[^>]*>([\s\S]*?)<\/article>/)?.[1];
