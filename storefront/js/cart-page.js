@@ -152,7 +152,7 @@ function pickRecs(cartItems, subtotal) {
       const p = catalog().find((x) => x.id === id);
       if (!p) return null;
       let extra = 0;
-      let note = cartItems.length ? "Often added with what is already in the cart" : "A good place to start";
+      let note = cartItems.length ? "Suggested with your cart" : "A good place to start";
       if (seen.includes(id)) note = "You looked at this";
       if (cartItems.length && remaining > 0 && p.price >= remaining) {
         extra += 30;

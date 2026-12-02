@@ -5459,3 +5459,22 @@ select {
 .storefront-refined .pdp-buy .variant-select { margin: 8px 0 0; }
 .storefront-refined .pdp-buy .purchase-panel { margin-top: 20px; }
 .storefront-refined .pdp-actions { grid-template-columns: minmax(0,1fr); }
+
+/* One homepage range, with buying controls directly after the introduction. */
+.storefront-refined .home-shopping-intro { padding-block: 28px 12px; }
+.storefront-refined .home-shopping-intro h1 { max-width: 25ch; font-size: clamp(30px, 3vw, 44px); }
+.storefront-refined .home-shopping-intro .kicker { margin-bottom: 12px; }
+.storefront-refined .home-shopping-intro .lede { max-width: 68ch; margin-block: 14px; }
+.storefront-refined .home-shopping-intro .purchase-note { margin-top: 12px; }
+.storefront-refined .home-shopping-intro + .section { padding-top: 20px; scroll-margin-top: 24px; }
+@media (max-width: 760px) {
+  .storefront-refined .home-shopping-intro { padding-block: 20px 4px; }
+  .storefront-refined .home-shopping-intro .lede { font-size: 16px; }
+  .storefront-refined .home-shopping-intro .hero-actions { gap: 4px 16px; }
+}
+
+.home-intro-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: center; }
+.storefront-refined .home-shopping-intro .home-intro-copy .lede { margin-top: 0; }
+@media (max-width: 760px) {
+  .home-intro-layout { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+}

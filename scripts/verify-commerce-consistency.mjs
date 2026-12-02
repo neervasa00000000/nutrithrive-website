@@ -1,6 +1,13 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import fg from 'fast-glob';
+import { PRODUCTS } from '../storefront/js/data.js';
+
+// Approved catalogue: changing a selling price requires a new explicit user instruction.
+const approvedPrices = { 'moringa-powder': 11, 'moringa-200g': 22, 'moringa-400g': 40, 'curry-leaves': 7, 'black-tea': 7.5, 'moringa-soap': 7, 'moringa-soap-combo': 17, 'combo-pack': 17, 'diwali-gift-box': 20, 'gift-pack': 35 };
+for (const [id, price] of Object.entries(approvedPrices)) {
+  assert.equal(PRODUCTS.find(product => product.id === id)?.price, price, `${id}: approved selling price must stay unchanged`);
+}
 import { normalizeCommerceHtml } from './lib/storefront-commerce.mjs';
 
 const trial = '<a href="/products/moringa-powder/" data-product="moringa-400g"><strong>Try 100g for $11</strong></a>';

@@ -44,5 +44,6 @@ for(const file of await fg('site/**/*.html')) {
 }
 const home=fs.readFileSync('site/index.html','utf8');
 assert.match(home,/imagesrcset="[^"]*-card-160.webp 160w/);
-assert.match(home,/hero-collection-item[^]*?-card-320.webp 320w/);
+assert.match(home,/product-card-media[^]*?-card-320.webp 320w/);
+assert.match(home, /product-card-media[^]*?<img[^>]*loading="eager"[^>]*fetchpriority="high"/);
 console.log(`Performance checks passed for ${checked} pages: responsive assets, preload hints, deferred search, retry and font priority.`);

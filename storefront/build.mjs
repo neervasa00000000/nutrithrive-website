@@ -32,6 +32,7 @@ const ASSET_VERSION = "20261119-price-40";
 const FONT_ASSET_VERSION = "20260831-7";
 const PAYMENT_ASSET_VERSION = "20261202-purchase-value";
 const THANK_YOU_ASSET_VERSION = "20261202-purchase-recovery";
+const SHOPPING_ASSET_VERSION = "20261202-unified-shopping";
 const CSS_ASSET_VERSION = "20261119-shopping-2";
 const CART_CSS_ASSET_VERSION = "20261023-engagement-1";
 const LIVE_MODE = process.env.STOREFRONT_PRODUCTION === "1";
@@ -1881,13 +1882,15 @@ function writePage(rel, html, destRoot = OUT) {
       const version = assetPath.startsWith("/assets/fonts/")
         ? FONT_ASSET_VERSION
         : assetPath.includes("/assets/css/storefront-system")
-        ? (rel === "pages/shop/cart.html" ? CART_CSS_ASSET_VERSION : CSS_ASSET_VERSION)
+        ? (rel === "index.html" ? SHOPPING_ASSET_VERSION : rel === "pages/shop/cart.html" ? CART_CSS_ASSET_VERSION : CSS_ASSET_VERSION)
         : assetPath === "/assets/js/storefront/payment-page.js" ||
             assetPath === "/assets/js/storefront/payment-page.min.js"
           ? PAYMENT_ASSET_VERSION
         : assetPath === "/assets/js/storefront/thank-you-page.js" ||
             assetPath === "/assets/js/storefront/thank-you-page.min.js"
           ? THANK_YOU_ASSET_VERSION
+        : /\/assets\/js\/storefront\/cart-page(?:\.min)?\.js$/.test(assetPath)
+          ? SHOPPING_ASSET_VERSION
         : ASSET_VERSION;
       return `${attribute}="${assetPath}?v=${version}"`;
     }
@@ -1928,39 +1931,36 @@ function homepage() {
     preserveTitle: Boolean(desk.title || liveSeo?.title),
     preserveDescription: Boolean(desk.description || liveSeo?.description),
     robots: liveSeo?.robots || undefined,
-    extraHead: `${productImagePreload(heroImage, "(max-width: 760px) calc(50vw - 24px), 220px")}
+    extraHead: `${productImagePreload(heroImage, "(max-width: 760px) calc((100vw - 52px) / 2), (max-width: 1100px) 30vw, 316px")}
   ${jsonLd(websiteSchema())}
   ${jsonLd({ "@context": "https://schema.org", "@type": "WebPage", "@id": `${LIVE}/#webpage`, url: `${LIVE}/`, name: "NutriThrive", isPartOf: { "@id": `${LIVE}/#website` }, ...pageDateFields() })}`,
     main: `
-<section class="hero">
-  <div class="wrap hero-grid">
+<section class="hero home-shopping-intro">
+  <div class="wrap home-intro-layout">
     <div>
       <p class="kicker">The NutriThrive collection</p>
       <h1>Moringa, curry leaves and Darjeeling tea, packed in Melbourne</h1>
+    </div>
+    <div class="home-intro-copy">
       <p class="lede">Farm-grown moringa and curry leaves. Darjeeling tea. Handmade soap. Thoughtful gifts. Packed with care in Truganina, Melbourne.</p>
       <div class="hero-actions">
-        <a class="btn btn-primary" href="/products/">Shop the collection</a>
+        <a class="btn btn-primary" href="#everyday-products">Shop the collection</a>
         <a class="text-link" href="/products/moringa-powder/">Explore moringa →</a>
       </div>
       <p class="purchase-note">Moringa from $11 · Curry leaves $7 · Tea $7.50 · Soap $7</p>
     </div>
-    <div class="hero-collection" aria-label="Explore NutriThrive products">
-      <a class="hero-collection-item" href="/products/moringa-powder/100g/"><img src="${heroImage}" ${cardSrcset(heroImage, "(max-width: 760px) calc(50vw - 24px), 220px")} alt="Moringa Powder" width="600" height="600" fetchpriority="high"><span>Moringa Powder <small>From $11</small></span></a>
-      <a class="hero-collection-item" href="/products/curry-leaves/"><img src="/assets/images/product_webp/dried-curry-leaves-30g-main.webp" ${cardSrcset("/assets/images/product_webp/dried-curry-leaves-30g-main.webp", "(max-width: 760px) calc(50vw - 24px), 220px")} alt="Dried Curry Leaves" width="600" height="600" loading="eager"><span>Dried Curry Leaves <small>$7</small></span></a>
-      <a class="hero-collection-item" href="/products/black-tea/"><img src="/assets/images/product_webp/darjeeling-black-tea-100g-main.webp" ${cardSrcset("/assets/images/product_webp/darjeeling-black-tea-100g-main.webp", "(max-width: 760px) calc(50vw - 24px), 220px")} alt="Darjeeling Black Tea" width="600" height="600" loading="eager"><span>Darjeeling Black Tea <small>$7.50</small></span></a>
-      <a class="hero-collection-item" href="/products/moringa-soap/"><img src="/assets/images/product_webp/moringa-soap-95g-main.webp" ${cardSrcset("/assets/images/product_webp/moringa-soap-95g-main.webp", "(max-width: 760px) calc(50vw - 24px), 220px")} alt="Moringa Soap" width="600" height="600" loading="eager"><span>Moringa Soap <small>$7</small></span></a>
-    </div>
+
   </div>
 </section>
-<section class="section">
+<section class="section" id="everyday-products" aria-labelledby="everyday-heading">
   <div class="wrap">
     <div class="section-head">
       <div>
-        <h2>Shop everyday favourites</h2>
+        <h2 id="everyday-heading">Shop everyday favourites</h2>
       </div>
       <a href="/shop/">Shop all</a>
     </div>
-    <div class="product-grid product-scroll" aria-label="Featured product range">${featured.map((product) => productCard(product, false, { title: product.id === "moringa-powder" ? "Moringa Powder 100g" : product.id === "moringa-200g" ? "Moringa Powder 200g" : "" })).join("")}</div>
+    <div class="product-grid product-scroll" aria-label="Featured product range">${featured.map((product, index) => productCard(product, index === 0, { title: product.id === "moringa-powder" ? "Moringa Powder 100g" : product.id === "moringa-200g" ? "Moringa Powder 200g" : "" })).join("")}</div>
 
   </div>
 </section>
