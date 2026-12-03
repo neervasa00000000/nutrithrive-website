@@ -3,6 +3,14 @@
 # — 200 rewrites: pretty URLs (no 301s for /cart vs /cart/; use /cart, /about, /contact, /faq everywhere)
 # — Retired blog URLs → 404
 
+# Audited legacy aliases: preserve equivalent destinations, not blanket redirects.
+/blog/curry-leaves-health-benefits-science-research-australia-2026 /blog/curry-leaves-health-benefits-what-the-evidence-says-2026 301!
+/blog/curry-leaves-health-benefits-science-research-australia-2026.html /blog/curry-leaves-health-benefits-what-the-evidence-says-2026 301!
+/products/product-moringa-soap /products/moringa-soap/ 301!
+/products/product-moringa-soap/ /products/moringa-soap/ 301!
+/products/product-combo /products/combo-pack/ 301!
+/products/product-combo/ /products/combo-pack/ 301!
+
 # === Week 1 dead URLs → closest live pages (first match wins over later 410s) ===
 /nutrithrive-100g-moringa-powder-pouch-available-for-delivery-to-sydney/  /moringa-sydney/  301
 /terms     /shipping#returns   301

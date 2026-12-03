@@ -101,7 +101,8 @@
     }
     const dedupeKey = `nt-purchase-sent-${orderId}`;
     let alreadySent = false;
-    try { alreadySent = Boolean(localStorage.getItem(dedupeKey)); } catch { /* storage may be blocked */ }
+    try { alreadySent = Boolean(localStorage.getItem(dedupeKey)); } catch { /* try tab storage */ }
+    try { alreadySent = alreadySent || Boolean(sessionStorage.getItem(dedupeKey)); } catch { /* storage may be blocked */ }
     if (alreadySent) {
       const snapshot = readPurchaseSnapshot();
       const items = snapshotItems(snapshot);
@@ -129,6 +130,7 @@
       if (recorded) return;
       recorded = true;
       try { localStorage.setItem(dedupeKey, new Date().toISOString()); } catch { /* keep receipt usable */ }
+      try { sessionStorage.setItem(dedupeKey, new Date().toISOString()); } catch { /* keep receipt usable */ }
     };
 
     if (items.length && window.NT?.trackEcommerce) {
@@ -151,7 +153,7 @@
         event_callback: recordPurchase,
       };
       if (purchaseValue > 0) payload.value = purchaseValue;
-      if (items.length) payload.items = items;
+      if (items.length) payload.items = items.map(item => ({ item_id: item.id, item_name: item.name, price: item.price, quantity: item.quantity, item_variant: item.variant }));
       window.gtag("event", "purchase", payload);
       analyticsSent = true;
     }
@@ -160,8 +162,7 @@
       const conversionId = `purchase_${String(orderId).replace(/[^a-zA-Z0-9_-]/g, "")}`;
       window.rdt("track", "Purchase", { conversionId });
     }
-    if (analyticsSent) window.setTimeout(recordPurchase, 1000);
-    else window._ntPurchaseInflight = "";
+    if (!analyticsSent) window._ntPurchaseInflight = "";
   }
 
   sendPurchase();

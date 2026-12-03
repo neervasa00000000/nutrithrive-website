@@ -29,13 +29,13 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
 const SITE = path.join(ROOT, "site");
 const OUT = __dirname;
-const ASSET_VERSION = "20261119-price-40";
+const ASSET_VERSION = "20261204-solid-structure";
 const FONT_ASSET_VERSION = "20260831-7";
-const PAYMENT_ASSET_VERSION = "20261202-purchase-value";
-const THANK_YOU_ASSET_VERSION = "20261202-purchase-recovery";
+const PAYMENT_ASSET_VERSION = "20261204-purchase-ack";
+const THANK_YOU_ASSET_VERSION = "20261204-purchase-ack";
 const SHOPPING_ASSET_VERSION = "20261202-unified-shopping";
-const HOME_ASSET_VERSION = "20261203-home-editorial";
-const CSS_ASSET_VERSION = "20261119-shopping-2";
+const HOME_ASSET_VERSION = "20261204-solid-structure";
+const CSS_ASSET_VERSION = "20261204-solid-structure";
 const CART_CSS_ASSET_VERSION = "20261023-engagement-1";
 const LIVE_MODE = process.env.STOREFRONT_PRODUCTION === "1";
 const DESK_SEO = JSON.parse(fs.readFileSync(path.join(__dirname, "seo-desk-2026-10-15.json"), "utf8"));
@@ -1262,17 +1262,17 @@ const MORINGA_FEATURED_REVIEW_NAMES = [
 ];
 
 function moringaFactsHtml() {
-  return `<section class="pdp-facts" aria-labelledby="what-this-powder-is">
+  return `<section class="pdp-facts" id="why-nutrithrive-moringa" aria-labelledby="what-this-powder-is">
     <div class="wrap pdp-facts-grid">
       <div>
         <h2 id="what-this-powder-is">What this moringa powder is</h2>
         <p>NutriThrive moringa powder is dried moringa leaf and nothing else. Grown on our family farm in Gujarat, sun-dried, milled, and packed by us in Truganina. It is 100% leaf. No fillers, no binders, no flow agents and no flavourings.</p>
-        <p>Start with 1/4 to 1/2 teaspoon in a smoothie, yoghurt, soup or eggs. This batch is NMI lab-tested in Australia. The nutrition summary for batch NT042024 is a PDF on this page. If you are pregnant, breastfeeding, on medication, or managing a health condition, talk to your GP before you add it.</p>
+        <p id="how-to-use-moringa">Start with 1/4 to 1/2 teaspoon in a smoothie, yoghurt, soup or eggs. This batch is NMI lab-tested in Australia. The nutrition summary for batch NT042024 is a PDF on this page. If you are pregnant, breastfeeding, on medication, or managing a health condition, talk to your GP before you add it.</p>
       </div>
       <div class="answer-box">
         <h2>Short answer</h2>
         <p>${MORINGA_PRICES.p100} for 100g, ${MORINGA_PRICES.p200} for 200g, and ${MORINGA_PRICES.p400} for 400g (${MORINGA_PRICES.per100In400} per 100g). Free AU shipping from $49.</p>
-        <h3>Price per 100g</h3>
+        <details class="pdp-support-card"><summary>Compare price per 100g</summary><div>
         <table>
           <thead><tr><th>Product</th><th>About per 100g</th></tr></thead>
           <tbody>
@@ -1281,7 +1281,7 @@ function moringaFactsHtml() {
             <tr><td>Chemist Warehouse capsules</td><td>about $132/100g</td></tr>
           </tbody>
         </table>
-        <p class="pdp-facts-note">Prices checked 9 Nov 2026. Rosabella was $52 for 60 capsules. Chemist Warehouse listed Forest Super Foods 120 capsules at $79.</p>
+        <p class="pdp-facts-note">Prices checked 9 Nov 2026. Rosabella was $52 for 60 capsules. Chemist Warehouse listed Forest Super Foods 120 capsules at $79.</p></div></details>
         <p><a href="/products/moringa-powder/">Try a 100g pouch, $11</a></p>
       </div>
     </div>
@@ -1703,32 +1703,6 @@ function layout({
   <meta name="google-site-verification" content="Ei4OAxJbWPsT7qaeosUpRUONNj37_r_Xe1xFPI6R_M0">
   <link rel="alternate" hreflang="en-AU" href="${esc(canonical)}">
   <link rel="alternate" hreflang="x-default" href="${esc(canonical)}">` : "";
-  const newsletterBlock = LIVE_MODE
-    ? `<div class="footer-newsletter-copy"><p class="kicker">Farm notes</p><h2>Occasional updates, no daily drip</h2><p>Guides, dispatch notes and product news from Truganina. Unsubscribe any time.</p></div>
-      <form class="newsletter-form newsletter-inline" name="newsletter" method="POST" data-netlify="true" data-netlify-honeypot="bot-field" action="/pages/newsletter/thank-you.html">
-        <input type="hidden" name="form-name" value="newsletter">
-        <p class="visually-hidden"><label>Don’t fill this in <input name="bot-field"></label></p>
-        <label for="footer-newsletter-email">Email address</label>
-        <div class="newsletter-inline-row">
-          <input id="footer-newsletter-email" name="email" type="email" autocomplete="email" required>
-          <button class="btn btn-primary" type="submit">Join</button>
-        </div>
-        <p class="form-note">We do not sell your personal information. See our <a href="${r.privacy}">privacy policy</a>.</p>
-      </form>`
-    : `<div class="footer-newsletter-copy"><h2>Farm notes by email</h2><p>Join for occasional farm notes, useful guides and product news.</p></div>
-      <form class="newsletter-inline" data-newsletter-form data-source="footer" novalidate>
-        <label for="footer-newsletter-email">Email address</label>
-        <div class="newsletter-inline-row">
-          <input id="footer-newsletter-email" name="email" type="email" autocomplete="email" required>
-          <button class="btn btn-primary" type="submit">Join</button>
-        </div>
-        <label class="consent-check"><input name="marketingConsent" type="checkbox" required> <span>Yes, email me occasional NutriThrive news. I can unsubscribe at any time.</span></label>
-        <p class="form-note">We store your email and consent record to send these messages. We do not sell your personal information. See our <a href="${r.privacy}">privacy policy</a>.</p>
-        <p class="form-status" data-newsletter-status role="status"></p>
-      </form>`;
-  const footerNote = LIVE_MODE
-    ? `<a href="${r.privacy}">Privacy policy</a>`
-    : `<a href="${r.privacy}">Privacy policy</a>. This is a design preview, not the live store.`;
 
   return `<!DOCTYPE html>
 <html lang="en-AU"${LIVE_MODE ? ' data-nt-live="1"' : ""}>
@@ -1779,7 +1753,7 @@ ${`<div class="announce"><span class="announce-full">Free AU shipping from $49</
 <header class="site-header">
   <div class="wrap header-bar">
     <a class="logo" href="/">
-      <img src="/assets/images/logo/LOGO-120.webp" alt="NutriThrive" width="32" height="32">
+      <img src="/assets/images/logo/LOGO-120.webp" alt="" width="32" height="32">
       NutriThrive
     </a>
     <nav class="nav-primary" aria-label="Primary">
@@ -1815,60 +1789,7 @@ ${`<div class="announce"><span class="announce-full">Free AU shipping from $49</
   </div>
 </div>
 <main id="main">${main}</main>
-${canonicalPath === "/" ? homeFooter(r) : `<footer class="site-footer">
-  <div class="wrap footer-grid">
-    <div>
-      <a class="logo" href="/" style="margin-bottom:16px">
-        <img src="/assets/images/logo/LOGO-120.webp" alt="NutriThrive" width="32" height="32">
-        NutriThrive
-      </a>
-      <p>Farmer and manufacturer. Moringa and curry leaves from our own farm, with Australian testing and packing in Truganina.</p>
-      <a class="social-link" href="https://www.instagram.com/nutri__thrive/" target="_blank" rel="noopener noreferrer" aria-label="Follow NutriThrive on Instagram">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
-        @nutri__thrive
-      </a>
-    </div>
-    <div>
-      <h2>Shop</h2>
-      <ul>
-        <li><a href="${r.shop}">All products</a></li>
-        <li><a href="/products/moringa-powder/">Moringa powder</a></li>
-        <li><a href="/products/black-tea/">Darjeeling tea</a></li>
-        <li><a href="/products/curry-leaves/">Curry leaves</a></li>
-        <li><a href="/products/moringa-soap/">Handmade soap</a></li>
-        <li><a href="/products/christmas-gift-box/">Christmas Gift Box</a></li>
-        <li><a href="/products/gift-pack/">Gift pack</a></li>
-      </ul>
-    </div>
-    <div>
-      <h2>Help</h2>
-      <ul>
-        <li><a href="${r.about}">About</a></li>
-        <li><a href="${r.journal}">Blog</a></li>
-        <li><a href="${r.faq}">FAQ</a></li>
-        <li><a href="${r.contact}">Contact</a></li>
-        <li><a href="${r.shipping}">Shipping and returns</a></li>
-        <li><a href="${r.privacy}">Privacy policy</a></li>
-        <li><a href="${LIVE_MODE ? "/pages/newsletter/" : "/unsubscribe/"}">${LIVE_MODE ? "Newsletter" : "Unsubscribe"}</a></li>
-      </ul>
-    </div>
-    <div>
-      <h2>Deliver to</h2>
-      <ul>
-        <li><a href="/melbourne/">Melbourne</a></li>
-        <li><a href="/moringa-sydney/">Sydney</a></li>
-        <li><a href="/moringa-brisbane/">Brisbane</a></li>
-        <li><a href="/moringa-perth/">Perth</a></li>
-        <li><a href="/moringa-adelaide/">Adelaide</a></li>
-      </ul>
-    </div>
-${refined ? "" : `<div class="footer-newsletter">${newsletterBlock}</div>`}
-  </div>
-  <div class="wrap footer-base">
-    <span>ABN 32 639 442 616 · ${ADDRESS_LINE}</span>
-    <span>${footerNote}</span>
-  </div>
-</footer>`}
+${homeFooter(r)}
 <div id="nt-live" class="visually-hidden" aria-live="polite"></div>
 <style>.visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}</style>
 ${LIVE_MODE ? `<script src="/assets/js/storefront/runtime-cart.js?v=${ASSET_VERSION}" defer></script>` : ""}
@@ -2829,10 +2750,8 @@ function pdpPage(slug, d) {
           ${slug === "moringa-powder" ? `<p class="pdp-unit-label" data-pdp-unit-price>${powderPer100Label(buyProduct)}</p>` : ""}
           <div class="pdp-proof-strip" aria-label="Proof and reviews">
             <a class="pdp-proof-rating" href="#reviews">${stars()}<span>12 Google reviews</span></a>
-            <a class="pdp-proof-see-all" href="https://maps.app.goo.gl/9VQVEUQSeGm4XfGB7">Google Business Profile</a>
           </div>
           ${slug === "moringa-powder" ? "" : `<p class="pdp-intro"${freezeHero ? "" : " data-pdp-intro"}>${esc(p.detail || p.benefit)}</p>`}
-          ${slug === "moringa-powder" ? "" : ""}
           ${variantSelect}
           ${variantHint}
           <div class="purchase-panel">
@@ -2851,7 +2770,7 @@ function pdpPage(slug, d) {
           </div>
           ${slug === "moringa-powder" ? `<p class="pdp-lab-link"><a href="/documents/nutrithrive-lab-report-summary.pdf">Read NMI Lab Summary (PDF)</a></p>` : ""}
           ${mainPowder ? `
-          <p class="pdp-intro">Buy moringa powder in Australia for ${MORINGA_PRICES.p100} per 100g. The 100g pouch is ${MORINGA_PRICES.p100}, the 200g pouch is ${MORINGA_PRICES.p200}, and the 400g pouch is ${MORINGA_PRICES.p400} (${MORINGA_PRICES.per100In400} per 100g). It is 100% moringa leaf only, with no fillers, no binders and no flow agents. It is farm-grown, sun-dried, NMI lab-tested in Australia and packed in Truganina, Melbourne.</p>` : ""}
+          <details class="pdp-support-card"><summary>Product details</summary><div><p class="pdp-intro">Buy moringa powder in Australia for ${MORINGA_PRICES.p100} per 100g. The 100g pouch is ${MORINGA_PRICES.p100}, the 200g pouch is ${MORINGA_PRICES.p200}, and the 400g pouch is ${MORINGA_PRICES.p400} (${MORINGA_PRICES.per100In400} per 100g). It is 100% moringa leaf only, with no fillers, no binders and no flow agents. It is farm-grown, sun-dried, NMI lab-tested in Australia and packed in Truganina, Melbourne.</p></div></details>` : ""}
           ${slug === "moringa-powder" && !mainPowder ? `<p class="pdp-intro"${freezeHero ? "" : " data-pdp-intro"}>${esc(d.intro)}</p>` : ""}
 
         </div>
@@ -2867,7 +2786,7 @@ function pdpPage(slug, d) {
       <section class="prose-block">
         <div class="wrap pdp-content">
           ${buyOnline}
-          <div class="pdp-information"><div class="pdp-description">${education}${slug === "moringa-powder" ? `<section class="pdp-how-to" aria-labelledby="how-to-use-moringa"><h2 id="how-to-use-moringa">How to use</h2><p>Start with 1/4 to 1/2 tsp in a smoothie, yoghurt, soup or eggs. Start small. Moringa leaf powder is a nutrient-dense food to use as part of a balanced diet.</p></section>` : ""}${growthProductBody(slug)}</div><div class="pdp-specifications">
+          <div class="pdp-information${mainPowder ? " pdp-information--compact" : ""}">${mainPowder ? "" : `<div class="pdp-description">${education}${slug === "moringa-powder" ? `<section class="pdp-how-to" aria-labelledby="how-to-use-moringa"><h2 id="how-to-use-moringa">How to use</h2><p>Start with 1/4 to 1/2 tsp in a smoothie, yoghurt, soup or eggs. Start small. Moringa leaf powder is a nutrient-dense food to use as part of a balanced diet.</p></section>` : ""}${growthProductBody(slug)}</div>`}<div class="pdp-specifications">
 
           ${slug === "moringa-powder" ? "" : `<details class="pdp-detail-disclosure"><summary>Ingredients, origin and storage</summary><div class="product-facts">
             <section><h2>Ingredients</h2><p>${esc(d.ingredients)}</p></section>

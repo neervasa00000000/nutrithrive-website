@@ -2,6 +2,7 @@ const CART_KEY = "nt-storefront-cart";
 const VIEWED_KEY = "nt-storefront-viewed";
 const ASSET_VERSION = "20260831-2";
 const GOOGLE_MEASUREMENT_ID = "G-WH21SW75WP";
+const ANALYTICS_ENABLED = ["nutrithrive.com.au", "www.nutrithrive.com.au"].includes(window.location?.hostname);
 
 window.dataLayer = window.dataLayer || [];
 window.gtag = window.gtag || function gtag() { window.dataLayer.push(arguments); };
@@ -16,7 +17,7 @@ function loadOptionalScript(src, id) {
 }
 
 function loadGoogleAnalytics() {
-  if (document.getElementById("nt-google-analytics")) return;
+  if (!ANALYTICS_ENABLED || document.getElementById("nt-google-analytics")) return;
   const debugMode = new URLSearchParams(window.location.search).get("debug_mode") === "1";
   window.gtag("js", new Date());
   window.gtag("config", GOOGLE_MEASUREMENT_ID, {
@@ -71,7 +72,7 @@ function analyticsItems(items) {
 }
 
 function trackEvent(name, params = {}) {
-  if (typeof window.gtag !== "function") return false;
+  if (!ANALYTICS_ENABLED || typeof window.gtag !== "function") return false;
   window.gtag("event", name, params);
   return true;
 }

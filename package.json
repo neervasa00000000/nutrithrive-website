@@ -3,8 +3,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "npm run storefront:migrate && node scripts/build-assets.mjs --skip-tailwind && node scripts/verify-commerce-consistency.mjs && node scripts/verify-checkout-loading.mjs && node scripts/verify-editorial-links.mjs && node scripts/verify-blog-growth.mjs",
-    "ci": "npm run build && node scripts/verify-payment-checkout.mjs && npm run verify:purchase && npm run merchant:feed && npm run seo:audit && node scripts/verify-storefront-migration.mjs && node scripts/verify-blog-seo-baseline.mjs && node scripts/verify-sitemap-locs.mjs && node scripts/verify-blog-itemlist.mjs && node scripts/blog-duplicate-scan.mjs && node scripts/prepare-netlify-publish.mjs",
+    "build": "npm run storefront:migrate && node scripts/build-assets.mjs --skip-tailwind && node scripts/verify-commerce-consistency.mjs && node scripts/verify-checkout-loading.mjs && node scripts/verify-editorial-links.mjs && node scripts/verify-blog-growth.mjs && npm run verify:release",
+    "ci": "npm run build && node scripts/verify-payment-checkout.mjs && npm run verify:purchase && npm run merchant:feed && npm run seo:audit && node scripts/verify-storefront-migration.mjs && node scripts/verify-blog-seo-baseline.mjs && node scripts/verify-sitemap-locs.mjs && node scripts/verify-blog-itemlist.mjs && node scripts/blog-duplicate-scan.mjs && node scripts/prepare-netlify-publish.mjs && node scripts/verify-release-integrity.mjs --published",
     "deploy:prod": "npm run ci && netlify deploy --site=8f9a63bc-94a5-4fd9-a304-5246ee9a0b5c --dir=.netlify-publish --prod && node scripts/submit-indexnow.mjs",
     "build:tailwind": "tailwindcss -i ./site/assets/css/tailwind-v2-source.css -o ./site/assets/css/tailwind-v2.min.css --minify",
     "build:minify": "node scripts/build-assets.mjs --skip-tailwind",
@@ -19,7 +19,8 @@
     "blog:launch:apply": "node scripts/apply-blog-launch-schedule.mjs",
     "images:products": "node scripts/generate-product-image-sizes.mjs",
     "verify:performance": "node scripts/verify-performance.mjs",
-    "verify:purchase": "node scripts/verify-purchase-measurement.mjs"
+    "verify:purchase": "node scripts/verify-purchase-measurement.mjs && node scripts/verify-analytics-environment.mjs",
+    "verify:release": "node scripts/verify-release-integrity.mjs && node scripts/verify-release-regressions.mjs"
   },
   "dependencies": {
     "nodemailer": "^9.0.1"

@@ -9,6 +9,7 @@
  */
 import fs from 'fs';
 import './apply-blog-product-sidebar.mjs';
+import './apply-shared-structure.mjs';
 import path from 'path';
 import {
   ROOT,

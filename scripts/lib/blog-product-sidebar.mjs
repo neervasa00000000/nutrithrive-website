@@ -1,6 +1,6 @@
 import { PRODUCTS } from '../../storefront/js/data.js';
 
-export const BLOG_SHOP_VERSION = '20261202-blog-shop';
+export const BLOG_SHOP_VERSION = '20261204-solid-structure';
 const escape = value => String(value).replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
 
 export function blogShopProducts(slug) {

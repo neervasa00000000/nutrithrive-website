@@ -1,5 +1,5 @@
 [build]
-  command = "npm ci && npm run build && npm run verify:performance && node scripts/verify-payment-checkout.mjs && node scripts/prepare-netlify-publish.mjs"
+  command = "npm ci && npm run build && npm run verify:performance && node scripts/verify-payment-checkout.mjs && npm run verify:purchase && node scripts/prepare-netlify-publish.mjs && node scripts/verify-release-integrity.mjs --published"
   publish = ".netlify-publish"
 
 [functions]

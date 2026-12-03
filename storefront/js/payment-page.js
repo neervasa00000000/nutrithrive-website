@@ -79,6 +79,8 @@ function trackShippingInfo() {
   }
 }
 
+const pendingPurchases = new Set();
+
 function purchaseSentKey(transactionId) {
   return "nt-purchase-sent-" + String(transactionId || "");
 }
@@ -86,22 +88,22 @@ function purchaseSentKey(transactionId) {
 function purchaseAlreadySent(transactionId) {
   if (!transactionId) return true;
   try {
-    return Boolean(localStorage.getItem(purchaseSentKey(transactionId)));
-  } catch (err) {
-    return false;
-  }
+    if (localStorage.getItem(purchaseSentKey(transactionId))) return true;
+  } catch (err) { /* try tab storage below */ }
+  try { return Boolean(sessionStorage.getItem(purchaseSentKey(transactionId))); } catch { return false; }
 }
 
 function markPurchaseSent(transactionId) {
   try {
     localStorage.setItem(purchaseSentKey(transactionId), new Date().toISOString());
   } catch (err) {
-    /* storage can be disabled; the thank-you page still dedupes in this tab */
+    /* Persistent storage may be blocked; retain a same-tab acknowledgement below. */
   }
+  try { sessionStorage.setItem(purchaseSentKey(transactionId), new Date().toISOString()); } catch { /* storage may be unavailable */ }
 }
 
 function sendPurchaseFromApproval(transactionId, orderValue, shippingValue, items) {
-  if (!transactionId || purchaseAlreadySent(transactionId)) return false;
+  if (!transactionId || purchaseAlreadySent(transactionId) || pendingPurchases.has(transactionId)) return false;
   const shipping = Number.isFinite(Number(shippingValue)) ? Number(shippingValue) : 0;
   // GA4 purchase value excludes delivery; the captured payment total still includes it.
   const value = Math.max(0, Number((Number(orderValue) - shipping).toFixed(2)));
@@ -114,7 +116,9 @@ function sendPurchaseFromApproval(transactionId, orderValue, shippingValue, item
       variant: item.variant || "",
     };
   });
+  const acknowledge = () => markPurchaseSent(transactionId);
   const extra = {
+    event_callback: acknowledge,
     transaction_id: String(transactionId),
     currency: "AUD",
     tax: 0,
@@ -122,23 +126,31 @@ function sendPurchaseFromApproval(transactionId, orderValue, shippingValue, item
     transport_type: "beacon",
   };
   if (Number.isFinite(value) && value > 0) extra.value = Number(value.toFixed(2));
+  pendingPurchases.add(transactionId);
   let sent = false;
-  if (window.NT && typeof window.NT.trackEcommerce === "function") {
-    sent = window.NT.trackEcommerce("purchase", rows, extra) === true;
-  } else if (typeof window.gtag === "function") {
-    const payload = {
-      transaction_id: extra.transaction_id,
-      currency: "AUD",
-      tax: 0,
-      shipping: extra.shipping,
-      transport_type: "beacon",
-      items: rows,
-    };
-    if (extra.value) payload.value = extra.value;
-    window.gtag("event", "purchase", payload);
-    sent = true;
+  try {
+    if (window.NT && typeof window.NT.trackEcommerce === "function") {
+      sent = window.NT.trackEcommerce("purchase", rows, extra) === true;
+    } else if (typeof window.gtag === "function") {
+      const payload = {
+        transaction_id: extra.transaction_id,
+        currency: "AUD",
+        tax: 0,
+        shipping: extra.shipping,
+        transport_type: "beacon",
+        items: rows.map(item => ({ item_id: String(item.id || ""), item_name: item.name, price: item.price, quantity: item.quantity, item_variant: item.variant })),
+        event_callback: acknowledge,
+      };
+      if (extra.value) payload.value = extra.value;
+      window.gtag("event", "purchase", payload);
+      sent = true;
+    }
+  } catch (error) {
+    pendingPurchases.delete(transactionId);
+    throw error;
   }
-  if (sent) markPurchaseSent(transactionId);
+  // Queued is not processed: an interrupted tag must be recoverable on the receipt.
+  if (!sent) pendingPurchases.delete(transactionId);
   return sent;
 }
 
