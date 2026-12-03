@@ -34,7 +34,7 @@ const FONT_ASSET_VERSION = "20260831-7";
 const PAYMENT_ASSET_VERSION = "20261202-purchase-value";
 const THANK_YOU_ASSET_VERSION = "20261202-purchase-recovery";
 const SHOPPING_ASSET_VERSION = "20261202-unified-shopping";
-const HOME_ASSET_VERSION = "20261203-home-compact";
+const HOME_ASSET_VERSION = "20261203-home-editorial";
 const CSS_ASSET_VERSION = "20261119-shopping-2";
 const CART_CSS_ASSET_VERSION = "20261023-engagement-1";
 const LIVE_MODE = process.env.STOREFRONT_PRODUCTION === "1";
@@ -1959,15 +1959,15 @@ function homepage() {
   <div class="wrap home-intro-layout">
     <div>
       <p class="kicker">NutriThrive · Melbourne</p>
-      <h1 id="home-heading">Moringa, tea &amp; curry leaves.</h1>
+      <h1 id="home-heading">From our family.<br>For your everyday.</h1>
     </div>
-    <p class="lede">Plus handmade soap and thoughtful gifts. Packed with care by our small team in Truganina, Melbourne.</p>
+    <div class="home-intro-copy"><p class="lede">Moringa, Darjeeling tea, curry leaves and handmade soap. Thoughtfully sourced and packed by us in Melbourne.</p><a class="home-intro-link" href="#everyday-products">Discover the collection <span aria-hidden="true">↓</span></a></div>
   </div>
 </section>
 <section class="section home-range" id="everyday-products" aria-labelledby="everyday-heading">
   <div class="wrap">
     <div class="section-head">
-      <h2 id="everyday-heading">Shop the range</h2>
+      <h2 id="everyday-heading">The everyday collection</h2>
       <a href="/shop/">All products <span aria-hidden="true">→</span></a>
     </div>
     <div class="product-grid product-scroll" aria-label="Featured product range">${featured.map((product, index) => productCard(product, index === 0, { title: product.id === "moringa-powder" ? "Moringa Powder 100g" : "" })).join("")}</div>
