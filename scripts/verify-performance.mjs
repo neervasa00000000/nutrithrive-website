@@ -43,6 +43,7 @@ for(const file of await fg('site/**/*.html')) {
  }
 }
 const home=fs.readFileSync('site/index.html','utf8');
+assert.doesNotMatch(home, /site\.min\.js\?v=20261026-performance-2/, 'homepage footer must not reuse the script cached before responsive footer support');
 assert.match(home,/imagesrcset="[^"]*-card-160.webp 160w/);
 assert.match(home,/product-card-media[^]*?-card-320.webp 320w/);
 assert.match(home, /product-card-media[^]*?<img[^>]*loading="eager"[^>]*fetchpriority="high"/);

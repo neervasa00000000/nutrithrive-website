@@ -11,6 +11,9 @@ export function optimizeStorefrontLoading(html) {
   }
   out = out.replace(/(<div\b[^>]*\bid="search-panel"[^>]*\bdata-search-index=")[^"]*(")/, `$1/assets/js/storefront/search-index.min.js?v=${PERFORMANCE_VERSION}$2`);
   out = out.replace(/(<div\b[^>]*\bid="search-panel")(?![^>]*data-search-index=)([^>]*>)/, `$1 data-search-index="/assets/js/storefront/search-index.min.js?v=${PERFORMANCE_VERSION}"$2`);
-  out = out.replace(/(src="\/assets\/js\/storefront\/site(?:\.min)?\.js)\?[^\"]*"/g, `$1?v=${PERFORMANCE_VERSION}"`);
+  // Homepage interactions have their own release version; keep it through minification.
+  if (!out.includes("data-home-footer-group")) {
+    out = out.replace(/(src="\/assets\/js\/storefront\/site(?:\.min)?\.js)\?[^\"]*"/g, `$1?v=${PERFORMANCE_VERSION}"`);
+  }
   return out;
 }
