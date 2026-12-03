@@ -5460,23 +5460,63 @@ select {
 .storefront-refined .pdp-buy .purchase-panel { margin-top: 20px; }
 .storefront-refined .pdp-actions { grid-template-columns: minmax(0,1fr); }
 
-/* One homepage range, with buying controls directly after the introduction. */
-.storefront-refined .home-shopping-intro { padding-block: 28px 12px; }
-.storefront-refined .home-shopping-intro h1 { max-width: 25ch; font-size: clamp(30px, 3vw, 44px); }
-.storefront-refined .home-shopping-intro .kicker { margin-bottom: 12px; }
-.storefront-refined .home-shopping-intro .lede { max-width: 68ch; margin-block: 14px; }
-.storefront-refined .home-shopping-intro .purchase-note { margin-top: 12px; }
-.storefront-refined .home-shopping-intro + .section { padding-top: 20px; scroll-margin-top: 24px; }
+/* Homepage: one introduction, one shoppable range, then supporting detail. */
+.storefront-refined .home-shopping-intro { padding-block: 32px; background: #f4f5ef; }
+.home-intro-layout { display: grid; grid-template-columns: 1.1fr 1fr; gap: 56px; align-items: center; }
+.storefront-refined .home-shopping-intro h1 { max-width: 20ch; margin: 0; font-size: clamp(30px, 3.4vw, 46px); line-height: 1.12; letter-spacing: -.035em; }
+.storefront-refined .home-shopping-intro .kicker { margin: 0 0 12px; font-size: 11px; }
+.storefront-refined .home-shopping-intro .lede { max-width: 45ch; margin: 0; font-size: 18px; line-height: 1.6; }
+.storefront-refined .home-range { padding-block: 28px 36px; scroll-margin-top: 24px; }
+.storefront-refined .home-range .section-head { margin-bottom: 20px; align-items: center; }
+.storefront-refined .home-range h2 { margin: 0; font-size: 24px; }
+.home-range .product-card { background: transparent; border: 0; box-shadow: none; border-radius: 0; }
+.home-range .product-card-media { border-radius: 8px; overflow: hidden; }
+.storefront-refined .home-range .product-card-body { padding: 16px 0 0; gap: 0; }
+.storefront-refined .home-range .product-card h3 { margin: 0 0 8px; font-size: 18px; line-height: 1.35; min-height: 0; }
+.home-range .product-card .benefit { display: none; }
+.storefront-refined .home-range .product-card .price { margin: 0 0 14px; }
+.storefront-refined .home-range .product-card .btn { min-height: 44px; padding: 10px 16px; margin-top: auto; }
+.home-shopping-help { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 32px; margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--color-border, #dedfd8); font-size: 13px; }
+.storefront-refined .home-gifts { background: #f4f5ef; padding-block: 36px; }
+.home-gifts-layout { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 40px; align-items: center; }
+.home-gift-photo img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 8px; }
+.storefront-refined .home-gift-copy h2 { margin: 0 0 8px; font-size: 32px; }
+.home-gift-copy > p { margin: 0 0 16px; }
+.home-gift-options { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.home-gift-options > a { display: flex; flex-direction: column; gap: 4px; padding-block: 8px; text-decoration: none; }
+.home-gift-options strong { font-size: 17px; text-decoration: underline; text-underline-offset: 4px; }
+.home-gift-options span { font-size: 14px; }
+.home-gifts .christmas-delivery { margin-top: 16px; }
+.storefront-refined .home-story { padding-block: 40px; }
+.home-story-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; }
+.storefront-refined .home-story h2 { margin: 0; font-size: 30px; }
+.home-story p { margin-top: 0; }
 @media (max-width: 760px) {
-  .storefront-refined .home-shopping-intro { padding-block: 20px 4px; }
-  .storefront-refined .home-shopping-intro .lede { font-size: 16px; }
-  .storefront-refined .home-shopping-intro .hero-actions { gap: 4px 16px; }
-}
-
-.home-intro-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: center; }
-.storefront-refined .home-shopping-intro .home-intro-copy .lede { margin-top: 0; }
-@media (max-width: 760px) {
+  .storefront-refined .home-shopping-intro { padding-block: 24px; }
   .home-intro-layout { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .storefront-refined .home-shopping-intro h1 { max-width: 19ch; font-size: 32px; }
+  .storefront-refined .home-shopping-intro .kicker { margin-bottom: 10px; }
+  .storefront-refined .home-shopping-intro .lede { font-size: 15px; line-height: 1.5; }
+  .storefront-refined .home-range { padding-block: 24px; }
+  .storefront-refined .home-range h2 { font-size: 22px; }
+  .home-range .section-head > a { font-size: 14px; }
+  .storefront-refined .home-range .product-card h3 { font-size: 16px; min-height: 44px; margin-bottom: 4px; }
+  .storefront-refined .home-range .product-card-body { padding-top: 12px; }
+  .home-shopping-help { justify-content: flex-start; gap: 8px 20px; margin-top: 24px; font-size: 12px; }
+  .storefront-refined .home-gifts { padding-block: 28px; }
+  .home-gifts-layout { display: flow-root; }
+  .home-gift-photo { float: left; width: 112px; margin: 0 18px 16px 0; }
+  .storefront-refined .home-gift-copy h2 { font-size: 24px; }
+  .home-gift-copy .kicker { font-size: 10px; }
+  .home-gift-copy > p:not(.kicker) { font-size: 14px; }
+  .home-gift-options { clear: both; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .home-gift-options strong { font-size: 15px; }
+  .home-gift-options span { font-size: 13px; }
+  .home-gifts .christmas-delivery { font-size: 14px; }
+  .home-gifts .christmas-delivery summary { padding-block: 12px; }
+  .home-story-layout { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .storefront-refined .home-story { padding-block: 32px; }
+  .storefront-refined .home-story h2 { font-size: 26px; }
 }
 
 /* Article copy stays readable; the existing empty desktop column serves shopping. */

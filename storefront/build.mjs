@@ -34,6 +34,7 @@ const FONT_ASSET_VERSION = "20260831-7";
 const PAYMENT_ASSET_VERSION = "20261202-purchase-value";
 const THANK_YOU_ASSET_VERSION = "20261202-purchase-recovery";
 const SHOPPING_ASSET_VERSION = "20261202-unified-shopping";
+const HOME_ASSET_VERSION = "20261203-home-range";
 const CSS_ASSET_VERSION = "20261119-shopping-2";
 const CART_CSS_ASSET_VERSION = "20261023-engagement-1";
 const LIVE_MODE = process.env.STOREFRONT_PRODUCTION === "1";
@@ -1886,7 +1887,7 @@ function writePage(rel, html, destRoot = OUT) {
       const version = assetPath.startsWith("/assets/fonts/")
         ? FONT_ASSET_VERSION
         : assetPath.includes("/assets/css/storefront-system")
-        ? (rel.startsWith("blog/") ? BLOG_SHOP_VERSION : rel === "index.html" ? SHOPPING_ASSET_VERSION : rel === "pages/shop/cart.html" ? CART_CSS_ASSET_VERSION : CSS_ASSET_VERSION)
+        ? (rel.startsWith("blog/") ? BLOG_SHOP_VERSION : rel === "index.html" ? HOME_ASSET_VERSION : rel === "pages/shop/cart.html" ? CART_CSS_ASSET_VERSION : CSS_ASSET_VERSION)
         : assetPath === "/assets/js/storefront/payment-page.js" ||
             assetPath === "/assets/js/storefront/payment-page.min.js"
           ? PAYMENT_ASSET_VERSION
@@ -1939,37 +1940,35 @@ function homepage() {
   ${jsonLd(websiteSchema())}
   ${jsonLd({ "@context": "https://schema.org", "@type": "WebPage", "@id": `${LIVE}/#webpage`, url: `${LIVE}/`, name: "NutriThrive", isPartOf: { "@id": `${LIVE}/#website` }, ...pageDateFields() })}`,
     main: `
-<section class="hero home-shopping-intro">
+<section class="hero home-shopping-intro" aria-labelledby="home-heading">
   <div class="wrap home-intro-layout">
     <div>
-      <p class="kicker">The NutriThrive collection</p>
-      <h1>Moringa, curry leaves and Darjeeling tea, packed in Melbourne</h1>
+      <p class="kicker">NutriThrive · Melbourne</p>
+      <h1 id="home-heading">Moringa, tea &amp; curry leaves.</h1>
     </div>
-    <div class="home-intro-copy">
-      <p class="lede">Farm-grown moringa and curry leaves. Darjeeling tea. Handmade soap. Thoughtful gifts. Packed with care in Truganina, Melbourne.</p>
-      <div class="hero-actions">
-        <a class="btn btn-primary" href="#everyday-products">Shop the collection</a>
-        <a class="text-link" href="/products/moringa-powder/">Explore moringa →</a>
-      </div>
-      <p class="purchase-note">Moringa from $11 · Curry leaves $7 · Tea $7.50 · Soap $7</p>
-    </div>
-
+    <p class="lede">Plus handmade soap and thoughtful gifts. Packed with care by our small team in Truganina, Melbourne.</p>
   </div>
 </section>
-<section class="section" id="everyday-products" aria-labelledby="everyday-heading">
+<section class="section home-range" id="everyday-products" aria-labelledby="everyday-heading">
   <div class="wrap">
     <div class="section-head">
-      <div>
-        <h2 id="everyday-heading">Shop everyday favourites</h2>
-      </div>
-      <a href="/shop/">Shop all</a>
+      <h2 id="everyday-heading">Shop the range</h2>
+      <a href="/shop/">All products <span aria-hidden="true">→</span></a>
     </div>
-    <div class="product-grid product-scroll" aria-label="Featured product range">${featured.map((product, index) => productCard(product, index === 0, { title: product.id === "moringa-powder" ? "Moringa Powder 100g" : product.id === "moringa-200g" ? "Moringa Powder 200g" : "" })).join("")}</div>
-
+    <div class="product-grid product-scroll" aria-label="Featured product range">${featured.map((product, index) => productCard(product, index === 0, { title: product.id === "moringa-powder" ? "Moringa Powder 100g" : "" })).join("")}</div>
+    <div class="home-shopping-help"><span>Packed in Melbourne</span><a href="/shipping">Free AU shipping from $49</a><a href="/contact">Questions? Talk to us →</a></div>
   </div>
 </section>
-${christmasGiftSection()}
-<section class="section origin-note"><div class="wrap"><p class="kicker">A small team. A direct connection.</p><h2>From our family farm to Truganina.</h2><p>We grow the moringa and curry leaves on our family farm in Gujarat, source tea from a Darjeeling family farm and handmake our soap in Australia. Every order is packed by us in Melbourne.</p><a href="/about/">Meet NutriThrive →</a></div></section>
+<section class="section home-gifts" aria-labelledby="home-gifts-heading">
+  <div class="wrap home-gifts-layout">
+    <a class="home-gift-photo" href="/products/gift-pack/"><img src="${PRODUCTS.find(p => p.id === "gift-pack").image}" ${cardSrcset(PRODUCTS.find(p => p.id === "gift-pack").image, "(max-width: 760px) 112px, 240px")} alt="Gift Pack with moringa powder, curry leaves, Darjeeling tea and handmade soap" width="240" height="240" loading="lazy"></a>
+    <div class="home-gift-copy"><p class="kicker">Thoughtful gifting</p><h2 id="home-gifts-heading">Good things, together.</h2><p>Choose a gift that brings our range together.</p>
+      <div class="home-gift-options"><a href="/products/gift-pack/"><strong>Gift Pack · ${money(PRODUCTS.find(p => p.id === "gift-pack").price)}</strong><span>Moringa, tea, curry leaves &amp; soap <span aria-hidden="true">→</span></span></a><a href="/products/christmas-gift-box/"><strong>Christmas Gift Box · ${money(PRODUCTS.find(p => p.id === "diwali-gift-box").price)}</strong><span>Tea, curry leaves &amp; soap <span aria-hidden="true">→</span></span></a></div>
+      <details class="christmas-delivery"><summary>Christmas delivery dates</summary><div><p>Order by Mon 21 Dec for VIC; Fri 18 Dec for metro NSW, ACT, QLD, SA and TAS; Thu 17 Dec for WA; Tue 15 Dec for NT. Regional and rural addresses may need more time.</p><a href="/shipping">Delivery information →</a></div></details>
+    </div>
+  </div>
+</section>
+<section class="section home-story"><div class="wrap home-story-layout"><div><p class="kicker">Meet the people behind the pouch</p><h2>From our family to yours.</h2></div><div><p>We grow moringa and curry leaves on our family farm in Gujarat, source tea from a Darjeeling family farm and handmake our soap in Australia. Every order is packed by us in Melbourne.</p><a href="/about/">Our story <span aria-hidden="true">→</span></a></div></div></section>
 ${googleReviewsSection()}`,
   });
 }
