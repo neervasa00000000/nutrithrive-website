@@ -1021,8 +1021,20 @@ function bindArticleReadingDepth() {
   measure();
 }
 
+// Keep footer navigation immediately available on desktop and concise on mobile.
+// Native details remain usable with all links visible if JavaScript is unavailable.
+function bindHomeFooter() {
+  const groups = [...document.querySelectorAll("[data-home-footer-group]")];
+  if (!groups.length) return;
+  const mobile = window.matchMedia("(max-width: 760px)");
+  const sync = () => groups.forEach(group => { group.open = !mobile.matches; });
+  sync();
+  mobile.addEventListener("change", sync);
+}
+
 if (document.readyState === "loading") {
   document.addEventListener("DOMContentLoaded", () => {
+    bindHomeFooter();
     bindPdpVariant();
     bindStickyAtc();
     bindHeader();
@@ -1032,6 +1044,7 @@ if (document.readyState === "loading") {
     setTimeout(() => emitCartChange(), 0);
   });
 } else {
+  bindHomeFooter();
   bindPdpVariant();
   bindStickyAtc();
   bindHeader();

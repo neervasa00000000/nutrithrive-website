@@ -34,7 +34,7 @@ const FONT_ASSET_VERSION = "20260831-7";
 const PAYMENT_ASSET_VERSION = "20261202-purchase-value";
 const THANK_YOU_ASSET_VERSION = "20261202-purchase-recovery";
 const SHOPPING_ASSET_VERSION = "20261202-unified-shopping";
-const HOME_ASSET_VERSION = "20261203-home-range";
+const HOME_ASSET_VERSION = "20261203-home-compact";
 const CSS_ASSET_VERSION = "20261119-shopping-2";
 const CART_CSS_ASSET_VERSION = "20261023-engagement-1";
 const LIVE_MODE = process.env.STOREFRONT_PRODUCTION === "1";
@@ -1653,6 +1653,19 @@ function applyLivePaths(html) {
     .replaceAll(`"${LIVE}/shop/`, `"${LIVE}/products/`);
 }
 
+function homeFooter(r) {
+  const groups = [
+    ["Shop", [[r.shop, "All products"], ["/products/moringa-powder/", "Moringa powder"], ["/products/black-tea/", "Darjeeling tea"], ["/products/curry-leaves/", "Curry leaves"], ["/products/moringa-soap/", "Handmade soap"], ["/products/christmas-gift-box/", "Christmas Gift Box"], ["/products/gift-pack/", "Gift Pack"]]],
+    ["Help & information", [[r.about, "Our story"], [r.contact, "Contact"], [r.shipping, "Shipping & returns"], [r.faq, "FAQ"], [r.journal, "Blog"], [r.privacy, "Privacy policy"], ["/pages/newsletter/", "Newsletter"]]],
+    ["Delivery across Australia", [["/melbourne/", "Melbourne"], ["/moringa-sydney/", "Sydney"], ["/moringa-brisbane/", "Brisbane"], ["/moringa-perth/", "Perth"], ["/moringa-adelaide/", "Adelaide"]]],
+  ];
+  return `<footer class="site-footer home-footer"><div class="wrap">
+    <div class="home-footer-top"><div class="home-footer-brand"><a class="logo" href="/"><img src="/assets/images/logo/LOGO-120.webp" alt="" width="32" height="32">NutriThrive</a><p>Family-grown leaves, Darjeeling tea and handmade soap.<br>Packed by us in Truganina, Melbourne.</p><a href="${r.about}">Our story →</a></div>
+    <nav class="home-footer-nav" aria-label="Footer">${groups.map(([title, links]) => `<details open data-home-footer-group><summary>${title}</summary><ul>${links.map(([href, label]) => `<li><a href="${href}">${label}</a></li>`).join("")}</ul></details>`).join("")}</nav></div>
+    <div class="home-footer-base"><span>ABN 32 639 442 616 · Truganina VIC 3029</span><a href="https://www.instagram.com/nutri__thrive/" target="_blank" rel="noopener noreferrer">Instagram ↗</a></div>
+  </div></footer>`;
+}
+
 function layout({
   title,
   description,
@@ -1802,7 +1815,7 @@ ${`<div class="announce"><span class="announce-full">Free AU shipping from $49</
   </div>
 </div>
 <main id="main">${main}</main>
-<footer class="site-footer">
+${canonicalPath === "/" ? homeFooter(r) : `<footer class="site-footer">
   <div class="wrap footer-grid">
     <div>
       <a class="logo" href="/" style="margin-bottom:16px">
@@ -1855,7 +1868,7 @@ ${refined ? "" : `<div class="footer-newsletter">${newsletterBlock}</div>`}
     <span>ABN 32 639 442 616 · ${ADDRESS_LINE}</span>
     <span>${footerNote}</span>
   </div>
-</footer>
+</footer>`}
 <div id="nt-live" class="visually-hidden" aria-live="polite"></div>
 <style>.visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}</style>
 ${LIVE_MODE ? `<script src="/assets/js/storefront/runtime-cart.js?v=${ASSET_VERSION}" defer></script>` : ""}
@@ -1886,6 +1899,8 @@ function writePage(rel, html, destRoot = OUT) {
     (_match, attribute, assetPath) => {
       const version = assetPath.startsWith("/assets/fonts/")
         ? FONT_ASSET_VERSION
+        : rel === "index.html" && /\/assets\/js\/storefront\/site(?:\.min)?\.js$/.test(assetPath)
+        ? HOME_ASSET_VERSION
         : assetPath.includes("/assets/css/storefront-system")
         ? (rel.startsWith("blog/") ? BLOG_SHOP_VERSION : rel === "index.html" ? HOME_ASSET_VERSION : rel === "pages/shop/cart.html" ? CART_CSS_ASSET_VERSION : CSS_ASSET_VERSION)
         : assetPath === "/assets/js/storefront/payment-page.js" ||
@@ -1956,20 +1971,19 @@ function homepage() {
       <a href="/shop/">All products <span aria-hidden="true">→</span></a>
     </div>
     <div class="product-grid product-scroll" aria-label="Featured product range">${featured.map((product, index) => productCard(product, index === 0, { title: product.id === "moringa-powder" ? "Moringa Powder 100g" : "" })).join("")}</div>
-    <div class="home-shopping-help"><span>Packed in Melbourne</span><a href="/shipping">Free AU shipping from $49</a><a href="/contact">Questions? Talk to us →</a></div>
+    <div class="home-shopping-help"><a href="/shipping">Free AU shipping from $49</a><a href="https://maps.app.goo.gl/9VQVEUQSeGm4XfGB7" target="_blank" rel="noopener noreferrer">4.9/5 · 12 Google reviews ↗</a></div>
   </div>
 </section>
 <section class="section home-gifts" aria-labelledby="home-gifts-heading">
   <div class="wrap home-gifts-layout">
     <a class="home-gift-photo" href="/products/gift-pack/"><img src="${PRODUCTS.find(p => p.id === "gift-pack").image}" ${cardSrcset(PRODUCTS.find(p => p.id === "gift-pack").image, "(max-width: 760px) 112px, 240px")} alt="Gift Pack with moringa powder, curry leaves, Darjeeling tea and handmade soap" width="240" height="240" loading="lazy"></a>
-    <div class="home-gift-copy"><p class="kicker">Thoughtful gifting</p><h2 id="home-gifts-heading">Good things, together.</h2><p>Choose a gift that brings our range together.</p>
+    <div class="home-gift-copy"><p class="kicker">Thoughtful gifting</p><h2 id="home-gifts-heading">Good things, together.</h2>
       <div class="home-gift-options"><a href="/products/gift-pack/"><strong>Gift Pack · ${money(PRODUCTS.find(p => p.id === "gift-pack").price)}</strong><span>Moringa, tea, curry leaves &amp; soap <span aria-hidden="true">→</span></span></a><a href="/products/christmas-gift-box/"><strong>Christmas Gift Box · ${money(PRODUCTS.find(p => p.id === "diwali-gift-box").price)}</strong><span>Tea, curry leaves &amp; soap <span aria-hidden="true">→</span></span></a></div>
       <details class="christmas-delivery"><summary>Christmas delivery dates</summary><div><p>Order by Mon 21 Dec for VIC; Fri 18 Dec for metro NSW, ACT, QLD, SA and TAS; Thu 17 Dec for WA; Tue 15 Dec for NT. Regional and rural addresses may need more time.</p><a href="/shipping">Delivery information →</a></div></details>
     </div>
   </div>
 </section>
-<section class="section home-story"><div class="wrap home-story-layout"><div><p class="kicker">Meet the people behind the pouch</p><h2>From our family to yours.</h2></div><div><p>We grow moringa and curry leaves on our family farm in Gujarat, source tea from a Darjeeling family farm and handmake our soap in Australia. Every order is packed by us in Melbourne.</p><a href="/about/">Our story <span aria-hidden="true">→</span></a></div></div></section>
-${googleReviewsSection()}`,
+`,
   });
 }
 
