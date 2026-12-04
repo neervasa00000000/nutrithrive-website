@@ -16,8 +16,6 @@ const products = [
     title: "NutriThrive Moringa Powder 100g",
     description: "Farm-grown, sun-dried moringa leaf powder. NMI lab-tested in Australia and packed in Truganina.",
     link: "/products/moringa-powder/100g/",
-    image: "/assets/images/product_webp/moringa-powder-100g-main.webp",
-    price: "11.00 AUD",
     size: "100g",
   },
   {
@@ -28,8 +26,6 @@ const products = [
     title: "NutriThrive Moringa Powder 200g",
     description: "Farm-grown, sun-dried moringa leaf powder. NMI lab-tested in Australia and packed in Truganina.",
     link: "/products/moringa-powder/200g/",
-    image: "/assets/images/photos/compressed/moringa-powder-200g-main-square.webp",
-    price: "22.00 AUD",
     size: "200g",
   },
   {
@@ -40,8 +36,6 @@ const products = [
     title: "NutriThrive Moringa Powder 400g",
     description: "Four 100g pouches of farm-grown, sun-dried moringa leaf powder. NMI lab-tested in Australia and packed in Truganina.",
     link: "/products/moringa-powder/",
-    image: "/assets/images/product_webp/moringa-powder-400g-bundle-main.webp",
-    price: "40.00 AUD",
     size: "400g",
     multipack: 4,
   },
@@ -52,8 +46,7 @@ const products = [
     title: "NutriThrive Dried Curry Leaves 30g",
     description: "Whole dried curry leaves grown on our farm and packed in Truganina for curries, dal and tadka.",
     link: "/products/curry-leaves/",
-    image: "/assets/images/product_webp/dried-curry-leaves-30g-main.webp",
-    price: "7.00 AUD",
+    additionalImages: ["/assets/images/product_webp/dried-curry-leaves-texture.webp"],
   },
   {
     id: "darjeeling-black-tea-100g",
@@ -62,8 +55,7 @@ const products = [
     title: "NutriThrive Darjeeling Black Tea 100g",
     description: "Loose-leaf Darjeeling black tea sourced from a family farm and packed in Truganina.",
     link: "/products/black-tea/",
-    image: "/assets/images/product_webp/darjeeling-black-tea-100g-main.webp",
-    price: "7.50 AUD",
+    additionalImages: ["/assets/images/product_webp/darjeeling-black-tea-brewed.webp"],
   },
   {
     id: "moringa-soap-95g",
@@ -72,8 +64,7 @@ const products = [
     title: "NutriThrive Moringa Soap 95g",
     description: "Handmade moringa soap made in Australia and packed in Truganina.",
     link: "/products/moringa-soap/",
-    image: "/assets/images/product_webp/moringa-soap-95g-main.webp",
-    price: "7.00 AUD",
+    additionalImages: ["/assets/images/product_webp/moringa-soap-texture.webp"],
   },
   {
     id: "moringa-curry-combo-pack",
@@ -82,8 +73,6 @@ const products = [
     title: "NutriThrive Moringa and Curry Leaves Combo Pack",
     description: "A 100g moringa powder pouch and a 30g dried curry leaves pack, packed together in Truganina.",
     link: "/products/combo-pack/",
-    image: "/assets/images/product_webp/moringa-curry-leaves-combo-main.webp",
-    price: "17.00 AUD",
     isBundle: true,
   },
   {
@@ -93,8 +82,6 @@ const products = [
     title: "NutriThrive Four Product Gift Pack",
     description: "Moringa powder, Darjeeling tea, dried curry leaves and handmade moringa soap in one gift pack.",
     link: "/products/gift-pack/",
-    image: "/assets/images/product_webp/nutrithrive-four-product-gift-pack-main.webp",
-    price: "35.00 AUD",
     isBundle: true,
   },
 ];
@@ -120,6 +107,15 @@ for (const product of products) {
   if (!source || !(weight > 0)) {
     throw new Error(`Missing cart weight in storefront/js/data.js for feed item ${product.id} (${product.dataId})`);
   }
+  if (!(Number(source.price) > 0)) throw new Error(`Invalid catalogue price for ${product.id}`);
+  product.price = `${Number(source.price).toFixed(2)} AUD`;
+  product.image = source.image;
+  for (const image of [product.image, ...(product.additionalImages || [])]) {
+    if (!/^\/assets\/images\/product_webp\/[a-z0-9-]+\.webp$/.test(image || "")
+      || !fs.existsSync(path.join(ROOT, "site", image))) {
+      throw new Error(`Feed image must exist in product_webp: ${product.id}: ${image}`);
+    }
+  }
   product.weight = weight;
   product.shippingRate = auSoloShippingRate(weight).toFixed(2);
 }
@@ -142,7 +138,8 @@ const renderItem = (product) => `    <item>
       <g:title>${xml(product.title)}</g:title>
       <g:description>${xml(product.description)}</g:description>
       <g:link>${xml(absolute(product.link))}</g:link>
-      <g:image_link>${xml(absolute(product.image))}</g:image_link>
+      <g:image_link>${xml(absolute(product.image))}</g:image_link>${(product.additionalImages || []).map((image) => `
+      <g:additional_image_link>${xml(absolute(image))}</g:additional_image_link>`).join("") }
       <g:availability>in_stock</g:availability>
       <g:price>${xml(product.price)}</g:price>
       <g:condition>new</g:condition>

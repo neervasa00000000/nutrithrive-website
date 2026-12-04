@@ -26,7 +26,7 @@
       <g:title>NutriThrive Moringa Powder 200g</g:title>
       <g:description>Farm-grown, sun-dried moringa leaf powder. NMI lab-tested in Australia and packed in Truganina.</g:description>
       <g:link>https://nutrithrive.com.au/products/moringa-powder/200g/</g:link>
-      <g:image_link>https://nutrithrive.com.au/assets/images/photos/compressed/moringa-powder-200g-main-square.webp</g:image_link>
+      <g:image_link>https://nutrithrive.com.au/assets/images/product_webp/moringa-powder-texture.webp</g:image_link>
       <g:availability>in_stock</g:availability>
       <g:price>22.00 AUD</g:price>
       <g:condition>new</g:condition>
@@ -62,6 +62,7 @@
       <g:description>Whole dried curry leaves grown on our farm and packed in Truganina for curries, dal and tadka.</g:description>
       <g:link>https://nutrithrive.com.au/products/curry-leaves/</g:link>
       <g:image_link>https://nutrithrive.com.au/assets/images/product_webp/dried-curry-leaves-30g-main.webp</g:image_link>
+      <g:additional_image_link>https://nutrithrive.com.au/assets/images/product_webp/dried-curry-leaves-texture.webp</g:additional_image_link>
       <g:availability>in_stock</g:availability>
       <g:price>7.00 AUD</g:price>
       <g:condition>new</g:condition>
@@ -77,6 +78,7 @@
       <g:description>Loose-leaf Darjeeling black tea sourced from a family farm and packed in Truganina.</g:description>
       <g:link>https://nutrithrive.com.au/products/black-tea/</g:link>
       <g:image_link>https://nutrithrive.com.au/assets/images/product_webp/darjeeling-black-tea-100g-main.webp</g:image_link>
+      <g:additional_image_link>https://nutrithrive.com.au/assets/images/product_webp/darjeeling-black-tea-brewed.webp</g:additional_image_link>
       <g:availability>in_stock</g:availability>
       <g:price>7.50 AUD</g:price>
       <g:condition>new</g:condition>
@@ -92,6 +94,7 @@
       <g:description>Handmade moringa soap made in Australia and packed in Truganina.</g:description>
       <g:link>https://nutrithrive.com.au/products/moringa-soap/</g:link>
       <g:image_link>https://nutrithrive.com.au/assets/images/product_webp/moringa-soap-95g-main.webp</g:image_link>
+      <g:additional_image_link>https://nutrithrive.com.au/assets/images/product_webp/moringa-soap-texture.webp</g:additional_image_link>
       <g:availability>in_stock</g:availability>
       <g:price>7.00 AUD</g:price>
       <g:condition>new</g:condition>
