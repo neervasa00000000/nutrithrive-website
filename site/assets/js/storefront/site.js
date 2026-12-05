@@ -1022,6 +1022,29 @@ function bindArticleReadingDepth() {
   measure();
 }
 
+// Reuse one shopping panel: beside the article on desktop, before contents on
+// narrow screens. Readers keep the answer first without scrolling to the footer.
+function bindArticleShopPlacement() {
+  const panel = document.querySelector('[data-mobile-buying-guide]');
+  const contents = document.querySelector('article[data-article-slug] .article-toc');
+  if (!panel || !contents) return;
+  // Existing articles already have a short product prompt above their contents.
+  // Keep those layouts intact rather than stacking two offers together.
+  if (contents.closest('article').querySelector('.article-quick-product, .article-next-step')) return;
+  const anchor = document.createComment('article-shop-desktop-position');
+  panel.before(anchor);
+  const compact = window.matchMedia('(max-width: 1100px)');
+  const sync = () => {
+    // Do not move a keyboard user's focused link while resizing.
+    if (panel.contains(document.activeElement)) return;
+    if (compact.matches) contents.before(panel);
+    else anchor.after(panel);
+  };
+  sync();
+  compact.addEventListener('change', sync);
+  panel.addEventListener('focusout', () => queueMicrotask(sync));
+}
+
 // Keep footer navigation immediately available on desktop and concise on mobile.
 // Native details remain usable with all links visible if JavaScript is unavailable.
 function bindHomeFooter() {
@@ -1036,6 +1059,7 @@ function bindHomeFooter() {
 if (document.readyState === "loading") {
   document.addEventListener("DOMContentLoaded", () => {
     bindHomeFooter();
+    bindArticleShopPlacement();
     bindPdpVariant();
     bindStickyAtc();
     bindHeader();
@@ -1046,6 +1070,7 @@ if (document.readyState === "loading") {
   });
 } else {
   bindHomeFooter();
+  bindArticleShopPlacement();
   bindPdpVariant();
   bindStickyAtc();
   bindHeader();

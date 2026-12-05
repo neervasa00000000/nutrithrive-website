@@ -1,6 +1,6 @@
 import { PRODUCTS } from '../../storefront/js/data.js';
 
-export const BLOG_SHOP_VERSION = '20261204-solid-structure';
+export const BLOG_SHOP_VERSION = '20261205-au-buying-path-2';
 const escape = value => String(value).replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
 
 export function blogShopProducts(slug) {
@@ -13,13 +13,20 @@ export function blogShopProducts(slug) {
   return [];
 }
 
+export const mobileBuyingGuides = new Set([
+  'curry-leaves-coles-woolworths-australia-2026',
+  'dried-curry-leaves-australia-guide',
+  'darjeeling-black-tea-australia-guide',
+  'handmade-soap-australia-melt-and-pour-guide',
+]);
+
 export function renderBlogShop(slug) {
   const ids = blogShopProducts(slug);
   // A neutral shop link serves informational articles where no product is appropriate.
   // It never labels an unrelated soap/tea as a remedy for the article's topic.
   const products = (ids.length ? ids : ['moringa-soap']).map(id => PRODUCTS.find(p => p.id === id));
   const relevant = ids.length > 0;
-  return `<aside class="blog-product-sidebar" aria-label="NutriThrive shop"><div class="blog-product-sidebar-inner">
+  return `<aside class="blog-product-sidebar" aria-label="NutriThrive shop"${mobileBuyingGuides.has(slug) ? ' data-mobile-buying-guide' : ''}><div class="blog-product-sidebar-inner">
     <p class="kicker">${relevant ? 'Shop this topic' : 'From our shop'}</p>
     <h2>${relevant ? 'From NutriThrive' : 'Explore NutriThrive'}</h2>
     ${!relevant ? '<p class="blog-shop-context">Retailer information, separate from this article. These products are not treatments or pet products.</p>' : ''}

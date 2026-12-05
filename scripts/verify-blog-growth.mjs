@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-import { applyBlogShop, blogShopProducts } from './lib/blog-product-sidebar.mjs';
+import { applyBlogShop, blogShopProducts, mobileBuyingGuides } from './lib/blog-product-sidebar.mjs';
 import { PRODUCTS } from '../storefront/js/data.js';
 let count = 0;
 for (const file of fs.readdirSync('site/blog').filter(f => f.endsWith('.html'))) {
@@ -10,6 +10,11 @@ for (const file of fs.readdirSync('site/blog').filter(f => f.endsWith('.html')))
   const slug = file.slice(0, -5);
   const block = html.match(/<!-- nt-blog-shop:start -->([\s\S]*?)<!-- nt-blog-shop:end -->/)?.[1];
   assert.ok(block, `${slug}: shop sidebar missing`);
+  assert.equal(block.includes('data-mobile-buying-guide'), mobileBuyingGuides.has(slug), `${slug}: compact early placement must be limited to the four buying guides`);
+  if (mobileBuyingGuides.has(slug)) {
+    assert.ok(html.includes('class="article-toc"'), `${slug}: mobile placement anchor missing`);
+    assert.equal(blogShopProducts(slug).length, 1, `${slug}: keep one relevant product`);
+  }
   assert.equal((html.match(/nt-blog-shop:start/g) || []).length, 1, `${slug}: repeated sidebar`);
   assert.equal(applyBlogShop(html, slug), html, `${slug}: sidebar must survive repeated builds without accumulating markup`);
   assert.ok(block.includes('Free AU shipping from $49'), `${slug}: shipping disclosure`);

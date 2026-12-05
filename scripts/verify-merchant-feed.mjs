@@ -44,3 +44,23 @@ for (const photo of photos) {
 assert.ok(soap.includes('<g:id>nt-soap-95g</g:id>'));
 assert.ok(soap.includes('<g:additional_image_link>https://nutrithrive.com.au/assets/images/product_webp/moringa-soap-texture.webp</g:additional_image_link>'));
 console.log(`Merchant feeds verified: 9 stable offers, catalogue prices, AU delivery and ${photos.size} approved full-resolution images.`);
+
+const existingAu = fs.readFileSync('site/google-merchant-existing-au.xml', 'utf8');
+const existingItems = [...existingAu.matchAll(/<item>([\s\S]*?)<\/item>/g)].map(m => m[1]);
+const expectedAu = {
+  'NT-MOR-100G': 'moringa-powder', 'NT-MOR-200G': 'moringa-200g',
+  'NT-MOR-400G': 'moringa-400g', 'NT-CUR-30G': 'curry-leaves',
+  'NT-TEA-DAR': 'black-tea', 'NT-COMBO': 'combo-pack',
+  'NT-GIFT-325G': 'gift-pack', 'NT-DIWALI-BOX': 'diwali-gift-box',
+};
+assert.deepEqual(existingItems.map(item => field(item, 'id')).sort(), Object.keys(expectedAu).sort());
+for (const item of existingItems) {
+  const source = PRODUCTS.find(p => p.id === expectedAu[field(item, 'id')]);
+  assert.equal(field(item, 'price'), `${Number(source.price).toFixed(2)} AUD`);
+  assert.equal(field(item, 'image_link'), `https://nutrithrive.com.au${source.image}`);
+  assert.equal(field(item, 'shipping_weight'), `${source.weight} g`);
+  assert.equal(field(item, 'link'), `https://nutrithrive.com.au${source.href}`);
+  assert.ok(item.includes('<g:country>AU</g:country>'));
+}
+assert.doesNotMatch(existingAu, /<g:id>(?:nt-soap|8693541826411914466)/);
+console.log('AU compatibility export verified: eight existing IDs, unchanged prices and current product destinations.');

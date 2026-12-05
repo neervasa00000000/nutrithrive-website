@@ -183,3 +183,23 @@ const soapFeed = feed.slice(0, feed.indexOf("    <item>"))
   + "\n  </channel>\n</rss>\n";
 fs.writeFileSync(path.join(ROOT, "site", "google-merchant-soap.xml"), soapFeed);
 console.log("Wrote site/google-merchant-soap.xml for the existing soap offer, with catalogue delivery weight.");
+
+// Compatibility export for the eight offers in the existing AU manual source.
+// Do not connect the generic feed as a second primary source: its IDs differ.
+// Soap remains managed by its separate scheduled source.
+const existingAuIds = {
+  'moringa-powder': 'NT-MOR-100G',
+  'moringa-200g': 'NT-MOR-200G',
+  'moringa-400g': 'NT-MOR-400G',
+  'curry-leaves': 'NT-CUR-30G',
+  'black-tea': 'NT-TEA-DAR',
+  'combo-pack': 'NT-COMBO',
+  'gift-pack': 'NT-GIFT-325G',
+  'diwali-gift-box': 'NT-DIWALI-BOX',
+};
+const existingAuFeed = feed.slice(0, feed.indexOf('    <item>'))
+  + products.filter(product => existingAuIds[product.dataId])
+    .map(product => renderItem({ ...product, id: existingAuIds[product.dataId] })).join('\n')
+  + '\n  </channel>\n</rss>\n';
+fs.writeFileSync(path.join(ROOT, 'site', 'google-merchant-existing-au.xml'), existingAuFeed);
+console.log('Wrote AU compatibility export: eight existing Merchant IDs; excludes separately managed soap.');

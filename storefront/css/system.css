@@ -5576,3 +5576,15 @@ select {
   .blog-product-sidebar-inner { position: static; padding-top: 20px; }
   .blog-shop-product { max-width: 440px; }
 }
+
+/* One compact, relevant buying path before contents on mobile buying guides. */
+@media (max-width: 1100px) {
+  article > [data-mobile-buying-guide] { margin: 20px 0; border-block: 1px solid var(--color-border, #dfe3dc); }
+  article > [data-mobile-buying-guide] .blog-product-sidebar-inner { border: 0; padding: 0; }
+  article > [data-mobile-buying-guide] .kicker,
+  article > [data-mobile-buying-guide] h2,
+  article > [data-mobile-buying-guide] .blog-shop-all { display: none; }
+  article > [data-mobile-buying-guide] .blog-shop-product { grid-template-columns: 64px minmax(0, 1fr); max-width: none; gap: 12px; margin: 12px 0 0; }
+  article > [data-mobile-buying-guide] .blog-shop-image img { width: 64px; height: 64px; }
+  article > [data-mobile-buying-guide] .blog-shop-postage { margin: 0 0 12px; }
+}

@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss xmlns:g="http://base.google.com/ns/1.0" version="2.0">
+  <channel>
+    <title>NutriThrive products</title>
+    <link>https://nutrithrive.com.au/products/</link>
+    <description>NutriThrive product feed for Google Merchant Center</description>
+    <item>
+      <g:id>NT-MOR-100G</g:id>
+      <g:title>NutriThrive Moringa Powder 100g</g:title>
+      <g:description>Farm-grown, sun-dried moringa leaf powder. NMI lab-tested in Australia and packed in Truganina.</g:description>
+      <g:link>https://nutrithrive.com.au/products/moringa-powder/100g/</g:link>
+      <g:image_link>https://nutrithrive.com.au/assets/images/product_webp/moringa-powder-100g-main.webp</g:image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>11.00 AUD</g:price>
+      <g:condition>new</g:condition>
+      <g:brand>NutriThrive</g:brand>
+      <g:product_type>Moringa leaf powder</g:product_type>
+      <g:shipping_weight>100 g</g:shipping_weight>
+      <g:shipping><g:country>AU</g:country><g:service>Standard</g:service><g:price>9.69 AUD</g:price></g:shipping>
+      <g:identifier_exists>no</g:identifier_exists>
+      <g:item_group_id>moringa-powder</g:item_group_id>
+      <g:size>100g</g:size>
+    </item>
+    <item>
+      <g:id>NT-MOR-200G</g:id>
+      <g:title>NutriThrive Moringa Powder 200g</g:title>
+      <g:description>Farm-grown, sun-dried moringa leaf powder. NMI lab-tested in Australia and packed in Truganina.</g:description>
+      <g:link>https://nutrithrive.com.au/products/moringa-powder/200g/</g:link>
+      <g:image_link>https://nutrithrive.com.au/assets/images/product_webp/moringa-powder-texture.webp</g:image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>22.00 AUD</g:price>
+      <g:condition>new</g:condition>
+      <g:brand>NutriThrive</g:brand>
+      <g:product_type>Moringa leaf powder</g:product_type>
+      <g:shipping_weight>200 g</g:shipping_weight>
+      <g:shipping><g:country>AU</g:country><g:service>Standard</g:service><g:price>9.69 AUD</g:price></g:shipping>
+      <g:identifier_exists>no</g:identifier_exists>
+      <g:item_group_id>moringa-powder</g:item_group_id>
+      <g:size>200g</g:size>
+    </item>
+    <item>
+      <g:id>NT-MOR-400G</g:id>
+      <g:title>NutriThrive Moringa Powder 400g</g:title>
+      <g:description>Four 100g pouches of farm-grown, sun-dried moringa leaf powder. NMI lab-tested in Australia and packed in Truganina.</g:description>
+      <g:link>https://nutrithrive.com.au/products/moringa-powder/</g:link>
+      <g:image_link>https://nutrithrive.com.au/assets/images/product_webp/moringa-powder-400g-bundle-main.webp</g:image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>40.00 AUD</g:price>
+      <g:condition>new</g:condition>
+      <g:brand>NutriThrive</g:brand>
+      <g:product_type>Moringa leaf powder</g:product_type>
+      <g:shipping_weight>400 g</g:shipping_weight>
+      <g:shipping><g:country>AU</g:country><g:service>Standard</g:service><g:price>11.12 AUD</g:price></g:shipping>
+      <g:identifier_exists>no</g:identifier_exists>
+      <g:item_group_id>moringa-powder</g:item_group_id>
+      <g:size>400g</g:size>
+      <g:multipack>4</g:multipack>
+    </item>
+    <item>
+      <g:id>NT-CUR-30G</g:id>
+      <g:title>NutriThrive Dried Curry Leaves 30g</g:title>
+      <g:description>Whole dried curry leaves grown on our farm and packed in Truganina for curries, dal and tadka.</g:description>
+      <g:link>https://nutrithrive.com.au/products/curry-leaves/</g:link>
+      <g:image_link>https://nutrithrive.com.au/assets/images/product_webp/dried-curry-leaves-30g-main.webp</g:image_link>
+      <g:additional_image_link>https://nutrithrive.com.au/assets/images/product_webp/dried-curry-leaves-texture.webp</g:additional_image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>7.00 AUD</g:price>
+      <g:condition>new</g:condition>
+      <g:brand>NutriThrive</g:brand>
+      <g:product_type>Dried curry leaves</g:product_type>
+      <g:shipping_weight>30 g</g:shipping_weight>
+      <g:shipping><g:country>AU</g:country><g:service>Standard</g:service><g:price>9.69 AUD</g:price></g:shipping>
+      <g:identifier_exists>no</g:identifier_exists>
+    </item>
+    <item>
+      <g:id>NT-TEA-DAR</g:id>
+      <g:title>NutriThrive Darjeeling Black Tea 100g</g:title>
+      <g:description>Loose-leaf Darjeeling black tea sourced from a family farm and packed in Truganina.</g:description>
+      <g:link>https://nutrithrive.com.au/products/black-tea/</g:link>
+      <g:image_link>https://nutrithrive.com.au/assets/images/product_webp/darjeeling-black-tea-100g-main.webp</g:image_link>
+      <g:additional_image_link>https://nutrithrive.com.au/assets/images/product_webp/darjeeling-black-tea-brewed.webp</g:additional_image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>7.50 AUD</g:price>
+      <g:condition>new</g:condition>
+      <g:brand>NutriThrive</g:brand>
+      <g:product_type>Darjeeling loose leaf tea</g:product_type>
+      <g:shipping_weight>100 g</g:shipping_weight>
+      <g:shipping><g:country>AU</g:country><g:service>Standard</g:service><g:price>9.69 AUD</g:price></g:shipping>
+      <g:identifier_exists>no</g:identifier_exists>
+    </item>
+    <item>
+      <g:id>NT-COMBO</g:id>
+      <g:title>NutriThrive Moringa and Curry Leaves Combo Pack</g:title>
+      <g:description>A 100g moringa powder pouch and a 30g dried curry leaves pack, packed together in Truganina.</g:description>
+      <g:link>https://nutrithrive.com.au/products/combo-pack/</g:link>
+      <g:image_link>https://nutrithrive.com.au/assets/images/product_webp/moringa-curry-leaves-combo-main.webp</g:image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>17.00 AUD</g:price>
+      <g:condition>new</g:condition>
+      <g:brand>NutriThrive</g:brand>
+      <g:product_type>Gift packs and bundles</g:product_type>
+      <g:shipping_weight>130 g</g:shipping_weight>
+      <g:shipping><g:country>AU</g:country><g:service>Standard</g:service><g:price>9.69 AUD</g:price></g:shipping>
+      <g:identifier_exists>no</g:identifier_exists>
+      <g:is_bundle>yes</g:is_bundle>
+    </item>
+    <item>
+      <g:id>NT-GIFT-325G</g:id>
+      <g:title>NutriThrive Four Product Gift Pack</g:title>
+      <g:description>Moringa powder, Darjeeling tea, dried curry leaves and handmade moringa soap in one gift pack.</g:description>
+      <g:link>https://nutrithrive.com.au/products/gift-pack/</g:link>
+      <g:image_link>https://nutrithrive.com.au/assets/images/product_webp/nutrithrive-four-product-gift-pack-main.webp</g:image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>35.00 AUD</g:price>
+      <g:condition>new</g:condition>
+      <g:brand>NutriThrive</g:brand>
+      <g:product_type>Gift packs and bundles</g:product_type>
+      <g:shipping_weight>325 g</g:shipping_weight>
+      <g:shipping><g:country>AU</g:country><g:service>Standard</g:service><g:price>11.12 AUD</g:price></g:shipping>
+      <g:identifier_exists>no</g:identifier_exists>
+      <g:is_bundle>yes</g:is_bundle>
+    </item>
+    <item>
+      <g:id>NT-DIWALI-BOX</g:id>
+      <g:title>NutriThrive Christmas Gift Box: Darjeeling Tea, Curry Leaves and Soap</g:title>
+      <g:description>Darjeeling tea, farm-grown dried curry leaves and a handmade moringa soap bar, packed together in Truganina as a Christmas gift box for neighbours, teachers and colleagues.</g:description>
+      <g:link>https://nutrithrive.com.au/products/christmas-gift-box/</g:link>
+      <g:image_link>https://nutrithrive.com.au/assets/images/product_webp/darjeeling-black-tea-100g-main.webp</g:image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>20.00 AUD</g:price>
+      <g:condition>new</g:condition>
+      <g:brand>NutriThrive</g:brand>
+      <g:product_type>Gift packs and bundles</g:product_type>
+      <g:shipping_weight>225 g</g:shipping_weight>
+      <g:shipping><g:country>AU</g:country><g:service>Standard</g:service><g:price>9.69 AUD</g:price></g:shipping>
+      <g:identifier_exists>no</g:identifier_exists>
+    </item>
+  </channel>
+</rss>
