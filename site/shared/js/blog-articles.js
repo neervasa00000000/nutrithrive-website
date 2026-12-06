@@ -234,8 +234,8 @@ window.NT_BLOG_ARTICLES = [
   },
   {
     "slug": "handmade-soap-australia-melt-and-pour-guide",
-    "title": "What &#39;handmade&#39; means on a soap label",
-    "description": "What &#39;handmade&#39; means on soap labels, melt-and-pour versus cold process, how to read the ingredients, and how our moringa lavender bar is made.",
+    "title": "Handmade Soap in Australia: What to Check Before You Buy",
+    "description": "Buying handmade soap in Australia? Check the making method, fragrance and bar weight, and learn how our 95g moringa and lavender melt-and-pour bar is made.",
     "category": "Wellness",
     "href": "/blog/handmade-soap-australia-melt-and-pour-guide"
   },

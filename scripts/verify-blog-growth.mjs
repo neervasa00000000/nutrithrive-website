@@ -36,10 +36,19 @@ for (const slug of ['ultra-processed-food-australia-what-it-means-how-much-you-e
   assert.match(html, /<meta name="robots" content="noindex,\s*follow">/, `${slug}: keep existing noindex`);
 }
 const refresh = JSON.parse(fs.readFileSync('storefront/content/blog-refresh.json', 'utf8'));
-assert.equal(Object.keys(refresh).length, 12);
+assert.equal(Object.keys(refresh).length, 13);
 for (const slug of Object.keys(refresh)) {
   const html = fs.readFileSync(`site/blog/${slug}.html`, 'utf8');
-  assert.doesNotMatch(html, /class="article-hero"/, `${slug}: avoid repeating a large product picture before the answer`);
+  if (slug === 'handmade-soap-australia-melt-and-pour-guide') {
+    assert.ok(html.indexOf('id="quick-answer"') < html.indexOf('class="article-hero"'), `${slug}: answer before product photo`);
+    assert.match(html, /AI-generated process illustration, not a photograph of our workshop/);
+    assert.match(html, /AI-generated bar and front-label concept/);
+    assert.match(html, /href="\/products\/christmas-gift-box\/"/);
+    assert.match(html, /href="\/shipping">arrange pickup in Truganina/);
+    assert.doesNotMatch(html, /For Diwali/);
+  } else {
+    assert.doesNotMatch(html, /class="article-hero"/, `${slug}: avoid repeating a large product picture before the answer`);
+  }
   assert.match(html, /id="quick-answer"/);
 }
-console.log(`Blog growth checks passed: ${count} compact sidebars, 12 answer-led refreshes, preserved noindex decisions and catalogue prices.`);
+console.log(`Blog growth checks passed: ${count} compact sidebars, 13 answer-led refreshes, preserved noindex decisions and catalogue prices.`);

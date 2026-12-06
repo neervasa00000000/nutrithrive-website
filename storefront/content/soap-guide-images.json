@@ -1,0 +1,15 @@
+{
+  "tool": "built-in image_gen",
+  "generated": true,
+  "genuineWorkshopPhotography": false,
+  "images": [
+    {
+      "file": "site/assets/images/product_webp/soap-melt-and-pour-illustration.webp",
+      "prompt": "Use case: scientific-educational. Asset: a single editorial illustration for a handmade soap guide, horizontal 3:2 composition. Show melt-and-pour soap being poured from a small heat-safe measuring jug into a simple rectangular silicone mould on a clean neutral workbench. Soap is warm yellow-green with fine dark green moringa leaf flecks, some completed bars lightly topped with dried lavender flowers. Close framing, natural soft daylight, restrained professional photographic style, clean realistic materials. No person, workshop identity, logos, certification, text, health claims, raw lye or raw oil soap-making. This is an illustrative reconstruction, not documentary evidence of any real business. Keep process plausible for ready-made melt-and-pour soap. No collage or borders."
+    },
+    {
+      "file": "site/assets/images/product_webp/soap-bar-label-illustration.webp",
+      "prompt": "Use case: product-mockup. Asset: one horizontal 3:2 editorial illustration for a soap-buying guide. A single handmade moringa and lavender soap bar beside a detached minimal cream paper front label on a warm neutral tabletop. The bar is creamy pale yellow-green with dark green leaf flecks, lightly topped with dried lavender buds. Clean natural soft light, close photographic style, professional restrained composition. On the label print only these exact lines in crisp dark green readable typography: 'NutriThrive' then 'Moringa & Lavender Soap' then '95g'. No other label text, no ingredients panel, no badges or certifications, no clinical claims, no made-up logo. This is an explicitly labelled AI-generated illustrative packaging concept, not evidence of the real packaging or workshop. No people, collage or borders."
+    }
+  ]
+}
