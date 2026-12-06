@@ -374,5 +374,32 @@
       "moringa lavender soap 95g"
     ],
     "editorialPurpose": "Explain how to assess a handmade soap label; keep purchase details on the existing product page. Generated process and label images are explicitly disclosed as illustrations."
+  },
+  "grow-moringa-tree-australia": {
+    "title": "How to Grow Moringa in Australia: Pots, Frost and Winter Care",
+    "h1": "How to Grow Moringa in Australia: Pots, Frost and Winter Care",
+    "description": "Grow moringa in Australia with one city guide, practical planting steps and clear advice on pots, frost, drainage and winter leaf drop.",
+    "published": "2026-08-31",
+    "modified": "2026-12-06",
+    "bylineHtml": "By <a href=\"/about#founder\" rel=\"author\">Neer Vasa, NutriThrive founder</a> · Updated <time datetime=\"2026-12-06\">6 December 2026</time>",
+    "shortAnswerHtml": "<div class=\"answer-box\" id=\"quick-answer\"><p>If your garden is warm and frost-free, try moringa in the ground in a sunny spot with good drainage. In Melbourne or anywhere that gets frost, start with a pot you can move before cold nights. Give it as much sun as you can, shelter it over winter and water less once growth slows. Leaf drop doesn’t necessarily mean the tree is dead; wait for warmer weather before deciding whether to replace it.</p></div>",
+    "ctaHtml": "<section aria-labelledby=\"city-planting-guide\"><h2 id=\"city-planting-guide\">Your city at a glance</h2><p>Use frost in your own garden to choose pot or ground. City names are a starting point, not a guarantee.</p><div class=\"table-scroll\"><table>\n<thead><tr><th>City or region</th><th>Pot or ground</th><th>When to start</th><th>Winter</th></tr></thead>\n<tbody>\n<tr><td>Darwin, Cairns, Townsville, northern WA</td><td>Ground where locally suitable</td><td>Most of the year</td><td>Check local growing conditions and plant rules</td></tr>\n<tr><td>Brisbane, Gold Coast, Sunshine Coast</td><td>Ground if frost-free; pot in frost-prone gardens</td><td>Spring</td><td>Some leaf drop is normal</td></tr>\n<tr><td>Perth</td><td>Sunny, well-drained spot; pot if your garden gets frost</td><td>Spring</td><td>Watch for wet soil in winter</td></tr>\n<tr><td>Sydney</td><td>Ground in warm spots, pot in cooler pockets</td><td>Spring</td><td>Move pots to a sheltered, sunny wall</td></tr>\n<tr><td>Melbourne</td><td>Movable pot</td><td>After cold nights ease</td><td>Move under cover before frost; protect from cold, wet conditions</td></tr>\n<tr><td>Hobart, Canberra</td><td>Pot, treated as a warm-season plant</td><td>Late spring</td><td>Expect die-back; shelter is essential</td></tr>\n<tr><td>Adelaide</td><td>Pot where frost is a risk</td><td>Once nights warm</td><td>Shelter from frost and cold, wet soil</td></tr></tbody>\n</table></div></section>",
+    "disclaimerHtml": "",
+    "source": "blog-refresh/grow-moringa-tree-australia.html",
+    "relatedGuides": false,
+    "faqs": [
+      [
+        "Can moringa grow in Melbourne?",
+        "A sunny, sheltered pot is the practical starting point where frost is possible. Move it before cold nights and avoid wet soil over winter. Survival depends on your garden’s conditions."
+      ],
+      [
+        "Can moringa grow in Perth?",
+        "Try a sunny, well-drained spot. Watch for wet soil in winter, and use a movable pot if your garden gets frost."
+      ],
+      [
+        "Does leaf drop mean my moringa tree is dead?",
+        "Not necessarily. Cold weather can cause leaf drop. Shelter it, reduce watering as growth slows and wait for warmer weather before deciding whether to replace it."
+      ]
+    ]
   }
 }

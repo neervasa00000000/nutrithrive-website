@@ -36,7 +36,7 @@ for (const slug of ['ultra-processed-food-australia-what-it-means-how-much-you-e
   assert.match(html, /<meta name="robots" content="noindex,\s*follow">/, `${slug}: keep existing noindex`);
 }
 const refresh = JSON.parse(fs.readFileSync('storefront/content/blog-refresh.json', 'utf8'));
-assert.equal(Object.keys(refresh).length, 13);
+assert.equal(Object.keys(refresh).length, 14);
 for (const slug of Object.keys(refresh)) {
   const html = fs.readFileSync(`site/blog/${slug}.html`, 'utf8');
   if (slug === 'handmade-soap-australia-melt-and-pour-guide') {
@@ -51,4 +51,13 @@ for (const slug of Object.keys(refresh)) {
   }
   assert.match(html, /id="quick-answer"/);
 }
-console.log(`Blog growth checks passed: ${count} compact sidebars, 13 answer-led refreshes, preserved noindex decisions and catalogue prices.`);
+console.log(`Blog growth checks passed: ${count} compact sidebars, 14 answer-led refreshes, preserved noindex decisions and catalogue prices.`);
+
+const gardening = fs.readFileSync('site/blog/grow-moringa-tree-australia.html', 'utf8');
+const gardenArticle = gardening.match(/<article\b[^>]*>([\s\S]*?)<\/article>/)[1];
+assert.ok(gardenArticle.indexOf('id="quick-answer"') < gardenArticle.indexOf('id="city-planting-guide"'));
+assert.ok(gardenArticle.indexOf('id="city-planting-guide"') < gardenArticle.indexOf('class="article-toc"'));
+assert.equal((gardenArticle.match(/id="city-planting-guide"/g) || []).length, 1);
+assert.doesNotMatch(gardenArticle, /href="\/products\/|id="climate-zones"|id="grow-by-city"/);
+assert.match(gardenArticle, /This is not our farm or a Melbourne winter-growing trial/);
+assert.match(gardenArticle, /We don’t sell trees or seeds/);

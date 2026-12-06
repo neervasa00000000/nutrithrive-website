@@ -402,7 +402,7 @@ for (const rel of generatedHtml) {
     if (!html.includes("article-quick-product") && !html.includes("article-next-step") && !html.includes("blog-product-sidebar")) {
       errors.push(`${rel}: missing early article-to-product path`);
     }
-    if (!html.includes("article-related")) errors.push(`${rel}: missing related article navigation`);
+    if (moneyBlogSeo[path.basename(rel, ".html")]?.relatedGuides !== false && !html.includes("article-related")) errors.push(`${rel}: missing related article navigation`);
     if (/Compare our moringa|Get moringa for this guide/.test(html)) {
       errors.push(`${rel}: weak moringa CTA label returned`);
     }

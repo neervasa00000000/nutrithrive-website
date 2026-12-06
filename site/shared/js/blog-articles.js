@@ -220,8 +220,8 @@ window.NT_BLOG_ARTICLES = [
   },
   {
     "slug": "grow-moringa-tree-australia",
-    "title": "How to grow a moringa tree in Australia, from a family that farms it",
-    "description": "Can moringa grow in Perth, Brisbane or Melbourne? Frost-free zones, growing it in a 40–60 L pot with winter shelter, and starting from seed or seedling.",
+    "title": "How to Grow Moringa in Australia: Pots, Frost and Winter Care",
+    "description": "Grow moringa in Australia with one city guide, practical planting steps and clear advice on pots, frost, drainage and winter leaf drop.",
     "category": "Wellness",
     "href": "/blog/grow-moringa-tree-australia"
   },
@@ -406,8 +406,8 @@ window.NT_BLOG_ARTICLES = [
   },
   {
     "slug": "moringa-patches-australia-review-do-they-work",
-    "title": "Glorenda moringa patch reviews: do they work, and does Chemist Warehouse sell them?",
-    "description": "Glorenda and Healrize moringa patch reviews from Australian buyers, whether Chemist Warehouse stocks moringa weight loss patches, and what the research shows.",
+    "title": "Glorenda Moringa Patches: What Australian Buyers Can Verify",
+    "description": "An Australian buyer’s guide to Glorenda and Healrize moringa patches: check the seller, full label, AUST number, retailer stock and refund terms.",
     "category": "Wellness",
     "href": "/blog/moringa-patches-australia-review-do-they-work"
   },

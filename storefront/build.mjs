@@ -4578,7 +4578,7 @@ function articleEndCta(slug) {
     return `<p class="article-end-cta">If the taste sounds workable, try ${price}. ${shop}.</p>`;
   }
   if (slug === "moringa-patches-australia-review-do-they-work") {
-    return `<p class="article-end-cta article-next-step">Looking for leaf powder as a food ingredient? <a href="/products/moringa-powder/100g/">View the 100g pouch, $11</a>. Our 400g pack is $40; free AU shipping starts at $49.</p>`;
+    return "";
   }
   if (slug === "moringa-capsules-vs-powder-which-is-better-2026") {
     return `<p class="article-end-cta">Try a 100g pouch, $11. ${price}. ${shop}.</p>`;
@@ -4798,7 +4798,7 @@ function articlePage(meta, prose, allArticles, liveSeo = null) {
     article.slug === "moringa-chemist-warehouse-vs-nutrithrive-quality-test-2025"
       ? "Moringa at Chemist Warehouse: capsules vs powder"
       : humanCopy(stripTags(article.title));
-  const relatedNav = relatedArticles.length
+  const relatedNav = moneyBlog?.relatedGuides !== false && relatedArticles.length
     ? `<nav class="article-related" aria-labelledby="related-${esc(meta.slug)}">
             <p class="kicker">Continue with</p>
             <h2 id="related-${esc(meta.slug)}">Related ${esc(topic.toLowerCase())}</h2>
