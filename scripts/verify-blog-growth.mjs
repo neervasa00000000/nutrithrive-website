@@ -41,8 +41,8 @@ for (const slug of Object.keys(refresh)) {
   const html = fs.readFileSync(`site/blog/${slug}.html`, 'utf8');
   if (slug === 'handmade-soap-australia-melt-and-pour-guide') {
     assert.ok(html.indexOf('id="quick-answer"') < html.indexOf('class="article-hero"'), `${slug}: answer before product photo`);
-    assert.match(html, /AI-generated process illustration, not a photograph of our workshop/);
-    assert.match(html, /AI-generated bar and front-label concept/);
+    assert.match(html, /Melt-and-pour process · AI-generated illustration/);
+    assert.match(html, /Bar and label concept · AI-generated illustration/);
     assert.match(html, /href="\/products\/christmas-gift-box\/"/);
     assert.match(html, /href="\/shipping">arrange pickup in Truganina/);
     assert.doesNotMatch(html, /For Diwali/);
