@@ -1,0 +1,64 @@
+/* About page only: a quiet editorial layout, with the shared shopping shell. */
+.about-story {
+  --about-ink: #203329;
+  --about-green: #345b3d;
+  --about-muted: #536056;
+  --about-paper: #f5f3ec;
+  color: var(--about-ink);
+}
+.about-story .wrap { width: 100%; max-width: 1200px; padding-inline: 32px; }
+.about-story p { margin: 0; }
+.about-story h1, .about-story h2, .about-story h3 { color: inherit; margin: 0; }
+.about-story h2 { font-size: clamp(1.75rem, 2.7vw, 2.5rem); line-height: 1.16; letter-spacing: -.045em; }
+.about-story h3 { font-size: 1.0625rem; line-height: 1.4; letter-spacing: -.025em; }
+.about-story .about-eyebrow { font-size: .6875rem; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; line-height: 1.5; }
+.about-hero { background: var(--about-paper); }
+.about-hero-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 80px); align-items: center; padding-block: 48px; }
+.about-hero-copy h1 { margin-block: 22px; font-size: clamp(2.5rem, 4.5vw, 4rem); letter-spacing: -.055em; line-height: 1.08; }
+.about-hero-copy h1 span { color: var(--about-green); }
+.about-story .about-lede { max-width: 39ch; font-size: 1.0625rem; line-height: 1.7; color: var(--about-muted); }
+.about-actions { display: flex; flex-wrap: wrap; gap: 12px 22px; align-items: center; margin-top: 26px; }
+.about-story .btn { min-height: 48px; border-radius: 8px; padding: 14px 20px; font-size: .875rem; }
+.about-text-link { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-size: .875rem; font-weight: 600; text-decoration: underline; text-underline-offset: 5px; color: inherit; }
+.about-hero-image { margin: 0; min-width: 0; }
+.about-hero-image img { display: block; width: 100%; height: auto; aspect-ratio: 1; border-radius: 12px; object-fit: cover; }
+.about-hero-image figcaption { margin-top: 10px; font-size: .75rem; line-height: 1.5; color: var(--about-muted); }
+.about-origins { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(40px, 7vw, 96px); padding-block: 64px; }
+.about-founder h2 { margin-block: 18px 22px; }
+.about-founder > p:not(.about-eyebrow):not(.about-signoff) { max-width: 49ch; font-size: .9375rem; line-height: 1.8; color: var(--about-muted); }
+.about-founder > p + p:not(.about-signoff) { margin-top: 14px; }
+.about-story .about-signoff { display: grid; gap: 4px; margin-top: 24px; font-size: .9375rem; }
+.about-signoff span { font-size: .75rem; color: var(--about-muted); }
+.about-source h2 { font-size: 1.25rem; margin-bottom: 8px; letter-spacing: -.03em; }
+.about-source-list { list-style: none; padding: 0; margin: 0; }
+.about-source-list li { display: grid; grid-template-columns: 28px 1fr; gap: 14px; padding-block: 20px; border-bottom: 1px solid #dce2da; }
+.about-source-list li:last-child { border-bottom: 0; padding-bottom: 0; }
+.about-source-number { font-size: .75rem; font-weight: 600; padding-top: 3px; color: var(--about-muted); }
+.about-source-list p { margin-top: 8px; font-size: .875rem; line-height: 1.75; color: var(--about-muted); }
+.about-connect { background: var(--about-ink); color: #faf9f3; }
+.about-connect-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: clamp(40px, 8vw, 110px); padding-block: 48px; }
+.about-connect h2 { margin-block: 16px 18px; }
+.about-connect p:not(.about-eyebrow) { max-width: 45ch; font-size: .875rem; line-height: 1.8; color: #e0e8df; }
+.about-connect .btn { background: #f4f3eb; border-color: #f4f3eb; color: #203329; }
+.about-connect .btn:hover { background: #e3e8dc; }
+.about-connect a { color: inherit; }
+.about-connect .btn { color: #203329; }
+.about-transparency { border-left: 1px solid #607366; padding-left: clamp(28px, 4vw, 48px); align-self: center; }
+.about-transparency h3 { margin-block: 14px 10px; font-size: 1.25rem; }
+.about-transparency .about-text-link { margin-top: 8px; }
+.about-phone { display: block; width: fit-content; min-height: 44px; padding-top: 10px; font-size: .875rem; text-underline-offset: 4px; }
+.about-story a:focus-visible { outline: 3px solid var(--about-green); outline-offset: 4px; }
+.about-connect a:focus-visible { outline-color: #f4f3eb; }
+@media (max-width: 760px) {
+  .about-story .wrap { padding-inline: 20px; }
+  .about-hero-grid { grid-template-columns: 1fr; gap: 28px; padding-block: 32px 24px; }
+  .about-hero-copy h1 { font-size: clamp(2rem, 8.8vw, 3rem); margin-block: 16px; }
+  .about-story .about-lede { max-width: none; font-size: .9375rem; line-height: 1.7; }
+  .about-actions { margin-top: 18px; gap: 6px 18px; }
+  .about-hero-image { max-width: 400px; }
+  .about-hero-image img { max-height: 330px; aspect-ratio: 1.06; object-position: center 56%; }
+  .about-origins { grid-template-columns: 1fr; gap: 32px; padding-block: 36px; }
+  .about-founder h2 { margin-block: 14px 18px; }
+  .about-connect-grid { grid-template-columns: 1fr; gap: 28px; padding-block: 32px; }
+  .about-transparency { border-left: 0; border-top: 1px solid #607366; padding: 24px 0 0; }
+}

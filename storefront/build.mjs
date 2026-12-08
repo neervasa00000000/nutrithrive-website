@@ -2838,6 +2838,8 @@ function pdpPage(slug, d) {
 function aboutPage() {
   const liveSeo = LIVE_MODE ? extractSeo(path.join(SITE, "pages/about/about.html")) : null;
   const desk = deskSeo("/about");
+  const collectionImage = "/assets/images/product_webp/nutrithrive-four-product-gift-pack-main.webp";
+  const imageSizes = "(max-width: 760px) calc(100vw - 40px), (max-width: 1200px) 44vw, 520px";
   return layout({
     title: desk.title || liveSeo?.title || "Our Farm and Purpose | About NutriThrive",
     description:
@@ -2848,7 +2850,12 @@ function aboutPage() {
     current: "About",
     preserveTitle: Boolean(desk.title || liveSeo?.title),
     preserveDescription: Boolean(desk.description || liveSeo?.description),
+    ogImage: collectionImage,
+    ogImageWidth: 1254,
+    ogImageHeight: 1254,
     extraHead:
+      `<link rel="stylesheet" href="/assets/css/about-story.css">` +
+      productImagePreload(collectionImage, imageSizes) +
       jsonLd(
         breadcrumbSchema([
           { name: "Home", item: `${LIVE}/` },
@@ -2864,60 +2871,61 @@ function aboutPage() {
         ...pageDateFields(),
       }),
     main: `
-      <section class="page-intro wrap">
-        <h1>${esc(deskSeo("/about").h1 || "From our farm to your family.")}</h1>
-        <p class="lede">We grow our own moringa and curry leaves. We're not a reseller. Our moringa and curry leaves begin on our own farm in Gujarat and are made with care from harvest through to the finished pack. We source tea from a Darjeeling family farm and handmake our moringa soap in Australia. I pack every order in Truganina and answer the emails myself.</p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="/products/moringa-powder/">Shop moringa powder</a>
-          <a class="btn btn-secondary" href="/documents/nutrithrive-lab-report-summary.pdf">View lab summary</a>
-        </div>
-        <p style="font-size:14px;color:var(--color-text-secondary)">Farm grown · Manufacturer direct · Australian testing information · Packed in Truganina</p>
-      </section>
-      <section class="section band" id="founder">
-        <div class="wrap split-2">
-          <div>
-            <h2>Why we started NutriThrive</h2>
-            <p>I started NutriThrive in 2023 so people here could buy moringa and curry leaves from our family farm, packed by me in Truganina, at a price that fits an ordinary week.</p>
-            <ul>
-              <li>Farm-to-customer production with fewer unnecessary markups</li>
-              <li>Simple products made without unnecessary fillers</li>
-              <li>Clear sizes, ingredients and prices</li>
-            </ul>
+      <div class="about-story">
+        <section class="about-hero" aria-labelledby="about-heading">
+          <div class="wrap about-hero-grid">
+            <div class="about-hero-copy">
+              <p class="about-eyebrow">About NutriThrive · Est. 2023</p>
+              <h1 id="about-heading">Rooted in family.<br><span>Packed with care.</span></h1>
+              <p class="about-lede">Family-grown moringa and curry leaves. Darjeeling tea. Handmade soap. A small business with a personal touch, based in Truganina, Melbourne.</p>
+              <div class="about-actions">
+                <a class="btn btn-primary" href="/products/moringa-powder/">Explore moringa powder</a>
+                <a class="about-text-link" href="/products/">Meet the whole range <span aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+            <figure class="about-hero-image">
+              <img src="${collectionImage.replace(/\.webp$/, "-card-640.webp")}" ${cardSrcset(collectionImage, imageSizes)} alt="NutriThrive moringa powder, dried curry leaves, black tea and moringa soap" width="1254" height="1254" fetchpriority="high" decoding="async">
+              <figcaption>Our leaves, tea and handmade soap.</figcaption>
+            </figure>
           </div>
-          <div>
-            <h2>We grow it. We make it.</h2>
-            <p>Our moringa and curry leaves begin on our own farm in Gujarat, India. We oversee growing, harvesting, sun-drying and manufacturing, then arrange Australian testing and pack in small runs in Truganina.</p>
-            <ol>
-              <li>Grown and harvested on our farm</li>
-              <li>Sun-dried on our family farm in Gujarat to keep their colour, then ground and packed.</li>
-              <li>Manufactured without unnecessary dilution</li>
-              <li>The NMI lab summary for batch NT042024 is online.</li>
+        </section>
+
+        <section class="wrap about-origins" id="founder" aria-labelledby="about-founder-heading">
+          <div class="about-founder">
+            <p class="about-eyebrow">A note from Neer</p>
+            <h2 id="about-founder-heading">A family connection.<br>A Melbourne home.</h2>
+            <p>I’m Neer Vasa. I started NutriThrive in 2023 to bring moringa and curry leaves from our family farm in Gujarat to customers here in Australia.</p>
+            <p>Today, I pack your orders in Truganina and answer your emails myself. The idea is still simple: clear ingredients, an honest account of where things come from, and someone you can actually talk to.</p>
+            <p class="about-signoff"><strong>Neer Vasa</strong><span>Founder, NutriThrive</span></p>
+          </div>
+          <div class="about-source" id="our-farm">
+            <h2>Where it all begins</h2>
+            <ol class="about-source-list">
+              <li><span class="about-source-number" aria-hidden="true">01</span><div><h3>Our family farm, Gujarat</h3><p>Our moringa and curry leaves are grown and sun-dried on our family farm in India. Moringa leaves are milled into powder; curry leaves stay whole.</p></div></li>
+              <li><span class="about-source-number" aria-hidden="true">02</span><div><h3>A family farm in Darjeeling</h3><p>Our loose leaf black tea is sourced from a Darjeeling family farm.</p></div></li>
+              <li><span class="about-source-number" aria-hidden="true">03</span><div><h3>Made and packed in Australia</h3><p>We handmake our moringa and lavender soap in Australia and pack your orders in Truganina, Melbourne.</p></div></li>
             </ol>
           </div>
-        </div>
-      </section>
-      <section class="section farm-story" id="our-farm">
-        <div class="wrap">
-          <h2>Our farm in Gujarat</h2>
-          <p>I'm Neer Vasa, and I started NutriThrive in 2023. Our moringa and curry leaves are grown on our family farm in Gujarat, India.</p>
-          <p>The leaves are picked on the farm and sun-dried to keep their colour. The moringa is then ground into powder, and everything is packed by me in Truganina, Melbourne, before it's posted to you.</p>
-        </div>
-      </section>
-      <section class="section">
-        <div class="wrap split-2">
-          <div>
-            <h2>Quality should not be out of reach</h2>
-            <p>NutriThrive moringa starts at $11 per 100g. Selling direct is how we keep it at that price.</p>
+        </section>
+
+        <section class="about-connect" aria-labelledby="about-contact-heading">
+          <div class="wrap about-connect-grid">
+            <div>
+              <p class="about-eyebrow">From our Melbourne base</p>
+              <h2 id="about-contact-heading">A real person.<br>A direct conversation.</h2>
+              <p>Questions about an order or local pickup? Get in touch with Neer. Please arrange pickup before visiting Truganina.</p>
+              <div class="about-actions"><a class="btn" href="/contact">Contact Neer</a><a class="about-text-link" href="/shipping">Delivery &amp; pickup <span aria-hidden="true">↗</span></a></div>
+              <a class="about-phone" href="tel:+61438201419">+61 438 201 419</a>
+            </div>
+            <aside class="about-transparency" aria-labelledby="about-report-heading">
+              <p class="about-eyebrow">Open information</p>
+              <h3 id="about-report-heading">Read the batch summary</h3>
+              <p>We publish the NMI nutrition results for moringa batch NT042024, reported in January 2025.</p>
+              <a class="about-text-link" href="/documents/nutrithrive-lab-report-summary.pdf">View nutrition summary (PDF) <span aria-hidden="true">↗</span></a>
+            </aside>
           </div>
-          <div>
-            <h2>Testing and transparency</h2>
-            <p>Our moringa powder is tested in Australia and we publish the available readable summary. It shows the nutrition results for batch NT042024, tested by the National Measurement Institute in January 2025, so you can see exactly what's in it.</p>
-            <h2>Visit or contact us</h2>
-            <p>${ADDRESS_LINE}. Call before you arrive: <a href="tel:+61438201419">+61 438 201 419</a>.</p>
-            <p>Daily 9:00 AM to 11:00 PM Melbourne time.</p>
-          </div>
-        </div>
-      </section>`,
+        </section>
+      </div>`,
   });
 }
 
