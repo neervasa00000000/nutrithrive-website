@@ -13,7 +13,7 @@ const version = name => {
 };
 const versions = [
   [/\/assets\/css\/storefront-system(?:\.min)?\.css/, version('CSS_ASSET_VERSION')],
-  [/\/assets\/js\/storefront\/site(?:\.min)?\.js/, version('ASSET_VERSION')],
+  [/\/assets\/js\/storefront\/site(?:\.min)?\.js/, version('SITE_ASSET_VERSION')],
   [/\/assets\/js\/storefront\/payment-page(?:\.min)?\.js/, version('PAYMENT_ASSET_VERSION')],
   [/\/assets\/js\/storefront\/thank-you-page(?:\.min)?\.js/, version('THANK_YOU_ASSET_VERSION')],
 ];

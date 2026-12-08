@@ -531,7 +531,9 @@ function bindHeader() {
 
   function productIdFromHref(href) {
     try {
-      const path = new URL(href, location.origin).pathname.replace(/\/+$/, "") || "/";
+      const url = new URL(href, location.origin);
+      if (url.origin !== location.origin) return "";
+      const path = url.pathname.replace(/\/+$/, "") || "/";
       const map = {
         "/products/moringa-powder": "moringa-powder",
         "/products/curry-leaves": "curry-leaves",
@@ -541,7 +543,9 @@ function bindHeader() {
         "/products/combo-pack": "combo-pack",
         "/products": "shop",
       };
-      return map[path] || "";
+      return map[path] || (window.NT_PRODUCTS || []).find(product =>
+        new URL(product.href, location.origin).pathname.replace(/\/+$/, "") === path
+      )?.id || "";
     } catch {
       return "";
     }
@@ -551,7 +555,7 @@ function bindHeader() {
     if (!location.pathname.includes("/blog/")) return;
     document.addEventListener("click", (event) => {
       const link = event.target?.closest?.("a[href]");
-      if (!link || link.hasAttribute("data-funnel-event")) return;
+      if (!link) return;
       const href = link.getAttribute("href") || "";
       if (!/\/products(\/|$|\?)/.test(href)) return;
       if (link.closest("footer, header,.nav-mobile,.announce,.nav-primary")) return;
@@ -565,9 +569,11 @@ function bindHeader() {
       else if (/storage|store|brew|recipe|guide/.test(text)) anchor_text_category = "informational";
       trackEvent("blog_product_click", {
         source_page: location.pathname.slice(0, 200),
-        destination_url: href.split("?")[0].slice(0, 200),
+        destination_url: new URL(href, location.origin).pathname.slice(0, 200),
         destination_product,
-        cta_location: "article_body",
+        cta_location: link.closest(".blog-product-sidebar") ? "article_sidebar"
+          : link.closest(".article-quick-product,.article-next-step") ? "article_early"
+          : "article_body",
         cta_type: link.classList.contains("btn") ? "button" : "text_link",
         anchor_text_category,
       });

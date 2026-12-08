@@ -19,7 +19,7 @@
     "blog:launch:apply": "node scripts/apply-blog-launch-schedule.mjs",
     "images:products": "node scripts/generate-product-image-sizes.mjs",
     "verify:performance": "node scripts/verify-performance.mjs",
-    "verify:purchase": "node scripts/verify-purchase-measurement.mjs && node scripts/verify-analytics-environment.mjs",
+    "verify:purchase": "node scripts/verify-purchase-measurement.mjs && node scripts/verify-analytics-environment.mjs && node scripts/verify-blog-product-clicks.mjs",
     "verify:release": "node scripts/verify-release-integrity.mjs && node scripts/verify-release-regressions.mjs"
   },
   "dependencies": {

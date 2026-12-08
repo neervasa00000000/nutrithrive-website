@@ -30,6 +30,7 @@ const ROOT = path.resolve(__dirname, "..");
 const SITE = path.join(ROOT, "site");
 const OUT = __dirname;
 const ASSET_VERSION = "20261205-au-buying-path-2";
+const SITE_ASSET_VERSION = "20261208-blog-click-measurement";
 const FONT_ASSET_VERSION = "20260831-7";
 const PAYMENT_ASSET_VERSION = "20261204-purchase-ack";
 const THANK_YOU_ASSET_VERSION = "20261204-purchase-ack";
@@ -1794,7 +1795,7 @@ ${homeFooter(r)}
 <style>.visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}</style>
 ${LIVE_MODE ? `<script src="/assets/js/storefront/runtime-cart.js?v=${ASSET_VERSION}" defer></script>` : ""}
 ${refined ? "" : `<script src="${SEARCH_SRC}?v=${ASSET_VERSION}" defer></script>`}
-<script src="${SITE_SRC}?v=${ASSET_VERSION}" defer></script>
+<script src="${SITE_SRC}?v=${SITE_ASSET_VERSION}" defer></script>
 ${extraFoot}
 </body>
 </html>`;
@@ -1820,8 +1821,8 @@ function writePage(rel, html, destRoot = OUT) {
     (_match, attribute, assetPath) => {
       const version = assetPath.startsWith("/assets/fonts/")
         ? FONT_ASSET_VERSION
-        : rel === "index.html" && /\/assets\/js\/storefront\/site(?:\.min)?\.js$/.test(assetPath)
-        ? HOME_ASSET_VERSION
+        : /\/assets\/js\/storefront\/site(?:\.min)?\.js$/.test(assetPath)
+        ? SITE_ASSET_VERSION
         : assetPath.includes("/assets/css/storefront-system")
         ? (rel.startsWith("blog/") ? BLOG_SHOP_VERSION : rel === "index.html" ? HOME_ASSET_VERSION : rel === "pages/shop/cart.html" ? CART_CSS_ASSET_VERSION : CSS_ASSET_VERSION)
         : assetPath === "/assets/js/storefront/payment-page.js" ||
