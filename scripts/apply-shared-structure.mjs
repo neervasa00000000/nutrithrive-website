@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import fg from 'fast-glob';
+import { BLOG_SHOP_VERSION } from './lib/blog-product-sidebar.mjs';
 
 // Keep article prose and metadata untouched; share only the browsing shell.
 const home = fs.readFileSync('site/index.html', 'utf8');
@@ -24,7 +25,8 @@ for (const file of await fg('site/**/*.html')) {
   let html = original.replace(/<footer\b[^>]*class="site-footer(?:\s[^"]*)?"[^>]*>[\s\S]*?<\/footer>/, () => footer);
   html = html.replace(/(src|href)="(\/assets\/[^"?#]+)(?:\?[^"#]*)?"/g, (tag, attr, asset) => {
     const match = versions.find(([pattern]) => pattern.test(asset));
-    return match ? `${attr}="${asset}?v=${match[1]}"` : tag;
+    const assetVersion = file.startsWith('site/blog/') && asset.includes('/css/storefront-system') ? BLOG_SHOP_VERSION : match?.[1];
+    return match ? `${attr}="${asset}?v=${assetVersion}"` : tag;
   });
   html = html.replace(/(<a\b[^>]*class="logo"[^>]*>\s*<img\b[^>]*\balt=)"NutriThrive"/g, '$1""');
   html = html.replace(/^[ \t]+$/gm, '');

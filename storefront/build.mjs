@@ -30,13 +30,13 @@ const ROOT = path.resolve(__dirname, "..");
 const SITE = path.join(ROOT, "site");
 const OUT = __dirname;
 const ASSET_VERSION = "20261205-au-buying-path-2";
-const SITE_ASSET_VERSION = "20261208-blog-click-measurement";
+const SITE_ASSET_VERSION = "20261208-moringa-pack-choice";
 const FONT_ASSET_VERSION = "20260831-7";
 const PAYMENT_ASSET_VERSION = "20261204-purchase-ack";
 const THANK_YOU_ASSET_VERSION = "20261204-purchase-ack";
 const SHOPPING_ASSET_VERSION = "20261202-unified-shopping";
 const HOME_ASSET_VERSION = "20261204-solid-structure";
-const CSS_ASSET_VERSION = "20261205-au-buying-path-2";
+const CSS_ASSET_VERSION = "20261208-moringa-pack-choice";
 const CART_CSS_ASSET_VERSION = "20261023-engagement-1";
 const LIVE_MODE = process.env.STOREFRONT_PRODUCTION === "1";
 const DESK_SEO = JSON.parse(fs.readFileSync(path.join(__dirname, "seo-desk-2026-10-15.json"), "utf8"));
@@ -1268,25 +1268,13 @@ function moringaFactsHtml() {
       <div>
         <h2 id="what-this-powder-is">What this moringa powder is</h2>
         <p>NutriThrive moringa powder is dried moringa leaf and nothing else. Grown on our family farm in Gujarat, sun-dried, milled, and packed by us in Truganina. It is 100% leaf. No fillers, no binders, no flow agents and no flavourings.</p>
-        <p id="how-to-use-moringa">Start with 1/4 to 1/2 teaspoon in a smoothie, yoghurt, soup or eggs. This batch is NMI lab-tested in Australia. The nutrition summary for batch NT042024 is a PDF on this page. If you are pregnant, breastfeeding, on medication, or managing a health condition, talk to your GP before you add it.</p>
       </div>
-      <div class="answer-box">
-        <h2>Short answer</h2>
-        <p>${MORINGA_PRICES.p100} for 100g, ${MORINGA_PRICES.p200} for 200g, and ${MORINGA_PRICES.p400} for 400g (${MORINGA_PRICES.per100In400} per 100g). Free AU shipping from $49.</p>
-        <details class="pdp-support-card"><summary>Compare price per 100g</summary><div>
-        <table>
-          <thead><tr><th>Product</th><th>About per 100g</th></tr></thead>
-          <tbody>
-            <tr><td>NutriThrive moringa leaf powder</td><td>$11/100g</td></tr>
-            <tr><td>Rosabella capsules, ships from Ohio</td><td>about $217/100g</td></tr>
-            <tr><td>Chemist Warehouse capsules</td><td>about $132/100g</td></tr>
-          </tbody>
-        </table>
-        <p class="pdp-facts-note">Prices checked 9 Nov 2026. Rosabella was $52 for 60 capsules. Chemist Warehouse listed Forest Super Foods 120 capsules at $79.</p></div></details>
-        <p><a href="/products/moringa-powder/">Try a 100g pouch, $11</a></p>
+      <div>
+        <h2>Nutrition report</h2>
+        <p>The NMI nutrition summary covers batch NT042024, reported in January 2025. It describes that batch’s nutritional composition; it is not a certification of every current pack.</p>
+        <p><a href="/documents/nutrithrive-lab-report-summary.pdf">View the batch nutrition summary (PDF)</a></p>
       </div>
     </div>
-    <p class="wrap pdp-facts-guides">More buying guides: <a href="/blog/moringa-brands-comparison-australia-2026">best moringa powder Australia</a>, <a href="/blog/moringa-chemist-warehouse-vs-nutrithrive-quality-test-2025">moringa powder Chemist Warehouse</a>, <a href="/blog/moringa-capsules-vs-powder-which-is-better-2026">moringa capsules vs powder Australia</a>, <a href="/blog/why-premium-moringa-costs-11-not-25-value-vs-markup-2026">moringa powder price Australia</a>.</p>
   </section>`;
 }
 
@@ -1982,7 +1970,7 @@ const PDP = {
       "Buy moringa powder Australia: $11, 100% leaf powder, NMI lab-tested in Australia, free AU shipping from $49. Shop the 100g pouch.",
     forceSeo: true,
     current: "Moringa",
-    h1: "Moringa Powder Australia, $11 / 100g",
+    h1: "Moringa Powder Australia",
     product: PRODUCTS[0],
     defaultVariantId: "moringa-400g",
     variants: PRODUCTS.filter((p) =>
@@ -2479,6 +2467,15 @@ function powderPer100Label(product) {
   return `$${Number.isInteger(per) ? per : per.toFixed(2)} per 100g`;
 }
 
+function powderBuyingValueLabel(product) {
+  const unit = powderPer100Label(product);
+  const single = PRODUCTS.find((item) => item.id === "moringa-powder");
+  const saving = product?.id === "moringa-400g" && single
+    ? Number(single.price) * 4 - Number(product.price)
+    : 0;
+  return saving > 0 ? `${unit} · Save ${shortMoney(saving)} vs four 100g pouches` : unit;
+}
+
 function bundlePayload(items) {
   return esc(
     JSON.stringify(
@@ -2561,15 +2558,18 @@ function pdpPage(slug, d) {
   const freezeHero = Boolean(d.freezeHeroCopy);
   const selectedVariantId = buyProduct.id;
   const variantSelect = d.variants
-    ? `<label class="field" for="variant">Size
+    ? `<label class="field" for="variant"${slug === "moringa-powder" ? " hidden" : ""}>Size
         <select class="variant-select" id="variant">${d.variants
           .map((v) => {
             const label = d.variantLabels?.[v.id] || `${v.name} ${v.variant}, ${money(v.price)}`;
-            return `<option value="${v.id}" ${v.id === selectedVariantId ? "selected" : ""}>${esc(label)}</option>`;
+            return `<option value="${v.id}" data-au-postage="${auSoloShippingRate(v.weight)}" ${v.id === selectedVariantId ? "selected" : ""}>${esc(label)}</option>`;
           })
           .join("")}</select>
       </label>`
     : "";
+  const packChoices = slug === "moringa-powder" ? `<div class="pdp-pack-picker"><p id="pack-size-label">Choose your pack</p>
+    <nav class="pdp-pack-options" aria-labelledby="pack-size-label">${d.variants.filter(v => ["moringa-powder", "moringa-200g", "moringa-400g"].includes(v.id)).map(v => `<a href="${v.href}" data-pdp-pack="${v.id}"${v.id === selectedVariantId ? ' aria-current="page"' : ""}><strong>${v.id === "moringa-400g" ? "400g" : esc(v.variant)}</strong><span>${money(v.price)}</span>${v.id === "moringa-400g" ? '<small>4 × 100g</small>' : ""}</a>`).join("")}</nav></div>` : "";
+  const otherBundles = slug === "moringa-powder" ? `<details class="pdp-other-bundles"><summary>Other bundles</summary><div>${d.variants.filter(v => ["combo-pack", "moringa-soap-combo"].includes(v.id)).map(v => `<a href="${v.id === "moringa-soap-combo" ? "/products/moringa-soap/?v=moringa-soap-combo" : v.href}">${esc(v.name)} · ${money(v.price)}</a>`).join("")}</div></details>` : "";
   const variantHint = d.variantHint
     ? `<p class="pdp-variant-hint">${esc(d.variantHint)}${slug === "moringa-powder" ? ` <span class="pdp-value-flag pdp-buybox-value-flag" data-best-value-badge hidden>Best value</span>` : ""}</p>`
     : "";
@@ -2748,12 +2748,13 @@ function pdpPage(slug, d) {
           <h1${freezeHero ? "" : " data-pdp-title"}>${esc(d.h1 || p.name)}</h1>
           <p class="stock-status"><span aria-hidden="true"></span> ${slug === "moringa-powder" ? "In stock · packed in Truganina" : "In stock · ready to dispatch"}</p>
           <p class="pdp-price" data-pdp-price>${money(buyProduct.price)}${buyProduct.was && buyProduct.was > buyProduct.price ? ` <s>${money(buyProduct.was)}</s>` : ""}</p>
-          ${slug === "moringa-powder" ? `<p class="pdp-unit-label" data-pdp-unit-price>${powderPer100Label(buyProduct)}</p>` : ""}
+          ${slug === "moringa-powder" ? `<p class="pdp-unit-label" data-pdp-unit-price>${powderBuyingValueLabel(buyProduct)}</p>` : ""}
           <div class="pdp-proof-strip" aria-label="Proof and reviews">
             <a class="pdp-proof-rating" href="#reviews">${stars()}<span>12 Google reviews</span></a>
           </div>
           ${slug === "moringa-powder" ? "" : `<p class="pdp-intro"${freezeHero ? "" : " data-pdp-intro"}>${esc(p.detail || p.benefit)}</p>`}
           ${variantSelect}
+          ${packChoices}
           ${variantHint}
           <div class="purchase-panel">
             <div class="qty">
@@ -2767,11 +2768,11 @@ function pdpPage(slug, d) {
             <div class="pdp-actions">
               <button class="btn btn-primary btn-block" type="button" data-add="${productPayload(buyProduct)}" data-label="Add to cart">Add to cart</button>
             </div>
+            ${slug === "moringa-powder" ? `<p class="purchase-note" data-pdp-postage>One-pack AU postage ${money(auSoloShippingRate(buyProduct.weight))}. Free on orders from $49.</p>` : ""}
             ${factsLine}
           </div>
-          ${slug === "moringa-powder" ? `<p class="pdp-lab-link"><a href="/documents/nutrithrive-lab-report-summary.pdf">Read NMI Lab Summary (PDF)</a></p>` : ""}
-          ${mainPowder ? `
-          <details class="pdp-support-card"><summary>Product details</summary><div><p class="pdp-intro">Buy moringa powder in Australia for ${MORINGA_PRICES.p100} per 100g. The 100g pouch is ${MORINGA_PRICES.p100}, the 200g pouch is ${MORINGA_PRICES.p200}, and the 400g pouch is ${MORINGA_PRICES.p400} (${MORINGA_PRICES.per100In400} per 100g). It is 100% moringa leaf only, with no fillers, no binders and no flow agents. It is farm-grown, sun-dried, NMI lab-tested in Australia and packed in Truganina, Melbourne.</p></div></details>` : ""}
+          ${otherBundles}
+          ${slug === "moringa-powder" ? `<p class="pdp-lab-link"><a href="/documents/nutrithrive-lab-report-summary.pdf">NMI nutrition summary · batch NT042024 (PDF)</a></p>` : ""}
           ${slug === "moringa-powder" && !mainPowder ? `<p class="pdp-intro"${freezeHero ? "" : " data-pdp-intro"}>${esc(d.intro)}</p>` : ""}
 
         </div>
@@ -2818,7 +2819,7 @@ function pdpPage(slug, d) {
           </div></div>
           <section class="pdp-reviews" id="reviews">
             <div class="reviews-head"><h2>Google reviews of NutriThrive</h2>${stars()} <span>from 12 Google reviews</span></div>
-            <div class="review-grid review-scroll" aria-label="Google reviews of NutriThrive">${(slug === "moringa-powder" ? REVIEWS : reviews.slice(0, 2)).map((review) => `<blockquote class="review-card"><p title="${esc(review.text)}">“${esc(review.text)}”</p><div class="review-meta"><strong>${esc(review.name)}</strong>${review.stars ? ` ${review.stars} stars` : ""} · Verified Google review</div></blockquote>`).join("")}</div>
+            <div class="review-grid review-scroll" aria-label="Google reviews of NutriThrive">${reviews.slice(0, 2).map((review) => `<blockquote class="review-card"><p title="${esc(review.text)}">“${esc(review.text)}”</p><div class="review-meta"><strong>${esc(review.name)}</strong>${review.stars ? ` ${review.stars} stars` : ""} · Verified Google review</div></blockquote>`).join("")}</div>
             <p class="review-disclosure">4.9 stars from 12 Google reviews. These quotes are from our Google Business Profile. Reviews are of NutriThrive, not this product alone.</p>
             <p><a href="https://maps.app.goo.gl/9VQVEUQSeGm4XfGB7">Google Business Profile</a></p>
           </section>

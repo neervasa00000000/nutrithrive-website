@@ -5588,3 +5588,16 @@ select {
   article > [data-mobile-buying-guide] .blog-shop-image img { width: 64px; height: 64px; }
   article > [data-mobile-buying-guide] .blog-shop-postage { margin: 0 0 12px; }
 }
+
+/* Pack choices remain visible without opening a menu. */
+.pdp-buy .field[hidden] { display: none; }
+.pdp-pack-picker { margin-block: 12px; }
+.pdp-pack-picker > p { margin: 0 0 8px; font-weight: 650; }
+.pdp-pack-options { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.pdp-pack-options a { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 86px; padding: 10px 6px; border: 1px solid #cbd3cb; border-radius: 10px; text-decoration: none; color: #202a22; line-height: 1.4; }
+.pdp-pack-options a[aria-current="page"] { border: 2px solid #345b3d; padding: 9px 5px; background: #eef3ec; }
+.pdp-pack-options a:focus-visible { outline: 3px solid #345b3d; outline-offset: 3px; }
+.pdp-pack-options small { font-size: 12px; }
+.pdp-other-bundles { margin-block: 12px; border-block: 1px solid #dce2da; }
+.pdp-other-bundles summary { padding-block: 12px; cursor: pointer; }
+.pdp-other-bundles > div { display: grid; gap: 12px; padding: 0 0 14px; }

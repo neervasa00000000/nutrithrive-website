@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import fg from 'fast-glob';
+import vm from 'node:vm';
 import { PRODUCTS } from '../storefront/js/data.js';
 
 // Approved catalogue: changing a selling price requires a new explicit user instruction.
@@ -35,6 +36,34 @@ for (const size of ['', '100g/', '200g/']) {
   for (const node of nodes) if (['Product','ProductGroup'].includes(node['@type'])) {
     assert.equal(node.aggregateRating, undefined, 'Business ratings must not be labelled as product ratings');
   }
+}
+const moringaPage = fs.readFileSync('site/products/moringa-powder/index.html', 'utf8');
+assert.match(moringaPage, /<h1>Moringa Powder Australia<\/h1>/, 'The heading must not imply the 100g price applies to the selected 400g bundle');
+assert.match(moringaPage, /data-pdp-price>\$40\.00/);
+assert.match(moringaPage, /\$10 per 100g · Save \$4 vs four 100g pouches/);
+assert.match(moringaPage, /value="moringa-400g"[^>]* selected/, 'Keep the existing selected offer');
+for (const [route, id, postage] of [['', 'moringa-400g', '11.12'], ['100g/', 'moringa-powder', '9.69'], ['200g/', 'moringa-200g', '9.69']]) {
+  const html = fs.readFileSync(`site/products/moringa-powder/${route}index.html`, 'utf8');
+  assert.equal((html.match(/data-pdp-pack=/g) || []).length, 3);
+  assert.ok(html.includes(`data-pdp-pack="${id}" aria-current="page"`));
+  assert.ok(html.includes(`data-pdp-postage>One-pack AU postage $${postage}. Free on orders from $49.`));
+  assert.match(html, /for="variant" hidden/);
+  assert.match(html, /href="\/products\/moringa-soap\/\?v=moringa-soap-combo"/);
+  assert.doesNotMatch(html, /Black tea is my fav product|Prices checked 9 Nov 2026|<h2>Short answer<\/h2>/);
+}
+const pdpSource = fs.readFileSync('storefront/js/site.js', 'utf8');
+const variantCode = pdpSource.slice(pdpSource.indexOf('function applyPdpVariant('), pdpSource.indexOf('function syncStickyAtc('));
+const unit = { textContent: '' };
+const context = { window: { NT_PRODUCTS: PRODUCTS }, document: { querySelector: selector => selector === '[data-pdp-unit-price]' ? unit : null, querySelectorAll: () => [] }, syncStickyAtc() {} };
+vm.runInNewContext(variantCode + '; this.selectVariant = id => applyPdpVariant(id, false);', context);
+for (const [id, expected] of [
+  ['moringa-400g', '$10 per 100g · Save $4 vs four 100g pouches'],
+  ['moringa-powder', '$11 per 100g'],
+  ['moringa-200g', '$11 per 100g'],
+  ['combo-pack', ''],
+]) {
+  context.selectVariant(id);
+  assert.equal(unit.textContent, expected, `${id}: display only the correct pack comparison`);
 }
 const women=fs.readFileSync('site/blog/moringa-benefits-for-women-comprehensive-2026.html','utf8');
 assert.equal((women.match(/Iron deficiency affects a significant number of Australian women:/g)||[]).length,1);

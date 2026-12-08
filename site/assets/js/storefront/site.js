@@ -764,12 +764,26 @@ function applyPdpVariant(id, writeUrl) {
     const grams = Number(p.weight) || 0;
     const per100 = grams ? (Number(p.price) / grams) * 100 : 0;
     const per100Text = Number.isInteger(per100) ? String(per100) : per100.toFixed(2);
+    const single = (window.NT_PRODUCTS || []).find((item) => item.id === "moringa-powder");
+    const saving = id === "moringa-400g" && single ? Number(single.price) * 4 - Number(p.price) : 0;
+    const savingsLabel = saving > 0
+      ? ` · Save $${Number.isInteger(saving) ? saving : saving.toFixed(2)} vs four 100g pouches`
+      : "";
     unit.textContent =
-      grams && ["moringa-400g", "moringa-powder", "moringa-200g"].includes(id) ? `$${per100Text} per 100g` : "";
+      grams && ["moringa-400g", "moringa-powder", "moringa-200g"].includes(id) ? `$${per100Text} per 100g${savingsLabel}` : "";
   }
   document.querySelectorAll("[data-select-variant]").forEach((button) => {
     button.classList.toggle("is-selected", button.getAttribute("data-select-variant") === id);
   });
+  document.querySelectorAll("[data-pdp-pack]").forEach((link) => {
+    if (link.getAttribute("data-pdp-pack") === id) link.setAttribute("aria-current", "page");
+    else link.removeAttribute("aria-current");
+  });
+  const postage = document.querySelector("[data-pdp-postage]");
+  const option = document.querySelector(`#variant option[value="${id}"]`);
+  if (postage && option?.dataset.auPostage) {
+    postage.textContent = `One-pack AU postage $${Number(option.dataset.auPostage).toFixed(2)}. Free on orders from $49.`;
+  }
   const subscribe = document.querySelector("[data-subscribe-waitlist]");
   if (subscribe) subscribe.hidden = id !== "moringa-400g";
   if (addBtn) {
