@@ -1020,6 +1020,8 @@ http://www.nutrithrive.com.au/* https://nutrithrive.com.au/:splat 301
 /blog/moringa-vs-spirulina-vs-matcha-comparison-australia.html /blog/ag1-alternative-australia-moringa-comparison-2026 301!
 
 # === storefront production routes (keep ranking /blog URLs) ===
+/thank-you /thank-you.html 301
+/thank-you.html /pages/shop/thank-you.html 200
 /shop /products/ 301
 /shop/ /products/ 301
 /journal /blog/ 301
