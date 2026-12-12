@@ -2583,6 +2583,11 @@ function pdpPage(slug, d) {
   }
   const deliveredHtml = "";
   const buyOnline = "";
+  const firstScreenAnswer = slug === "curry-leaves"
+    ? `Whole dried curry leaves (karipatta), ${p.variant} for ${shortMoney(p.price)}. For tadka, dal and rice. Ships from Truganina, Melbourne, Australia-wide. Free AU shipping from $49. One-pack postage ${money(auSoloShippingRate(p.weight))}.`
+    : slug === "black-tea"
+      ? `Darjeeling loose leaf black tea, ${p.variant} for ${money(p.price)}, about 50 cups. Ships from Truganina, Melbourne, Australia-wide. Free AU shipping from $49. One-pack postage ${money(auSoloShippingRate(p.weight))}.`
+      : "";
   const education =
     slug === "moringa-powder"
       ? moringaEducationHtml()
@@ -2749,10 +2754,10 @@ function pdpPage(slug, d) {
           <p class="stock-status"><span aria-hidden="true"></span> ${slug === "moringa-powder" ? "In stock · packed in Truganina" : "In stock · ready to dispatch"}</p>
           <p class="pdp-price" data-pdp-price>${money(buyProduct.price)}${buyProduct.was && buyProduct.was > buyProduct.price ? ` <s>${money(buyProduct.was)}</s>` : ""}</p>
           ${slug === "moringa-powder" ? `<p class="pdp-unit-label" data-pdp-unit-price>${powderBuyingValueLabel(buyProduct)}</p>` : ""}
-          <div class="pdp-proof-strip" aria-label="Proof and reviews">
+          ${firstScreenAnswer ? `<p class="pdp-intro" data-pdp-answer>${esc(firstScreenAnswer)}</p>\n          ` : ""}<div class="pdp-proof-strip" aria-label="Proof and reviews">
             <a class="pdp-proof-rating" href="#reviews">${stars()}<span>12 Google reviews</span></a>
           </div>
-          ${slug === "moringa-powder" ? "" : `<p class="pdp-intro"${freezeHero ? "" : " data-pdp-intro"}>${esc(p.detail || p.benefit)}</p>`}
+          ${slug === "moringa-powder" || firstScreenAnswer ? "" : `<p class="pdp-intro"${freezeHero ? "" : " data-pdp-intro"}>${esc(p.detail || p.benefit)}</p>`}
           ${variantSelect}
           ${packChoices}
           ${variantHint}
@@ -2787,7 +2792,7 @@ function pdpPage(slug, d) {
       </div>
       <section class="prose-block">
         <div class="wrap pdp-content">
-          ${buyOnline}
+          ${firstScreenAnswer ? `<p class="pdp-intro">${esc(p.detail || p.benefit)}</p>\n          ` : ""}${buyOnline}
           <div class="pdp-information${mainPowder ? " pdp-information--compact" : ""}">${mainPowder ? "" : `<div class="pdp-description">${education}${slug === "moringa-powder" ? `<section class="pdp-how-to" aria-labelledby="how-to-use-moringa"><h2 id="how-to-use-moringa">How to use</h2><p>Start with 1/4 to 1/2 tsp in a smoothie, yoghurt, soup or eggs. Start small. Moringa leaf powder is a nutrient-dense food to use as part of a balanced diet.</p></section>` : ""}${growthProductBody(slug)}</div>`}<div class="pdp-specifications">
 
           ${slug === "moringa-powder" ? "" : `<details class="pdp-detail-disclosure"><summary>Ingredients, origin and storage</summary><div class="product-facts">
