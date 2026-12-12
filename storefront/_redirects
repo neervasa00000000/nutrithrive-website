@@ -1,3 +1,7 @@
+# nt-live-aliases:start
+/thank-you /thank-you.html 301
+/thank-you.html /pages/shop/thank-you.html 200
+# nt-live-aliases:end
 /journal/chemist-warehouse-greens-vs-moringa-powder-2026/ /journal/moringa-chemist-warehouse-vs-nutrithrive-quality-test-2025/ 301
 /blog/chemist-warehouse-greens-vs-moringa-powder-2026 /journal/moringa-chemist-warehouse-vs-nutrithrive-quality-test-2025/ 301
 /blog/chemist-warehouse-greens-vs-moringa-powder-2026.html /journal/moringa-chemist-warehouse-vs-nutrithrive-quality-test-2025/ 301
