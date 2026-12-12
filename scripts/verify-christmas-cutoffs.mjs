@@ -23,11 +23,17 @@ assert.equal(scheduled, 1);
 now = cutoff; callback(); assert.equal(notice.hidden, true, 'Open cached tab must expire at the boundary');
 notice.hidden=false; listeners.pageshow(); assert.equal(notice.hidden, true, 'Restored cached page must expire');
 notice.hidden=false; listeners.visibilitychange(); assert.equal(notice.hidden, true, 'Returning to an old tab must expire');
+const parts = Object.fromEntries(new Intl.DateTimeFormat('en-AU', { timeZone: 'Australia/Melbourne', year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(new Date()).map(part => [part.type, part.value]));
+const buildDay = process.env.BUILD_DATE?.slice(0, 10) || `${parts.year}-${parts.month}-${parts.day}`;
 for (const slug of ['curry-leaves','black-tea']) {
   const html = fs.readFileSync(`site/products/${slug}/index.html`,'utf8');
-  assert.ok(html.includes(christmasOrderByLine()));
-  assert.ok(html.indexOf('data-christmas-notice') > html.indexOf('pdp-facts-line'));
-  assert.match(html, /christmas-notices\.min\.js/);
+  assert.equal(html.includes(christmasOrderByLine()), christmasNoticeActive(buildDay));
+  if (christmasNoticeActive(buildDay)) {
+    assert.ok(html.indexOf('data-christmas-notice') > html.indexOf('pdp-facts-line'));
+    assert.match(html, /christmas-notices\.min\.js/);
+  } else {
+    assert.doesNotMatch(html, /data-christmas-notice|christmas-notices\.min\.js/);
+  }
 }
 assert.match(fs.readFileSync('site/_redirects','utf8'), /^\/thank-you \/thank-you\.html 301$/m);
 assert.match(fs.readFileSync('site/_redirects','utf8'), /^\/thank-you\.html \/pages\/shop\/thank-you\.html 200$/m);
