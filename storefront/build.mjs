@@ -24,6 +24,7 @@ import {
   metaContent,
   pickSeoDescription,
 } from "../scripts/lib/seo-meta.mjs";
+import { deliveredCostDetails } from "./delivered-cost.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
@@ -2530,6 +2531,29 @@ function moringaSubscribeWaitlist(visible) {
   </div>`;
 }
 
+function pdpDeliveredCostHtml(slug, product) {
+  if (!["curry-leaves", "black-tea", "diwali-gift-box", "gift-pack"].includes(slug)) return "";
+  const details = deliveredCostDetails(product);
+  const threshold = shortMoney(details.threshold);
+  const postage = details.rate === null
+    ? `AU postage is calculated in the cart. Free on orders from ${threshold}.`
+    : `AU postage from ${money(details.rate)} on orders under ${threshold}. Free from ${threshold}.`;
+  let bundle = "";
+  const showGift = slug === "curry-leaves" && details.underThreshold && melbourneBuildDate() <= "2026-12-22";
+  if (details.underThreshold) {
+    if (slug === "curry-leaves") {
+      bundle = `Buying more? <a href="/products/curry-leaves/">${details.quantity} x ${esc(product.variant)} pouches</a> = ${shortMoney(details.qualifyingTotal)}, with free AU shipping.`;
+      const gift = PRODUCTS.find(item => item.id === "diwali-gift-box");
+      if (showGift && gift) bundle += ` <span data-delivery-gift-until="2026-12-23T00:00:00+11:00">Or try the <a href="/products/christmas-gift-box/">${shortMoney(gift.price)} Christmas Gift Box</a>: tea, curry leaves and soap.</span>`;
+    } else if (slug === "black-tea") {
+      bundle = `Buying more? <a href="/products/">Mix tea, curry leaves and gifts</a> to reach ${threshold} for free AU shipping.`;
+    } else {
+      bundle = `<a href="/products/">Add another gift or pouch</a> to reach ${threshold} for free AU shipping.`;
+    }
+  }
+  return `<p class="purchase-note" data-delivery-cost>${postage}</p>${bundle ? `<p class="purchase-note" data-delivery-bundle>${bundle}</p>` : ""}${showGift ? '<script src="/assets/js/storefront/delivery-gift-expiry.js" defer></script>' : ""}`;
+}
+
 function pdpPage(slug, d) {
   const p = d.product;
   const canonicalPath = d.canonicalPath || (slug === "diwali-gift-box" ? "/products/christmas-gift-box/" : `/products/${slug}/`);
@@ -2548,6 +2572,7 @@ function pdpPage(slug, d) {
   ];
   const buyProduct =
     (d.defaultVariantId && d.variants?.find((item) => item.id === d.defaultVariantId)) || p;
+  const deliveredCostHtml = pdpDeliveredCostHtml(slug, buyProduct);
   const factsLine = `<p class="purchase-note pdp-facts-line">Ships from Truganina, VIC. Order by 2pm Mon–Fri for same-day dispatch. <a href="/shipping#returns">7-day refund or replacement</a>.</p>`;
   const galleryCandidates = [[buyProduct.image, `${buyProduct.name} ${buyProduct.variant}`], ...(d.gallery || []).filter(([src]) => src.startsWith("/assets/images/product_webp/")), ...(d.variants || []).map(v => [v.image, `${v.name} ${v.variant}`]), ...(d.detailImage ? [[d.detailImage, d.detailAlt]] : [])];
   const gallery = galleryCandidates.filter(([src], index, items) => src.startsWith("/assets/images/product_webp/") && fs.existsSync(path.join(SITE, src)) && items.findIndex(([other]) => other === src) === index);
@@ -2767,7 +2792,7 @@ function pdpPage(slug, d) {
             </div>
             <div class="pdp-actions">
               <button class="btn btn-primary btn-block" type="button" data-add="${productPayload(buyProduct)}" data-label="Add to cart">Add to cart</button>
-            </div>
+            </div>${deliveredCostHtml ? `\n            ${deliveredCostHtml}` : ""}
             ${slug === "moringa-powder" ? `<p class="purchase-note" data-pdp-postage>One-pack AU postage ${money(auSoloShippingRate(buyProduct.weight))}. Free on orders from $49.</p>` : ""}
             ${factsLine}
           </div>
