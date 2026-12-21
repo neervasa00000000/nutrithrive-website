@@ -36,7 +36,7 @@ for (const slug of ['ultra-processed-food-australia-what-it-means-how-much-you-e
   assert.match(html, /<meta name="robots" content="noindex,\s*follow">/, `${slug}: keep existing noindex`);
 }
 const refresh = JSON.parse(fs.readFileSync('storefront/content/blog-refresh.json', 'utf8'));
-assert.equal(Object.keys(refresh).length, 14);
+assert.equal(Object.keys(refresh).length, 20);
 for (const slug of Object.keys(refresh)) {
   const html = fs.readFileSync(`site/blog/${slug}.html`, 'utf8');
   if (slug === 'handmade-soap-australia-melt-and-pour-guide') {
@@ -51,7 +51,7 @@ for (const slug of Object.keys(refresh)) {
   }
   assert.match(html, /id="quick-answer"/);
 }
-console.log(`Blog growth checks passed: ${count} compact sidebars, 14 answer-led refreshes, preserved noindex decisions and catalogue prices.`);
+console.log(`Blog growth checks passed: ${count} compact sidebars, ${Object.keys(refresh).length} answer-led refreshes, preserved noindex decisions and catalogue prices.`);
 
 const gardening = fs.readFileSync('site/blog/grow-moringa-tree-australia.html', 'utf8');
 const gardenArticle = gardening.match(/<article\b[^>]*>([\s\S]*?)<\/article>/)[1];

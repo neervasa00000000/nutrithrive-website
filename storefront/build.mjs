@@ -3019,7 +3019,7 @@ function faqPage() {
         },
         {
           q: "How do I use dried curry leaves?",
-          a: "Drying softens the aroma, so use a little more than you would fresh and taste as you go. Fry them in hot oil or ghee at the start of the pan. That is when the smell comes through.",
+          a: "Start with a similar number of whole dried leaves as fresh. Temper briefly in oil or ghee until fragrant. Taste the dish before adding more, since the strength of dried leaves varies.",
         },
         {
           q: "How should I store them?",
@@ -3036,11 +3036,11 @@ function faqPage() {
         },
         {
           q: "How do I brew it?",
-          a: "Use 1 to 2 teaspoons per cup. Water at 85 to 90°C, not a rolling boil. Steep 3 to 5 minutes. Plain, or with a splash of milk and honey.",
+          a: "Start with 2g per 200ml at 85 to 90°C. Taste after 3 minutes and strain by 4 minutes if it has enough body. Try it plain first, then add milk if you prefer.",
         },
         {
           q: "How much caffeine is in a cup?",
-          a: "About 40 to 50 mg, similar to most black teas.",
+          a: "Darjeeling black tea contains caffeine. We have not published a product-specific caffeine test. The amount varies with the leaf dose and how you brew it.",
         },
       ],
     },
