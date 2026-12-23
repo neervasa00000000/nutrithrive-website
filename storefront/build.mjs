@@ -2143,7 +2143,7 @@ const PDP = {
       "Darjeeling is picked in several harvests, or flushes: a light spring first flush, a fuller summer second flush and a darker autumn flush. Packed in small runs in Truganina.",
     storage:
       "Keep it sealed, away from the spice rack. Lasts 1 year once opened.",
-    safety: "Contains caffeine, about 40 to 50 mg a cup.",
+    safety: "Contains caffeine.",
     what: "100% loose leaf Darjeeling black tea, grown in the hill district of Darjeeling, West Bengal. Expect a lighter body than Assam-based breakfast teas, a floral aroma and the grape-like muscatel note Darjeeling is known for, especially brewed below boiling.",
     useHeading: "How to brew",
     useHtml: `<ul>
@@ -2159,7 +2159,7 @@ const PDP = {
       ["Can I add milk?", "Yes. Use a little more tea and 90–95°C water."],
       [
         "Caffeine?",
-        "About 40 to 50 mg a cup. Most coffee has more.",
+        "Yes, it contains caffeine.",
       ],
       [
         "Darjeeling vs English Breakfast?",
@@ -2300,7 +2300,7 @@ const PDP = {
     storage: "Keep the tea and curry leaves sealed and dry, and the soap on a draining dish.",
     safety: "Soap is for external use only; patch-test if your skin is sensitive. Tea contains caffeine. Follow each product’s directions.",
     whatHtml: `<ul>
-              <li><strong>Darjeeling loose leaf black tea, 100g:</strong> About 50 cups. Floral, muscatel notes at 85 to 90°C. Contains caffeine, about 40 to 50 mg a cup.</li>
+              <li><strong>Darjeeling loose leaf black tea, 100g:</strong> About 50 cups. Floral, muscatel notes at 85 to 90°C. Contains caffeine.</li>
               <li><strong>Dried curry leaves, 30g:</strong> whole leaves for tadka. Use a little more than you would fresh, and taste as you go.</li>
               <li><strong>Handmade moringa &amp; lavender soap, 95g:</strong> melt-and-pour base, moringa leaf, lavender fragrance, dried lavender flowers.</li>
             </ul>
