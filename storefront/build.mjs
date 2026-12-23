@@ -507,6 +507,7 @@ const ARTICLE_SEO_OVERRIDES = {
     articleSection: "Moringa",
   },
   "how-to-brew-darjeeling-tea-perfectly-2026": {
+    faqFromVisible: true,
     title: "How to Brew Darjeeling Tea: Temp, Time & Ratio (Loose Leaf)",
     description: "Brew Darjeeling loose leaf right: 85–95°C water, 3–4 min, 2–2.5 g per cup. Milk or not, iced and pot ratios, and where to buy in Australia.",
     h1: "How to Brew Darjeeling Tea: Temp, Time & Ratio (Loose Leaf)",
@@ -4310,6 +4311,19 @@ function extractFaqPageSchema(slug) {
   const file = path.join(SITE, "blog", `${slug}.html`);
   if (!fs.existsSync(file)) return "";
   const html = fs.readFileSync(file, "utf8");
+  if (ARTICLE_SEO_OVERRIDES[slug]?.faqFromVisible) {
+    const prose = extractInnerByClass(html, "prose");
+    const mainEntity = [...prose.matchAll(/<details\b[^>]*>\s*<summary\b[^>]*>([\s\S]*?)<\/summary>([\s\S]*?)<\/details>/gi)]
+      .map(([, question, answer]) => ({
+        "@type": "Question",
+        name: decodeEntities(stripTags(question)).replace(/\s+/g, " ").trim(),
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: decodeEntities(stripTags(answer)).replace(/\s+/g, " ").trim(),
+        },
+      }));
+    return mainEntity.length ? jsonLd({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity }) : "";
+  }
   const blocks = [];
   for (const match of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
     const raw = match[1].trim();
