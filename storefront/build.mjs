@@ -378,6 +378,7 @@ const ARTICLE_SEO_OVERRIDES = {
     h1: "Moringa vs Ashwagandha: Key Differences Explained",
   },
   "dried-curry-leaves-quality-guide-how-to-use": {
+    faqFromVisible: true,
     title: "Dried Curry Leaves: How to Judge Quality & Get Real Flavour",
     description: "Dried curry leaves tasting of nothing? How to spot a good pack by colour and aroma, how many to use, how to bloom them in oil and store them in Australia.",
     h1: "Dried Curry Leaves That Actually Taste of Something: A Buyer's Guide",
