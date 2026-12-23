@@ -378,6 +378,7 @@ const ARTICLE_SEO_OVERRIDES = {
     h1: "Moringa vs Ashwagandha: Key Differences Explained",
   },
   "dried-curry-leaves-quality-guide-how-to-use": {
+    faqFromVisible: true,
     title: "Dried Curry Leaves: How to Judge Quality & Get Real Flavour",
     description: "Dried curry leaves tasting of nothing? How to spot a good pack by colour and aroma, how many to use, how to bloom them in oil and store them in Australia.",
     h1: "Dried Curry Leaves That Actually Taste of Something: A Buyer's Guide",
@@ -4308,6 +4309,19 @@ function extractFaqPageSchema(slug) {
   const file = path.join(SITE, "blog", `${slug}.html`);
   if (!fs.existsSync(file)) return "";
   const html = fs.readFileSync(file, "utf8");
+  if (ARTICLE_SEO_OVERRIDES[slug]?.faqFromVisible) {
+    const prose = extractInnerByClass(html, "prose");
+    const mainEntity = [...prose.matchAll(/<details\b[^>]*>\s*<summary\b[^>]*>([\s\S]*?)<\/summary>([\s\S]*?)<\/details>/gi)]
+      .map(([, question, answer]) => ({
+        "@type": "Question",
+        name: decodeEntities(stripTags(question)).replace(/\s+/g, " ").trim(),
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: decodeEntities(stripTags(answer)).replace(/\s+/g, " ").trim(),
+        },
+      }));
+    return mainEntity.length ? jsonLd({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity }) : "";
+  }
   const blocks = [];
   for (const match of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
     const raw = match[1].trim();
