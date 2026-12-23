@@ -2114,9 +2114,9 @@ const PDP = {
     ],
   },
   "black-tea": {
-    title: "Darjeeling Loose Leaf Black Tea Australia | 100g $7.50",
+    title: "Darjeeling Loose Leaf Tea 100g, $7.50 | NutriThrive",
     description:
-      "Darjeeling loose leaf black tea, 100g for $7.50 (about 50 cups). From a family farm in Darjeeling, India, packed in Truganina, VIC and posted Australia-wide.",
+      "Darjeeling loose leaf black tea, 100g for $7.50, about 50 cups. Lighter and more floral than breakfast blends. Packed in Truganina, Melbourne, posted Australia-wide.",
     forceSeo: true,
     h1: "Darjeeling Loose Leaf Black Tea",
     current: "Tea",
@@ -2144,7 +2144,7 @@ const PDP = {
     storage:
       "Keep it sealed, away from the spice rack. Lasts 1 year once opened.",
     safety: "Contains caffeine, about 40 to 50 mg a cup.",
-    what: "100% loose leaf Darjeeling black tea, grown in the hill district of Darjeeling, West Bengal. Expect a lighter body than Assam-based breakfast teas, a floral aroma and the grape-like muscatel note Darjeeling is known for, especially brewed below boiling.",
+    what: "This is a loose leaf black tea from Darjeeling: 100% Darjeeling leaf, grown in the hill district of Darjeeling, West Bengal, and sold loose, not in bags. Expect a lighter body than Assam-based breakfast teas, a floral aroma and the grape-like muscatel note Darjeeling is known for, especially brewed below boiling.",
     useHeading: "How to brew",
     useHtml: `<ul>
               <li><strong>One cup:</strong> 2g, 85–90°C, 3–4 min</li>
@@ -2166,6 +2166,8 @@ const PDP = {
         "English Breakfast is an Assam-led blend for a strong cup with milk. Darjeeling is single-region, lighter and more aromatic.",
       ],
       ["Loose leaf or bags?", "Loose leaf only."],
+      ["Is this a loose leaf black tea?", "Yes. It is loose leaf Darjeeling black tea, 100g, about 50 cups at 2g per cup. It is not sold in tea bags."],
+      ["Where can I buy Darjeeling tea in Australia?", { html: 'On 9 November 2026, Woolworths and Coles listed Darjeeling as Twinings tea bags, not loose leaf. Our guide compares Woolworths, Coles, T2 and other loose leaf options: <a href="/blog/darjeeling-black-tea-australia-guide">where to buy Darjeeling tea in Australia</a>.' }],
     ],
   },
   "moringa-soap": {
