@@ -426,5 +426,54 @@
     "image": "/assets/images/product_webp/moringa-powder-texture.webp",
     "ctaHtml": "<p class=\"article-next-step\"><a href=\"/products/moringa-powder/\">Shop moringa leaf powder — 100g $11</a></p>",
     "disclaimerHtml": ""
+  },
+
+  "moringa-powder-100g-200g-400g-which-pack-size": {
+    "title": "Moringa Powder Pack Sizes: 100g, 200g or 400g, Which to Buy",
+    "h1": "Moringa Powder 100g, 200g or 400g: Which Pack Size to Buy",
+    "description": "Moringa powder comes in a 100g pouch for $11, a 200g pouch for $22 and a 400g pack of four 100g pouches for $40. What each size is and how to choose.",
+    "bylineHtml": "By <a href=\"/about#founder\" rel=\"author\">Neer Vasa, NutriThrive founder</a> · Published <time datetime=\"2026-12-27\">27 December 2026</time>",
+    "shortAnswerHtml": "<div class=\"answer-box\"><p><strong>Short answer</strong></p><p>NutriThrive moringa leaf powder comes in three sizes. The 100g pouch is $11 and the 200g pouch is $22, both $11 per 100g. The 400g pack is four separate 100g pouches for $40, which is $10 per 100g.</p><p>Choose the 100g pouch for a first order. Choose the 200g pouch if you want more powder in one pouch. Choose the 400g pack if you want several pouches that stay sealed until you open them, and the lowest price per 100g. See <a href=\"/products/moringa-powder/\">moringa powder sizes and prices</a>.</p></div>",
+    "source": "new-blogs/moringa-powder-100g-200g-400g-which-pack-size.html",
+    "published": "2026-12-27",
+    "modified": "2026-12-27",
+    "faqs": [
+      [
+        "What sizes does NutriThrive moringa powder come in?",
+        "Three: a 100g pouch for $11, a 200g pouch for $22, and a 400g pack of four 100g pouches for $40. Prices checked 27 December 2026."
+      ],
+      [
+        "Is the 400g pack one big bag?",
+        "No. It is four separate 100g pouches. The product page labels it \"4 × 100g\"."
+      ],
+      [
+        "Is the 200g pouch cheaper per 100g than the 100g pouch?",
+        "No. Both are $11 per 100g. The 200g pouch holds twice as much powder in one pouch."
+      ],
+      [
+        "Which size has the lowest price per 100g?",
+        "The 400g pack, at $10 per 100g. The 100g and 200g pouches are $11 per 100g."
+      ],
+      [
+        "Which size should I buy first?",
+        "If you have not bought this powder before, the 100g pouch is the smallest first order. If you already know the powder and want several sealed pouches, the 400g pack gives you four 100g pouches at $10 per 100g."
+      ],
+      [
+        "Is the powder different in the larger sizes?",
+        "No. Every size is the same 100% moringa leaf powder, packed in Truganina."
+      ],
+      [
+        "Is there free shipping?",
+        "Yes, free AU shipping on orders from $49. Below $49, postage is charged by parcel weight."
+      ],
+      [
+        "Can I return moringa powder?",
+        "There is a 7-day refund or replacement. Contact within 7 days of delivery. Change-of-mind returns must be unopened, and you pay the return postage."
+      ]
+    ],
+    "disclaimerHtml": "",
+    "category": "Moringa",
+    "image": "/assets/images/product_webp/moringa-powder-texture.webp",
+    "ctaHtml": "<p class=\"article-next-step\"><a href=\"/products/moringa-powder/\">See moringa powder sizes: 100g $11, 200g $22, 400g $40</a></p>"
   }
 }

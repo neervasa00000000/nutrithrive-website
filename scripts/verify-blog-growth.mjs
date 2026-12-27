@@ -30,7 +30,7 @@ for (const file of fs.readdirSync('site/blog').filter(f => f.endsWith('.html')))
   }
   count++;
 }
-assert.equal(count, 119, 'All existing article layouts, including protected snapshots, need the shared shop component');
+assert.equal(count, 120, 'All existing article layouts, including protected snapshots, need the shared shop component');
 for (const slug of ['ultra-processed-food-australia-what-it-means-how-much-you-eat-2026', 'eye-twitching-causes-magnesium-australia-2026', 'can-you-eat-green-sprouting-potatoes-australia-2026']) {
   const html = fs.readFileSync(`site/blog/${slug}.html`, 'utf8');
   assert.match(html, /<meta name="robots" content="noindex,\s*follow">/, `${slug}: keep existing noindex`);
