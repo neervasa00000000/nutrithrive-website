@@ -1046,6 +1046,7 @@ http://www.nutrithrive.com.au/* https://nutrithrive.com.au/:splat 301
 /newsletter /pages/newsletter/ 301
 /newsletter/ /pages/newsletter/ 301
 
+/thank-you /thank-you.html 301
 # Waking at 3am → Darjeeling caffeine guide (traffic/sales: keep indexable tea content)
 /blog/waking-up-at-3am-every-night-australia-2026.html /blog/how-much-caffeine-in-darjeeling-tea-vs-coffee-green-tea-2026 301!
 /blog/waking-up-at-3am-every-night-australia-2026 /blog/how-much-caffeine-in-darjeeling-tea-vs-coffee-green-tea-2026 301!
