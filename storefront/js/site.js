@@ -823,8 +823,9 @@ function syncStickyAtc(product) {
   if (!bar) return;
   const nameEl = bar.querySelector("[data-pdp-sticky-name]");
   const priceEl = bar.querySelector("[data-pdp-sticky-price]");
+  const keepName = nameEl && nameEl.hasAttribute("data-display-name");
   if (product) {
-    if (nameEl) nameEl.textContent = product.name || "";
+    if (nameEl && !keepName) nameEl.textContent = product.name || "";
     if (priceEl) priceEl.textContent = money(product.price);
     return;
   }
@@ -833,7 +834,7 @@ function syncStickyAtc(product) {
   try {
     const current = JSON.parse(addBtn.getAttribute("data-add") || "null");
     if (current) {
-      if (nameEl) nameEl.textContent = current.name || "";
+      if (nameEl && !keepName) nameEl.textContent = current.name || "";
       if (priceEl) priceEl.textContent = money(current.price);
     }
   } catch {

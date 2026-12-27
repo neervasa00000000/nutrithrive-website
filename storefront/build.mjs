@@ -33,7 +33,7 @@ const ROOT = path.resolve(__dirname, "..");
 const SITE = path.join(ROOT, "site");
 const OUT = __dirname;
 const ASSET_VERSION = "20261205-au-buying-path-2";
-const SITE_ASSET_VERSION = "20261208-moringa-pack-choice";
+const SITE_ASSET_VERSION = "20261228-gift-box-label";
 const FONT_ASSET_VERSION = "20260831-7";
 const PAYMENT_ASSET_VERSION = "20261204-purchase-ack";
 const THANK_YOU_ASSET_VERSION = "20261204-purchase-ack";
@@ -2861,7 +2861,7 @@ function pdpPage(slug, d) {
       ${mainPowder ? moringaFactsHtml() : ""}
       <div class="pdp-sticky-atc" data-pdp-sticky-atc hidden role="region" aria-label="Quick add to cart">
         <div class="pdp-sticky-atc__info">
-          <span class="pdp-sticky-atc__name" data-pdp-sticky-name>${esc(buyProduct.name)}</span>
+          <span class="pdp-sticky-atc__name" data-pdp-sticky-name${displayName(buyProduct) !== buyProduct.name ? " data-display-name" : ""}>${esc(displayName(buyProduct))}</span>
           <strong class="pdp-sticky-atc__price" data-pdp-sticky-price>${money(buyProduct.price)}</strong>
         </div>
         <button class="btn btn-primary" type="button" data-pdp-sticky-add>Add to cart</button>
