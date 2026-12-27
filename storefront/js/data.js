@@ -137,7 +137,7 @@ export const PRODUCTS = [
       "Darjeeling tea, farm-grown dried curry leaves and a handmade moringa soap bar, packed together in Truganina as a Christmas gift box for neighbours, teachers and colleagues.",
     price: 20,
     weight: 225,
-    image: "/assets/images/product_webp/darjeeling-black-tea-100g-main.webp",
+    image: "/assets/images/product_webp/christmas-gift-box-main.webp",
     href: "/products/christmas-gift-box/",
     unit: "",
     lab: false,
