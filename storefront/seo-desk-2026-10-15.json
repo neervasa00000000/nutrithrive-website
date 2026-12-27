@@ -178,18 +178,18 @@
   "/products/black-tea/": {
     "h1": "Darjeeling loose leaf black tea, 100g",
     "old_h1": "Darjeeling Loose Leaf Black Tea",
-    "title": "Darjeeling Loose Leaf Tea 100g, $7.50 | NutriThrive",
-    "old_title": "Darjeeling Loose Leaf Tea Australia | NutriThrive",
-    "description": "Darjeeling loose leaf black tea, 100g for $7.50, about 50 cups. Lighter and more floral than breakfast blends. Packed in Truganina, Melbourne, posted Australia-wide.",
-    "old_description": "Darjeeling loose leaf black tea, 100g for $7.50 (about 50 cups). From a family farm in Darjeeling, India, packed in Truganina, VIC and posted Australia-wide."
+    "title": "Darjeeling Loose Leaf Black Tea 100g | $7.50 Australia",
+    "old_title": "Darjeeling Loose Leaf Tea 100g, $7.50 | NutriThrive",
+    "description": "Loose leaf Darjeeling black tea, 100g for $7.50 (about 50 cups). Packed in Truganina, VIC; posted Australia-wide or pick up by arrangement. Lighter and more floral than breakfast blends.",
+    "old_description": "Darjeeling loose leaf black tea, 100g for $7.50, about 50 cups. Lighter and more floral than breakfast blends. Packed in Truganina, Melbourne, posted Australia-wide."
   },
   "/products/moringa-soap/": {
     "h1": "Moringa and lavender soap, handmade, 95g",
     "old_h1": "Handmade Moringa & Lavender Soap Bar",
-    "title": "Handmade Moringa & Lavender Soap 95g, $7 | NutriThrive",
-    "old_title": "Handmade Moringa & Lavender Soap Bar | NutriThrive",
-    "description": "Handmade moringa and lavender soap bar, 95g, $7. Packed in Truganina, Melbourne. Also sold with a 100g moringa pouch in a $17 bundle.",
-    "old_description": "Moringa and lavender soap bar, 95g, $7. Or powder + soap bundle $17. Handmade in Australia, packed in Truganina."
+    "title": "Handmade Moringa & Lavender Soap 95g, $7 | Australia",
+    "old_title": "Handmade Moringa & Lavender Soap 95g, $7 | NutriThrive",
+    "description": "Handmade in Australia: a 95g lavender soap bar with moringa leaf on a melt-and-pour base, $7. Packed in Truganina, VIC; posted Australia-wide or pick up by arrangement.",
+    "old_description": "Handmade moringa and lavender soap bar, 95g, $7. Packed in Truganina, Melbourne. Also sold with a 100g moringa pouch in a $17 bundle."
   },
   "/products/combo-pack/": {
     "h1": "Moringa and curry leaf combo",
@@ -200,8 +200,8 @@
     "old_description": "One 100g pouch of farm-grown moringa leaf powder and 30g of whole dried curry leaves for $17. Packed in Truganina, Melbourne. Free AU shipping from $49."
   },
   "/products/diwali-gift-box/": {
-    "h1": "Christmas Gift Box: Darjeeling tea, curry leaves and soap",
-    "old_h1": "Diwali Gift Box: Darjeeling Tea, Curry Leaves and Lavender Soap",
+    "h1": "Gift box: Darjeeling tea, curry leaves and handmade soap",
+    "old_h1": "Christmas Gift Box: Darjeeling tea, curry leaves and soap",
     "title": "Tea, Curry Leaves & Handmade Soap Gift Box, $20 | Australia",
     "old_title": "Diwali Gift Box: Darjeeling Tea, Curry Leaves & Soap | $20",
     "description": "$20 gift box with Darjeeling loose leaf tea 100g, whole dried curry leaves 30g and a handmade lavender soap 95g. No moringa powder. Packed in Truganina, VIC.",
@@ -434,10 +434,10 @@
   "/blog/moringa-vs-curry-leaves-difference-australia": {
     "h1": "Moringa or curry leaves: which one your recipe needs",
     "old_h1": "Moringa vs Curry Leaves: Two Different Leaves, and Which One Your Recipe Needs",
-    "title": "Moringa vs Curry Leaves: Two Different Leaves Explained",
-    "old_title": "Moringa vs Curry Leaves: Not the Same Leaf (AU Cook's Guide)",
-    "description": "Moringa and curry leaves are different plants with different flavours. How each is used in Indian cooking and which one to buy for a recipe.",
-    "old_description": "Moringa (drumstick, murungai keerai, malunggay) and curry leaves (kadi patta) are different plants. How to tell them apart and which one your recipe needs."
+    "title": "Moringa vs Curry Leaves: Different Plants, Different Jobs",
+    "old_title": "Moringa vs Curry Leaves: Two Different Leaves Explained",
+    "description": "Different plants. Moringa (drumstick leaves, malunggay) is a leafy green cooked into dishes. Curry leaves (kadi patta) are a citrusy aromatic fried in oil for tadka.",
+    "old_description": "Moringa and curry leaves are different plants with different flavours. How each is used in Indian cooking and which one to buy for a recipe."
   },
   "/blog/moringa-vs-spirulina-vs-matcha-comparison-australia": {
     "h1": "Three green powders side by side",
