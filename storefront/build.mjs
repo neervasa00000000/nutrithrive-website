@@ -284,7 +284,7 @@ const ARTICLE_SEO_OVERRIDES = {
     ogTitle: "Diwali Hampers in Australia: Under $50, Posted AU-Wide",
     ogDescription: "Hamper types, real price ranges, a $20 tea, curry leaf and soap box, and order-by dates so your Diwali hamper arrives before Sun 8 Nov.",
     articleSection: "Curry leaves",
-    ledeHtml: "A buyer's guide to Diwali hampers in Australia: the main hamper types, what they cost, what to check before you pay, and when to order. Diwali was on Sunday 8 November. Our $20 Diwali Gift Box (Darjeeling tea, curry leaves and a handmade soap) is now sold as our Christmas Gift Box, for neighbours, teachers and colleagues.",
+    ledeHtml: "A buyer's guide to Diwali hampers in Australia: the main hamper types, what they cost, what to check before you pay, and when to order. Diwali was on Sunday 8 November. Our $20 Diwali Gift Box (Darjeeling tea, curry leaves and a handmade soap) is now sold as our Tea, Curry Leaf & Soap Gift Box, for neighbours, teachers and colleagues.",
     heroAlt: "NutriThrive gift box items: Darjeeling black tea, dried curry leaves and moringa lavender soap",
     heroImage: "/assets/images/blog/diwali-hampers-australia-hero.webp",
     ogImage: "/assets/images/og/diwali-hampers-australia-1200.jpg",
@@ -1037,7 +1037,7 @@ const ARTICLE_CONVERSION_PATHS = {
   "how-to-choose-moringa-powder-australia-2026": {
     kicker: "Apply the checklist",
     title: "Our farm-grown moringa powder",
-    body: "Grown on our farm, sun-dried, NMI lab-tested in Australia and packed in Truganina. Start at $11 for 100g.",
+    body: "Grown on our farm, sun-dried and packed in Truganina, with a published NMI nutrition analysis. Start at $11 for 100g.",
     cta: "our moringa powder",
     links: [["Use the eight-point quality checklist", "verify-moringa-quality-premium-buyers-checklist-2026"]],
     methodology: true,
@@ -1045,7 +1045,7 @@ const ARTICLE_CONVERSION_PATHS = {
   "where-to-buy-moringa-leaves-australia": {
     kicker: "Prefer powder to hunting for leaves?",
     title: "Our moringa leaf powder",
-    body: "Grown on our farm, sun-dried, NMI lab-tested in Australia and packed in Truganina. Start at $11 for 100g.",
+    body: "Grown on our farm, sun-dried and packed in Truganina, with a published NMI nutrition analysis. Start at $11 for 100g.",
     cta: "Shop moringa powder",
     links: [["Ways to use moringa powder in everyday food", "how-to-add-moringa-to-diet"]],
     methodology: true,
@@ -1377,14 +1377,14 @@ const MORINGA_SIZE_PAGES = {
     variantId: "moringa-powder",
     title: "Moringa Powder 100g Australia | $11 | NutriThrive",
     description:
-      "Buy NutriThrive moringa powder 100g for $11. Sun-dried, NMI lab tested, packed in Truganina. Free AU shipping from $49.",
+      "Buy NutriThrive moringa powder 100g for $11. Sun-dried, NMI nutrition analysis published, packed in Truganina. Free AU shipping from $49.",
     h1: "Moringa Powder 100g",
   },
   "200g": {
     variantId: "moringa-200g",
     title: "Moringa Powder 200g Australia | $22 | NutriThrive",
     description:
-      "Buy NutriThrive moringa powder 200g for $22. Sun-dried, NMI lab tested, packed in Truganina. Free AU shipping from $49.",
+      "Buy NutriThrive moringa powder 200g for $22. Sun-dried, NMI nutrition analysis published, packed in Truganina. Free AU shipping from $49.",
     h1: "Moringa Powder 200g",
   },
 };
@@ -1983,7 +1983,7 @@ const PDP = {
   "moringa-powder": {
     title: "Moringa Powder Australia $11 / 100g | NutriThrive",
     description:
-      "Buy moringa powder Australia: $11, 100% leaf powder, NMI lab-tested in Australia, free AU shipping from $49. Shop the 100g pouch.",
+      "Buy moringa powder Australia: $11, 100% leaf powder, NMI nutrition analysis published, free AU shipping from $49. Shop the 100g pouch.",
     forceSeo: true,
     current: "Moringa",
     h1: "Moringa Powder Australia",
@@ -2000,7 +2000,7 @@ const PDP = {
       "moringa-soap-combo": `Powder + soap · ${shortMoney(PRODUCTS.find((item) => item.id === "moringa-soap-combo").price)} · 100g moringa + 95g bar`,
     },
     intro:
-      "Moringa leaf powder from our family farm in Gujarat, India. Sun-dried, tested by NMI in Australia, and packed by us in Truganina, Melbourne.",
+      "Moringa leaf powder from our family farm in Gujarat, India. Sun-dried, with a published NMI (Australia) nutrition analysis, and packed by us in Truganina, Melbourne.",
     freezeHeroCopy: true,
     proofs: [
       "100% moringa leaf. Nothing added.",
@@ -2041,7 +2041,7 @@ const PDP = {
       [
         "Is NutriThrive moringa powder tested in Australia?",
         {
-          html: `Yes. Our moringa powder is NMI lab-tested in Australia. <a href="/documents/nutrithrive-lab-report-summary.pdf">Read the lab summary PDF</a> on this page. Packed in Truganina, VIC.`,
+          html: `Yes. We publish an NMI (Australia) nutrition analysis of our moringa powder, batch NT042024. <a href="/documents/nutrithrive-lab-report-summary.pdf">Read the lab summary PDF</a> on this page. Packed in Truganina, VIC.`,
         },
       ],
       [
@@ -2058,7 +2058,7 @@ const PDP = {
       ],
       [
         "Are you certified?",
-        "Farm-grown, not certified organic. Our leaf is tested by NMI. If certification matters to you, buy a certified brand and compare the price per 100g and the lab paperwork.",
+        "Farm-grown, not certified organic. We publish an NMI nutrition analysis of one batch. If certification matters to you, buy a certified brand and compare the price per 100g and the lab paperwork.",
       ],
       [
         "Does NutriThrive offer free shipping?",
@@ -3087,7 +3087,7 @@ function faqPage() {
         },
         {
           q: "Is it lab tested?",
-          a: "Yes. Our moringa powder is NMI lab-tested in Australia. Lab summary PDF is on the moringa powder product page.",
+          a: "Yes. We publish an NMI (Australia) nutrition analysis of our moringa powder, batch NT042024. Lab summary PDF is on the moringa powder product page.",
         },
       ],
     },
@@ -3830,7 +3830,7 @@ function melbourneBuildDate(now = new Date()) {
 }
 
 function diwaliGiftListingOpen(now = new Date()) {
-  // Product renamed to Christmas Gift Box; URL /products/christmas-gift-box/ (cart id remains diwali-gift-box).
+  // Product renamed to Tea, Curry Leaf & Soap Gift Box; URL /products/christmas-gift-box/ (cart id remains diwali-gift-box).
   return false;
 }
 
@@ -3991,22 +3991,22 @@ function cityPage(city, slug) {
     Sydney: {
       title: "Moringa Powder Sydney: Posted from Melbourne, $11",
       h1: "Moringa Powder for Sydney",
-      description: "Order moringa powder to Sydney from $11/100g. NMI lab-tested, sun-dried, packed in Truganina Melbourne. Free AU shipping from $49.",
+      description: "Order moringa powder to Sydney from $11/100g. Sun-dried, NMI nutrition analysis published, packed in Truganina Melbourne. Free AU shipping from $49.",
     },
     Perth: {
       title: "Moringa Powder Perth: Posted from Melbourne, $11",
       h1: "Moringa Powder Perth",
-      description: "Order moringa powder to Perth from $11/100g. NMI lab-tested, sun-dried, packed in Truganina Melbourne. Free AU shipping from $49.",
+      description: "Order moringa powder to Perth from $11/100g. Sun-dried, NMI nutrition analysis published, packed in Truganina Melbourne. Free AU shipping from $49.",
     },
     Brisbane: {
       title: "Moringa Powder Brisbane: Posted from Melbourne, $11",
       h1: "Moringa Powder for Brisbane",
-      description: "Order moringa powder to Brisbane from $11/100g. NMI lab-tested, sun-dried, packed in Truganina Melbourne. Free AU shipping from $49.",
+      description: "Order moringa powder to Brisbane from $11/100g. Sun-dried, NMI nutrition analysis published, packed in Truganina Melbourne. Free AU shipping from $49.",
     },
     Adelaide: {
       title: "Moringa Powder Adelaide: Posted from Melbourne, $11",
       h1: "Moringa Powder for Adelaide",
-      description: "Order moringa powder to Adelaide from $11/100g. NMI lab-tested, sun-dried, packed in Truganina Melbourne. Free AU shipping from $49.",
+      description: "Order moringa powder to Adelaide from $11/100g. Sun-dried, NMI nutrition analysis published, packed in Truganina Melbourne. Free AU shipping from $49.",
     },
   }[city];
   const transitLine = {
@@ -4693,7 +4693,7 @@ function articleEndCta(slug) {
   const shop = `<a href="/products/moringa-powder/">Shop moringa powder</a>`;
   const price = `<a href="/products/moringa-powder/">moringa powder $11</a>`;
   if (slug === "how-long-does-moringa-powder-last-storage-shelf-life-2026") {
-    return `<p class="article-end-cta">Fresh batch, NMI lab-tested, try 100g for $11. ${price}. ${shop}.</p>`;
+    return `<p class="article-end-cta">Fresh batch, NMI nutrition analysis published, try 100g for $11. ${price}. ${shop}.</p>`;
   }
   if (slug === "is-moringa-safe-for-children-kids-dosage-2026") {
     return `<p class="article-end-cta">Parents who already use a pinch of leaf powder in family meals can try ${price}. ${shop}. Talk to your GP before you give it to a child.</p>`;
@@ -4732,7 +4732,7 @@ const FORCE_BLOG_SEO = {
   "moringa-chemist-warehouse-vs-nutrithrive-quality-test-2025": {
     title: "Moringa Powder Chemist Warehouse vs NutriThrive $11 - Price Per 100g Compared",
     h1: "Moringa Powder Chemist Warehouse vs NutriThrive (2026)",
-    description: "Chemist Warehouse capsules $132/100g vs NutriThrive powder $11/100g, NMI lab-tested, checked 9 Nov 2026. Compare the leaf, then try a pouch.",
+    description: "Chemist Warehouse capsules $132/100g vs NutriThrive powder $11/100g with an NMI nutrition analysis. Checked 9 Nov 2026. Compare the leaf, then try a pouch.",
   },
   "how-long-does-moringa-powder-last-storage-shelf-life-2026": {
     title: "How Long Does Moringa Powder Last? Shelf Life, Expiry & Storage in Australia",
@@ -4985,7 +4985,7 @@ function articlePage(meta, prose, allArticles, liveSeo = null) {
     ? `
           <div class="quick-verdict">
             <h2>Our verdict: the best moringa powder in Australia for 2026</h2>
-            <p><strong>Best overall for value and freshness: NutriThrive moringa leaf powder.</strong> It is farm-grown on our family farm in Gujarat, sun-dried, lab-tested by NMI in Australia and packed in Truganina, VIC. The 100g pouch is ${MORINGA_PRICES.p100}, 200g is ${MORINGA_PRICES.p200}, and 400g is ${MORINGA_PRICES.p400} (${MORINGA_PRICES.per100In400} per 100g, our best value). Shipping is free across Australia on orders from $49.</p>
+            <p><strong>Best overall for value and freshness: NutriThrive moringa leaf powder.</strong> It is farm-grown on our family farm in Gujarat, sun-dried, with a published NMI nutrition analysis, and packed in Truganina, VIC. The 100g pouch is ${MORINGA_PRICES.p100}, 200g is ${MORINGA_PRICES.p200}, and 400g is ${MORINGA_PRICES.p400} (${MORINGA_PRICES.per100In400} per 100g, our best value). Shipping is free across Australia on orders from $49.</p>
             <p><a href="/products/moringa-powder/100g/">Try a 100g pouch, $11</a></p>
             <p><strong>Best if you want capsules:</strong> a pharmacy capsule brand, such as those on the Chemist Warehouse shelf. They are easy to carry, but you pay far more per gram of leaf.</p>
             <p>Yes, we sell one of these. That is why every brand below is judged on the same label facts, and why you can check each one yourself.</p>

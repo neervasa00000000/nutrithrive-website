@@ -86,7 +86,7 @@ FAQS = [
     ),
     (
         "Can I pick up in Truganina?",
-        "Yes, by arrangement. 15 Europe Street, Truganina VIC 3029. Cash for pickup only. "
+        "Yes, by arrangement. Ridley Place, Truganina VIC 3029. Cash for pickup only. "
         "Call +61 438 201 419 or email nutrithrive0@gmail.com first.",
     ),
 ]

@@ -41,7 +41,7 @@ const CITIES = [
       },
       {
         q: 'Do you have a shop in Sydney?',
-        a: 'No physical store—we pack at 15 Europe Street, Truganina VIC and ship Australia-wide. <a href="/shipping">Shipping details</a>.',
+        a: 'No physical store—we pack at Ridley Place, Truganina VIC and ship Australia-wide. <a href="/shipping">Shipping details</a>.',
       },
       {
         q: 'What\'s the best value for Sydney buyers?',
@@ -124,7 +124,7 @@ const CITIES = [
       },
       {
         q: 'Do you have a shop in Perth?',
-        a: 'No physical store in WA. All orders pack and dispatch from Truganina, Melbourne (15 Europe Street).',
+        a: 'No physical store in WA. All orders pack and dispatch from Truganina, Melbourne (Ridley Place).',
       },
       {
         q: 'Why is Perth slower than Sydney or Brisbane?',

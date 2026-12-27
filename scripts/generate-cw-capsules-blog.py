@@ -92,7 +92,7 @@ QUICK_HTML = (
 
 BODY_TAIL = """
 <p ><em>Written by Neer. NutriThrive Australia.</em></p>
-<p class="nt-disclaimer"><em>These statements have not been evaluated by the TGA. This content is general information only, not medical advice. Food products are not intended to diagnose, treat, cure, or prevent any disease. Prices and stock checked 2 September 2026; re-verify live pages before purchase. NutriThrive ABN 32 639 442 616 · 15 Europe Street, Truganina VIC 3029 · nutrithrive0@gmail.com · +61 438 201 419.</em></p>
+<p class="nt-disclaimer"><em>These statements have not been evaluated by the TGA. This content is general information only, not medical advice. Food products are not intended to diagnose, treat, cure, or prevent any disease. Prices and stock checked 2 September 2026; re-verify live pages before purchase. NutriThrive ABN 32 639 442 616 · Ridley Place, Truganina VIC 3029 · nutrithrive0@gmail.com · +61 438 201 419.</em></p>
 
 <div class="nt-article-cta">
 <h3>Order shade-dried moringa — $11 / 100g</h3>

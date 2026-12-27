@@ -34,7 +34,7 @@ const CITIES = [
       'Most Sydney retailers stock capsules only. NutriThrive is shade-dried leaf with a batch lab summary on every lot — from $11/100g.',
     faqs: [
       { q: 'How long to Sydney?', a: 'Same-day dispatch from Melbourne before 2pm on business days. Most Sydney metro postcodes: 2–4 business days.' },
-      { q: 'Shop in Sydney?', a: 'No retail store — we pack at 15 Europe Street, Truganina VIC and ship Australia-wide.' },
+      { q: 'Shop in Sydney?', a: 'No retail store — we pack at Ridley Place, Truganina VIC and ship Australia-wide.' },
       { q: 'Best value?', a: 'The 3+1 bundle is $44 for 400g. About $0.26/day. Free shipping from $49. Under $49, shipping is $9.69.' },
       { q: 'Any safety tip for capsules?', a: 'If you buy any capsule brand, always check the lot number against current recall notices before use, and ask the seller for a batch lab summary when available. We sell leaf powder with NMI screening.' },
     ],
@@ -108,7 +108,7 @@ const CITIES = [
       'Loose powder is scarce in WA retail. The 3+1 ($40, 400g) lasts ~4 months at 1 tsp/day. Free shipping from $49, so add a small SKU if you want postage off.',
     faqs: [
       { q: 'How long to Perth?', a: '3–5 business days to most Perth metro postcodes. Regional WA: 6–9 days. Express Post available at checkout.' },
-      { q: 'Shop in Perth?', a: 'No WA store. All orders pack at 15 Europe Street, Truganina VIC.' },
+      { q: 'Shop in Perth?', a: 'No WA store. All orders pack at Ridley Place, Truganina VIC.' },
       { q: 'Why slower than the east coast?', a: 'Perth is ~2,700 km from our Melbourne warehouse — Australia Post standard times reflect that.' },
       { q: 'Best value for Perth?', a: '3+1 bundle is $44 for 400g. Free shipping from $49, so add a small SKU if you want postage off.' },
     ],
@@ -294,7 +294,7 @@ ${locNav(c.slug)}
     <div class="city-bento__third">
       <span class="ico" aria-hidden="true">◎</span>
       <h4>AU packed</h4>
-      <p>15 Europe Street, Truganina VIC — not an overseas marketplace seller.</p>
+      <p>Ridley Place, Truganina VIC — not an overseas marketplace seller.</p>
     </div>
   </div>
 </section>
@@ -421,7 +421,7 @@ ${faqSchema(c.faqs)}
   "telephone": "+61438201419",
   "address": {
     "@type": "PostalAddress",
-    "streetAddress": "15 Europe Street",
+    "streetAddress": "Ridley Place",
     "addressLocality": "Truganina",
     "addressRegion": "VIC",
     "postalCode": "3029",
