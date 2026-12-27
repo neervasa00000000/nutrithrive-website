@@ -3,6 +3,7 @@ import { applyBlogShop, BLOG_SHOP_VERSION } from "../scripts/lib/blog-product-si
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { execFileSync } from "node:child_process";
+import vm from "node:vm";
 import { PRODUCTS, REVIEWS, auSoloShippingRate, costNote, shippingCostNote } from "./js/data.js";
 
 for (const product of PRODUCTS) {
@@ -2266,9 +2267,9 @@ const PDP = {
     ],
   },
   "diwali-gift-box": {
-    title: "Christmas Gift Box: Darjeeling Tea, Curry Leaves & Soap | $20",
+    title: "Tea, Curry Leaves & Handmade Soap Gift Box, $20 | Australia",
     description:
-      "Christmas gift box with Darjeeling loose leaf tea 100g, dried curry leaves 30g and a handmade lavender soap. No moringa powder. Packed in Truganina, VIC.",
+      "$20 gift box with Darjeeling loose leaf tea 100g, whole dried curry leaves 30g and a handmade lavender soap 95g. No moringa powder. Packed in Truganina, VIC.",
     forceSeo: true,
     h1: "Christmas Gift Box: Darjeeling tea, curry leaves and soap",
     current: "Shop",
@@ -2306,7 +2307,7 @@ const PDP = {
               <li><strong>Dried curry leaves, 30g:</strong> whole leaves for tadka. Use a little more than you would fresh, and taste as you go.</li>
               <li><strong>Handmade moringa &amp; lavender soap, 95g:</strong> melt-and-pour base, moringa leaf, lavender fragrance, dried lavender flowers.</li>
             </ul>
-            <p>Who it's for: relatives you're visiting, a host who has plenty of mithai, neighbours, teachers and colleagues. For bulk orders, contact us.</p>`,
+            <p>Who it's for: relatives you're visiting, a host who has plenty of mithai, neighbours, teachers and colleagues, or a thank-you gift. For bulk orders, contact us.</p>`,
     use: "",
     faqs: [
       [
@@ -2397,6 +2398,75 @@ function diwaliQuantityLine(product) {
   return `<p class="pdp-delivery-line">Gifting more than one family? ${boxes} boxes are ${shortMoney(total)} and ship free.</p>`;
 }
 
+const AU_SHIPPING_SERVICE_ID = `${LIVE}/shipping#au-standard-shipping`;
+
+function readCartShippingRates() {
+  const module = { exports: {} };
+  vm.runInNewContext(fs.readFileSync(path.join(ROOT, "scripts/global/shipping-rates.js"), "utf8"), {
+    module, console: { log() {}, warn() {} },
+  }, { timeout: 1000 });
+  return module.exports;
+}
+
+// Google reads order-value and weight conditions only from an organization-level ShippingService,
+// so the policy is published once on /shipping and each Offer references it by @id.
+function auShippingService() {
+  const rates = readCartShippingRates();
+  const threshold = Number(rates.getAuFreeShippingProgressTarget());
+  const quote = (grams) => rates.calculate("AU", [{ name: "parcel", weight: grams, quantity: 1 }], 0);
+  if (!(threshold > 0) || quote(1) !== auSoloShippingRate(1)) {
+    throw new Error("AU shipping policy markup does not match the cart shipping calculator");
+  }
+  const bandLimits = [250, 500, 1000, 3000];
+  const bands = [...bandLimits, null].map((maxGrams, index) => {
+    const minGrams = index ? bandLimits[index - 1] : 0;
+    const rate = quote(maxGrams ?? minGrams + 1);
+    if (maxGrams !== null && quote(maxGrams + 1) === rate) {
+      throw new Error(`AU shipping band ending at ${maxGrams}g no longer matches the cart calculator`);
+    }
+    return { minGrams, maxGrams, rate };
+  });
+  const destination = { "@type": "DefinedRegion", addressCountry: "AU" };
+  const transitTime = {
+    "@type": "ServicePeriod",
+    duration: { "@type": "QuantitativeValue", minValue: 1, maxValue: 10, unitCode: "DAY" },
+  };
+  return {
+    "@type": "ShippingService",
+    "@id": AU_SHIPPING_SERVICE_ID,
+    name: "Australian standard shipping",
+    description: `Free Australian shipping on orders from $${threshold}. Under $${threshold}, postage is charged by parcel weight.`,
+    fulfillmentType: "https://schema.org/FulfillmentTypeDelivery",
+    handlingTime: {
+      "@type": "ServicePeriod",
+      duration: { "@type": "QuantitativeValue", minValue: 0, maxValue: 1, unitCode: "DAY" },
+      businessDays: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"].map((day) => `https://schema.org/${day}`),
+    },
+    shippingConditions: [
+      {
+        "@type": "ShippingConditions",
+        shippingDestination: destination,
+        orderValue: { "@type": "MonetaryAmount", minValue: threshold, currency: "AUD" },
+        shippingRate: { "@type": "MonetaryAmount", value: 0, currency: "AUD" },
+        transitTime,
+      },
+      ...bands.map(({ minGrams, maxGrams, rate }) => ({
+        "@type": "ShippingConditions",
+        shippingDestination: destination,
+        orderValue: { "@type": "MonetaryAmount", minValue: 0, maxValue: Math.round((threshold - 0.01) * 100) / 100, currency: "AUD" },
+        weight: {
+          "@type": "QuantitativeValue",
+          minValue: minGrams / 1000,
+          ...(maxGrams === null ? {} : { maxValue: maxGrams / 1000 }),
+          unitCode: "KGM",
+        },
+        shippingRate: { "@type": "MonetaryAmount", value: rate, currency: "AUD" },
+        transitTime,
+      })),
+    ],
+  };
+}
+
 function offerShippingAndReturns(weightGrams) {
   const weight = Number(weightGrams);
   if (!(weight > 0)) {
@@ -2406,25 +2476,7 @@ function offerShippingAndReturns(weightGrams) {
     shippingDetails: [
       {
         "@type": "OfferShippingDetails",
-        shippingDestination: { "@type": "DefinedRegion", addressCountry: "AU" },
-        shippingRate: { "@type": "MonetaryAmount", value: 0, currency: "AUD" },
-        eligibleTransactionVolume: { "@type": "PriceSpecification", minPrice: 49, priceCurrency: "AUD" },
-        deliveryTime: {
-          "@type": "ShippingDeliveryTime",
-          handlingTime: { "@type": "QuantitativeValue", minValue: 0, maxValue: 1, unitCode: "DAY" },
-          transitTime: { "@type": "QuantitativeValue", minValue: 1, maxValue: 10, unitCode: "DAY" },
-        },
-      },
-      {
-        "@type": "OfferShippingDetails",
-        shippingDestination: { "@type": "DefinedRegion", addressCountry: "AU" },
-        shippingRate: { "@type": "MonetaryAmount", value: auSoloShippingRate(weight), currency: "AUD" },
-        eligibleTransactionVolume: { "@type": "PriceSpecification", maxPrice: 48.99, priceCurrency: "AUD" },
-        deliveryTime: {
-          "@type": "ShippingDeliveryTime",
-          handlingTime: { "@type": "QuantitativeValue", minValue: 0, maxValue: 1, unitCode: "DAY" },
-          transitTime: { "@type": "QuantitativeValue", minValue: 1, maxValue: 10, unitCode: "DAY" },
-        },
+        hasShippingService: { "@id": AU_SHIPPING_SERVICE_ID },
       },
     ],
     hasMerchantReturnPolicy: {
@@ -2546,7 +2598,7 @@ function pdpPage(slug, d) {
   ];
   const buyProduct =
     (d.defaultVariantId && d.variants?.find((item) => item.id === d.defaultVariantId)) || p;
-  const factsLine = `<p class="purchase-note pdp-facts-line">Ships from Truganina, VIC. Order by 2pm Mon–Fri for same-day dispatch. <a href="/shipping#returns">7-day refund or replacement</a>.</p>`;
+  const factsLine = `<p class="purchase-note pdp-facts-line">Ships from Truganina, VIC. Order by 2pm Mon–Fri for same-day dispatch. <a href="/contact">Pickup from Truganina by arrangement</a>. <a href="/shipping#returns">7-day refund or replacement</a>.</p>`;
   const galleryCandidates = [[buyProduct.image, `${buyProduct.name} ${buyProduct.variant}`], ...(d.gallery || []).filter(([src]) => src.startsWith("/assets/images/product_webp/")), ...(d.variants || []).map(v => [v.image, `${v.name} ${v.variant}`]), ...(d.detailImage ? [[d.detailImage, d.detailAlt]] : [])];
   const gallery = galleryCandidates.filter(([src], index, items) => src.startsWith("/assets/images/product_webp/") && fs.existsSync(path.join(SITE, src)) && items.findIndex(([other]) => other === src) === index);
   const related = ["black-tea", "curry-leaves", "moringa-soap", "diwali-gift-box"]
@@ -3203,7 +3255,14 @@ function shippingPage() {
     preserveDescription: Boolean(deskSeo("/shipping").description),
     preserveTitle: true,
     canonicalPath: "/shipping",
-    extraHead: jsonLd(faqSchema) + jsonLd(
+    extraHead: jsonLd(faqSchema) + jsonLd({
+      "@context": "https://schema.org",
+      "@type": ORG_SCHEMA["@type"],
+      "@id": ORG_SCHEMA["@id"],
+      name: ORG_SCHEMA.name,
+      url: ORG_SCHEMA.url,
+      hasShippingService: auShippingService(),
+    }) + jsonLd(
       breadcrumbSchema([
         { name: "Home", item: `${LIVE}/` },
         { name: "Shipping and returns", item: `${LIVE}/shipping` },
