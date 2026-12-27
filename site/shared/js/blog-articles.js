@@ -619,6 +619,42 @@ window.NT_BLOG_ARTICLES = [
     "image": "/assets/images/product_webp/moringa-powder-texture.webp"
   },
   {
+    "slug": "buy-moringa-powder-online-australia",
+    "title": "Buy Moringa Powder Online in Australia: Leaf Powder from $11, Posted from Melbourne",
+    "seoTitle": "Buy Moringa Powder Online in Australia: Leaf Powder from $11",
+    "description": "Buy moringa powder online in Australia from NutriThrive. Moringa leaf powder is $11 for 100g, $22 for 200g and $40 for a 400g pack of four 100g pouches, posted from Melbourne.",
+    "category": "Moringa",
+    "href": "/blog/buy-moringa-powder-online-australia",
+    "image": "/assets/images/product_webp/moringa-powder-texture.webp"
+  },
+  {
+    "slug": "pure-moringa-powder-100-percent-moringa-leaf",
+    "title": "Pure Moringa Powder: What 100% Moringa Leaf Means Before You Buy",
+    "seoTitle": "Pure Moringa Powder: What 100% Moringa Leaf Means",
+    "description": "Pure moringa powder means the pouch is moringa leaf and nothing else. NutriThrive moringa leaf powder is 100% leaf, with no fillers, no binders, no flow agents and no flavourings. 100g is $11.",
+    "category": "Moringa",
+    "href": "/blog/pure-moringa-powder-100-percent-moringa-leaf",
+    "image": "/assets/images/product_webp/moringa-powder-texture.webp"
+  },
+  {
+    "slug": "moringa-leaf-powder-or-moringa-powder",
+    "title": "Moringa Leaf Powder or Moringa Powder: Do the Names Mean the Same Thing?",
+    "seoTitle": "Moringa Leaf Powder or Moringa Powder: Same Product?",
+    "description": "Moringa leaf powder and moringa powder can name the same leaf powder. NutriThrive sells moringa leaf powder, 100% leaf, from $11 for 100g. What the two names tell you before you buy.",
+    "category": "Moringa",
+    "href": "/blog/moringa-leaf-powder-or-moringa-powder",
+    "image": "/assets/images/product_webp/moringa-powder-texture.webp"
+  },
+  {
+    "slug": "powdered-moringa-what-you-buy",
+    "title": "Powdered Moringa: What You Buy When a Listing Says Powdered Moringa",
+    "seoTitle": "Powdered Moringa: What the Name Means When You Buy",
+    "description": "Powdered moringa is moringa sold as powder. NutriThrive powdered moringa is moringa leaf powder, 100% leaf, in a 100g pouch for $11, a 200g pouch for $22, or a 400g pack of four 100g pouches for $40.",
+    "category": "Moringa",
+    "href": "/blog/powdered-moringa-what-you-buy",
+    "image": "/assets/images/product_webp/moringa-powder-texture.webp"
+  },
+  {
     "slug": "why-always-tired-nutritional-deficiencies-australia-2026",
     "title": "Always tired? Nutrition causes worth checking",
     "description": "Nutrition-related reasons for feeling tired all the time, including iron, B12 and vitamin D, and which tests to ask your GP about.",
