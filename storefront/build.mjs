@@ -33,7 +33,7 @@ const ROOT = path.resolve(__dirname, "..");
 const SITE = path.join(ROOT, "site");
 const OUT = __dirname;
 const ASSET_VERSION = "20261205-au-buying-path-2";
-const SITE_ASSET_VERSION = "20261228-gift-box-label";
+const SITE_ASSET_VERSION = "20261228-blog-layout";
 const FONT_ASSET_VERSION = "20260831-7";
 const PAYMENT_ASSET_VERSION = "20261204-purchase-ack";
 const THANK_YOU_ASSET_VERSION = "20261204-purchase-ack";
@@ -4809,12 +4809,14 @@ function articlePage(meta, prose, allArticles, liveSeo = null) {
   const nextArticles = topicArticles.length > 1
     ? [topicArticles[(currentIndex + 1) % topicArticles.length], topicArticles[(currentIndex + 2) % topicArticles.length]]
     : [];
-  const priorityArticle = JOURNAL_PRIORITY.map((slug) => topicArticles.find((article) => article.slug === slug))
-    .find((article) => article && article.slug !== meta.slug);
   const curatedRelated = (CURATED_RELATED[meta.slug] || []).map((slug) => allArticles.find((article) => article.slug === slug)).filter(Boolean);
+  // Existing editorial links express a closer relationship than a globally popular post.
+  const contextualArticles = [...String(prose).matchAll(/href="(?:https:\/\/nutrithrive\.com\.au)?\/blog\/([^"#/?]+)(?:["#/?])/g)]
+    .map(([, slug]) => allArticles.find(article => article.slug === slug))
+    .filter(Boolean);
   // Resolve merged articles before choosing three links. Global popularity and
   // file order are not useful recommendations for an unrelated product topic.
-  const relatedArticles = [...curatedRelated, priorityArticle, ...nextArticles, ...topicArticles]
+  const relatedArticles = [...curatedRelated, ...contextualArticles.slice(0, 1), ...nextArticles, ...contextualArticles, ...topicArticles]
     .filter(Boolean)
     .map((article) => allArticles.find((candidate) => candidate.slug === (JOURNAL_REDIRECTS[article.slug] || article.slug)))
     .filter((article) => article && !NOINDEX_BLOG_SLUGS.has(article.slug) && !JOURNAL_EXTERNAL_REDIRECTS[article.slug] && !REDIRECTED_JOURNAL_SLUGS.has(article.slug))

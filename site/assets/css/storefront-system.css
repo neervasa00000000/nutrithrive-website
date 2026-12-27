@@ -2822,8 +2822,10 @@ body.journal-searching .section-head > a {
 
 .article-layout {
   display: grid;
-  grid-template-columns: minmax(0, 720px) 280px;
-  gap: var(--space-10);
+  width: min(100% - 64px, 1240px);
+  grid-template-columns: minmax(0, 800px) minmax(280px, 360px);
+  gap: clamp(32px, 4vw, 64px);
+  justify-content: center;
   padding-bottom: var(--space-11);
   align-items: start;
 }
@@ -5556,10 +5558,31 @@ select {
   .home-shopping-help a { display: inline-flex; align-items: center; min-height: 36px; }
 }
 
-/* Article copy stays readable; the existing empty desktop column serves shopping. */
+/* One reading column and a useful support rail, balanced within the page. */
 .article-layout > article { min-width: 0; }
+.crumbs:has(+ .article-layout) { width: min(100% - 64px, 1240px); display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.article-layout > article > h1 { font-size: clamp(32px, 3.4vw, 48px); line-height: 1.12; text-wrap: balance; }
+.article-layout .article-hero { width: 100%; max-height: 360px; }
+.article-layout .prose { overflow-wrap: anywhere; }
+.article-layout .prose img { max-width: 100%; height: auto; }
+.article-layout .article-toc { background: transparent; border: 0; border-block: 1px solid var(--color-border); border-radius: 0; padding: 20px 0; }
+.article-layout .article-toc h2 { font-size: 18px; }
+.article-layout .article-toc a { font-size: 15px; line-height: 1.5; }
+.article-contents { margin-bottom: 28px; border-block: 1px solid var(--color-border); }
+.article-contents > summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 52px; padding: 14px 0; font-weight: 600; cursor: pointer; list-style: none; }
+.article-contents > summary::-webkit-details-marker { display: none; }
+.article-contents > summary::marker { content: ''; }
+.article-contents > summary::after { content: '+'; font-size: 24px; font-weight: 400; }
+.article-contents[open] > summary::after { content: '−'; }
+.article-contents > .article-toc { margin: 0; padding: 0 0 16px; border: 0; }
+.article-contents .article-toc h2 { display: none; }
+.blog-support-rail { min-width: 0; }
+.blog-support-rail .article-related { margin-top: 24px; padding-top: 24px; }
+.blog-support-rail .article-related h2 { font-size: 21px; line-height: 1.3; }
+.blog-support-rail .article-related ul { margin-top: 12px; }
+.blog-support-rail .article-related a { font-size: 15px; line-height: 1.5; padding-block: 14px; }
 .blog-product-sidebar { min-width: 0; align-self: stretch; padding-top: 12px; }
-.blog-product-sidebar-inner { position: sticky; top: 24px; border-top: 2px solid var(--color-brand, #355e3f); padding-top: 20px; }
+.blog-product-sidebar-inner { border-top: 2px solid var(--color-brand, #355e3f); padding-top: 20px; }
 .blog-product-sidebar .kicker { font-size: 11px; margin-bottom: 8px; }
 .blog-product-sidebar h2 { font-size: 21px; line-height: 1.3; margin: 0 0 16px; }
 .blog-shop-product { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 12px; margin-block: 16px; align-items: start; }
@@ -5592,21 +5615,26 @@ select {
   .blog-shop-strip .article-buy-box { scroll-snap-align: start; }
 }
 article:has(.article-buy-box) ~ .blog-product-sidebar,
+article:has(.article-buy-box) ~ .blog-support-rail .blog-product-sidebar,
 article:has(.article-buy-box) > .blog-product-sidebar { display: none; }
 @media (max-width: 600px) {
   .article-buy-box { grid-template-columns: 64px minmax(0, 1fr); }
   .article-buy-box__media img { width: 64px; height: 64px; }
   .article-buy-box__add { grid-column: 1 / -1; width: 100%; }
 }
-@media (max-width: 1100px) {
-  .article-layout { grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 961px) and (min-height: 1000px) {
+  .blog-support-rail { position: sticky; top: 24px; }
+}
+@media (max-width: 960px) {
+  .article-layout { width: min(100% - 40px, 800px); grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .crumbs:has(+ .article-layout) { width: min(100% - 40px, 800px); }
   .blog-product-sidebar { padding-top: 0; }
   .blog-product-sidebar-inner { position: static; padding-top: 20px; }
   .blog-shop-product { max-width: 440px; }
 }
 
 /* One compact, relevant buying path before contents on mobile buying guides. */
-@media (max-width: 1100px) {
+@media (max-width: 960px) {
   article > [data-mobile-buying-guide] { margin: 20px 0; border-block: 1px solid var(--color-border, #dfe3dc); }
   article > [data-mobile-buying-guide] .blog-product-sidebar-inner { border: 0; padding: 0; }
   article > [data-mobile-buying-guide] .kicker,
