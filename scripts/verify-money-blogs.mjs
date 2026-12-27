@@ -49,7 +49,7 @@ for (const [slug, edit] of Object.entries(config)) {
   for (const block of html.matchAll(/<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)) JSON.parse(block[1]);
   if (slug.startsWith('how-long')) {
     for (const id of ['how-long','signs-expired','fridge-or-cupboard','store-au','does-moringa-powder-expire']) assert.ok(html.includes(`id="${id}"`), `lost anchor ${id}`);
-    assert.equal((text.match(/Fresh batch, NMI lab-tested, try 100g for \$11/gi) || []).length,1);
+    assert.equal((text.match(/Fresh batch, NMI nutrition analysis published, try 100g for \$11/gi) || []).length,1);
   }
   if (slug.startsWith('is-moringa-safe')) {
     const tables=[...article.matchAll(/<table\b[^>]*>[\s\S]*?<\/table>/g)].filter(t=>plain(t[0]).includes('Age group'));

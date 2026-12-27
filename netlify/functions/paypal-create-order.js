@@ -202,7 +202,7 @@ export async function handler(event) {
             "black-tea": { name: "Darjeeling Black Tea", price: 7.50, weight: 100 },
             "combo-pack": { name: "Premium Combo Pack", price: 17.00, weight: 130 },
             "gift-pack": { name: "Gift Pack", price: 35.00, weight: 325 },
-            "diwali-gift-box": { name: "Christmas Gift Box", price: 20.00, weight: 225 },
+            "diwali-gift-box": { name: "Tea, Curry Leaf & Soap Gift Box", price: 20.00, weight: 225 },
 
             // Product page variations (cart ids are moringa-variation-1..6)
             "moringa-variation-1": { name: "Moringa Powder 400g", price: 40.00, weight: 400 },

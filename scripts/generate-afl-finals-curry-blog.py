@@ -70,7 +70,7 @@ FAQS = [
     ),
     (
         "Can I pick up in Truganina?",
-        "Yes, by arrangement. 15 Europe Street, Truganina VIC 3029. Cash for pickup only. Call +61 438 201 419 "
+        "Yes, by arrangement. Ridley Place, Truganina VIC 3029. Cash for pickup only. Call +61 438 201 419 "
         "or email nutrithrive0@gmail.com first.",
     ),
     (
@@ -80,7 +80,7 @@ FAQS = [
 ]
 
 BODY_MD = r"""
-I'm Neer. I pack NutriThrive orders at 15 Europe Street, Truganina VIC 3029. Wildcard weekend is finished. AFL.com.au has Week 2 locked: it starts **Thursday 3 September 2026**. I fry dried kari leaf in ghee and pour it over nuts or popcorn. The bag I sell is **30 g**, SKU **NT-CL-30G**, **$7**. Posted it is **$7 + $9.69** unless you pick up or the cart clears **$79**.
+I'm Neer. I pack NutriThrive orders at Ridley Place, Truganina VIC 3029. Wildcard weekend is finished. AFL.com.au has Week 2 locked: it starts **Thursday 3 September 2026**. I fry dried kari leaf in ghee and pour it over nuts or popcorn. The bag I sell is **30 g**, SKU **NT-CL-30G**, **$7**. Posted it is **$7 + $9.69** unless you pick up or the cart clears **$79**.
 
 ## Week 2 is Thursday. The calendar does not care about your oven
 
@@ -174,7 +174,7 @@ Locked singles today: moringa **100 g $11**, **200 g $21.50**, **400 g $35**; cu
 
 ## Will it arrive before the match you actually care about
 
-I pack at **15 Europe Street, Truganina VIC 3029**. Dispatch **within 2 business days**. **No Sunday dispatch.** Same-day is **before 2pm on business days**. Typical: **3–4 days** metro and suburban; **up to 10 days** some rural. City pages add local colour. I still do not promise a doorstep date.
+I pack at **Ridley Place, Truganina VIC 3029**. Dispatch **within 2 business days**. **No Sunday dispatch.** Same-day is **before 2pm on business days**. Typical: **3–4 days** metro and suburban; **up to 10 days** some rural. City pages add local colour. I still do not promise a doorstep date.
 
 A Sunday 30 August order: first possible dispatch **Monday 31 August before 2pm**.
 
@@ -204,7 +204,7 @@ If the brief is "something for dad on Sunday 6 September," that is the [gift pac
 
 Not party pies. Not a $159 hamper. Not beer. Not a TGA medicine. Not an immunity, metabolism, antioxidant, "boost," cholesterol, or skin-treatment product. Not a Chemist Warehouse greens tin. That piece is Monday's job.
 
-What it is: 30 g dried kari leaf, packed by me, Neer, ABN **32 639 442 616**, **15 Europe Street, Truganina VIC 3029**. Whole leaf. Shade-dried. [$7](/products/curry-leaves/). Who I am: [About](/about).
+What it is: 30 g dried kari leaf, packed by me, Neer, ABN **32 639 442 616**, **Ridley Place, Truganina VIC 3029**. Whole leaf. Shade-dried. [$7](/products/curry-leaves/). Who I am: [About](/about).
 
 ## How to use it beyond one Thursday
 
@@ -236,7 +236,7 @@ No. Cooking leaf. Statements have not been evaluated by the TGA. I do not sell i
 No.
 
 **Can I pick up in Truganina?**
-Yes, **by arrangement**. 15 Europe Street, Truganina VIC 3029. Cash for pickup only. Call [+61 438 201 419](tel:+61438201419) or email [nutrithrive0@gmail.com](mailto:nutrithrive0@gmail.com) first.
+Yes, **by arrangement**. Ridley Place, Truganina VIC 3029. Cash for pickup only. Call [+61 438 201 419](tel:+61438201419) or email [nutrithrive0@gmail.com](mailto:nutrithrive0@gmail.com) first.
 
 **What does it cost with shipping?**
 $7 + $9.69 = **$16.69** if the order is under $79. Free shipping at **$79+**. Pickup is $7.

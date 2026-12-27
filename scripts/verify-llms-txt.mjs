@@ -31,7 +31,7 @@ for (const url of new Set(urls)) {
   if (problems.length) failures.push(`${url}: ${problems.join('; ')}`);
 }
 
-const prose = text.replace(/\]\([^)]+\)/g, ']').replace('Shown in the cart as "Christmas Gift Box"', '');
+const prose = text.replace(/\]\([^)]+\)/g, ']');
 const banned = [
   [/first[- ]flush|second[- ]flush|muscatel/i, 'Darjeeling flush or tasting attribute not substantiated for our tea'],
   [/\bdiwali\b|\bchristmas\b|order[- ]by|order before|last post|\blaunches\b/i, 'seasonal deadline or campaign wording'],

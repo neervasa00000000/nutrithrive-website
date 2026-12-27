@@ -83,7 +83,7 @@ function localBusinessJson(c) {
     image: `${BASE}/assets/images/logo/logo-112.png`,
     address: {
       '@type': 'PostalAddress',
-      streetAddress: '15 Europe Street',
+      streetAddress: 'Ridley Place',
       addressLocality: 'Truganina',
       addressRegion: 'VIC',
       postalCode: '3029',

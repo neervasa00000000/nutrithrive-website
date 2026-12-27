@@ -177,7 +177,7 @@ const approvedSeoChanges = {
   },
   "blog/moringa-chemist-warehouse-vs-nutrithrive-quality-test-2025.html": {
     title: "Moringa Powder Chemist Warehouse vs NutriThrive $11 - Price Per 100g Compared",
-    description: "Chemist Warehouse capsules $132/100g vs NutriThrive powder $11/100g, NMI lab-tested, checked 9 Nov 2026. Compare the leaf, then try a pouch.",
+    description: "Chemist Warehouse capsules $132/100g vs NutriThrive powder $11/100g with an NMI nutrition analysis. Checked 9 Nov 2026. Compare the leaf, then try a pouch.",
   },
   "blog/moringa-wellness-shot-recipe-winter-2026.html": {
     title: "Moringa Shot Recipe: A Small Drink You Mix at Home",
