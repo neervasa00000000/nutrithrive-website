@@ -5,6 +5,7 @@ import { fileURLToPath } from "node:url";
 import { execFileSync } from "node:child_process";
 import vm from "node:vm";
 import { PRODUCTS, REVIEWS, auSoloShippingRate, costNote, shippingCostNote } from "./js/data.js";
+import { deliveredCostDetails } from "./delivered-cost.mjs";
 
 for (const product of PRODUCTS) {
   if (!product.image.startsWith("/assets/images/product_webp/")) throw new Error(`Product image must be in product_webp: ${product.id}`);
@@ -35,7 +36,7 @@ const SITE_ASSET_VERSION = "20261208-moringa-pack-choice";
 const FONT_ASSET_VERSION = "20260831-7";
 const PAYMENT_ASSET_VERSION = "20261204-purchase-ack";
 const THANK_YOU_ASSET_VERSION = "20261204-purchase-ack";
-const SHOPPING_ASSET_VERSION = "20261202-unified-shopping";
+const SHOPPING_ASSET_VERSION = "20261228-free-ship-remaining";
 const HOME_ASSET_VERSION = "20261204-solid-structure";
 const CSS_ASSET_VERSION = "20261208-moringa-pack-choice";
 const CART_CSS_ASSET_VERSION = "20261023-engagement-1";
@@ -314,12 +315,12 @@ const ARTICLE_SEO_OVERRIDES = {
     heroCaptionHtml: `<p class="article-hero-credit"><em>Photo: Pexels</em></p>`,
   },
   "dried-curry-leaves-australia-guide": {
-    title: "Curry Leaves at Coles, Woolworths & Aldi: Fresh or Dried?",
-    description: "Coles lists a 10g fresh curry leaf punnet. See what Coles, Woolworths and Aldi stock, and whole dried curry leaves, 30g for $7, posted from Melbourne.",
-    h1: "Dried curry leaves in Australia: Coles, Woolworths, Aldi and Indian grocers",
-    ogTitle: "Curry Leaves at Coles, Woolworths & Aldi: Fresh or Dried?",
-    ogDescription: "Coles lists a 10g fresh curry leaf punnet. See what Coles, Woolworths and Aldi stock, and whole dried curry leaves, 30g for $7, posted from Melbourne.",
-    ledeHtml: "Coles, Woolworths and Aldi online checks on 9 November 2026: who lists dried curry leaves, what Indian grocers charge, and a whole-leaf pantry pouch from Truganina.",
+    title: "Buy Dried Curry Leaves in Australia: Whole Leaf Guide",
+    description: "How to buy whole dried curry leaves online in Australia: pack size, colour, storage, delivered cost and pickup, plus dated Coles, Woolworths and Aldi checks.",
+    h1: "Buying dried curry leaves in Australia: whole leaves online, grocers and supermarkets",
+    ogTitle: "Buy Dried Curry Leaves in Australia: Whole Leaf Guide",
+    ogDescription: "How to buy whole dried curry leaves online in Australia: pack size, colour, storage, delivered cost and pickup, plus dated Coles, Woolworths and Aldi checks.",
+    ledeHtml: "How to choose whole dried curry leaves online by pack size, colour and delivered cost, with Indian grocer prices and Coles, Woolworths and Aldi checks dated 9 November 2026.",
     articleSection: "Curry leaves",
   },
   "darjeeling-black-tea-australia-guide": {
@@ -1423,6 +1424,19 @@ function productImagePreload(image, sizes) {
   return `<link rel="preload" as="image" href="${image}" ${responsive} fetchpriority="high">`;
 }
 
+// Page copy only. data.js text also feeds the Merchant feed and cart catalogue, which stay unchanged.
+const DISPLAY_BENEFIT = {
+  "diwali-gift-box": "Darjeeling tea, farm-grown dried curry leaves and a handmade moringa soap bar, packed together in Truganina. A small gift for neighbours, teachers, colleagues or a thank-you.",
+};
+
+function displayBenefit(p) {
+  return DISPLAY_BENEFIT[p.id] || p.benefit;
+}
+
+function displayDetail(p) {
+  return DISPLAY_BENEFIT[p.id] || p.detail || p.benefit;
+}
+
 function productCard(p, priority = false, opts = {}) {
   const was =
     !opts.hideWas && p.was && p.was > p.price ? ` <s>${money(p.was)}</s>` : "";
@@ -1435,7 +1449,7 @@ function productCard(p, priority = false, opts = {}) {
     <div class="product-card-body">
       <h3><a href="${href}" style="color:inherit;text-decoration:none">${esc(opts.title || p.name)}</a></h3>
       ${opts.showVariant ? `<p class="product-card-variant">${esc(p.variant)}</p>` : ""}
-      <p class="benefit">${esc(p.benefit)}</p>
+      <p class="benefit">${esc(displayBenefit(p))}</p>
       <p class="price">${money(p.price)}${p.unit ? ` <span style="font-weight:400;color:var(--color-text-secondary);font-size:14px">${esc(p.unit)}</span>` : ""}${was}</p>
       <button class="btn btn-primary" type="button" data-add="${productPayload(p)}" data-label="Add to cart">Add to cart</button>
     </div>
@@ -1838,7 +1852,7 @@ function christmasGiftSection() {
   ];
   return `<section class="section christmas-gifts" id="christmas-gifts" aria-labelledby="christmas-gifts-heading">
   <div class="wrap">
-    <div class="christmas-head"><div><p class="kicker">Christmas gifting</p><h2 id="christmas-gifts-heading">A thoughtful gift, simply packed.</h2></div></div>
+    <div class="christmas-head"><div><p class="kicker">Gift boxes</p><h2 id="christmas-gifts-heading">A thoughtful gift, simply packed.</h2></div></div>
     <div class="christmas-grid">${gifts.map(({id, copy}) => {
       const product = PRODUCTS.find(p => p.id === id);
       return `<article class="christmas-card"><a class="christmas-card__media" href="${product.href}"><img src="${product.image}" ${cardSrcset(product.image, "(max-width: 599px) 104px, 144px")} alt="${esc(id === "diwali-gift-box" ? "Darjeeling tea included in the Christmas Gift Box" : product.name)}" width="144" height="144" loading="lazy"></a><div class="christmas-card__body"><h3><a href="${product.href}"><span>${esc(product.name)}</span><span class="christmas-price">${money(product.price)}</span></a></h3><p>${copy}</p><a class="christmas-shop-link" href="${product.href}">Shop ${esc(product.name)} <span aria-hidden="true">→</span></a></div></article>`;
@@ -2580,6 +2594,22 @@ function moringaSubscribeWaitlist(visible) {
   </div>`;
 }
 
+const DELIVERED_COST_UNITS = { "curry-leaves": "pouch", "black-tea": "pack", "moringa-soap": "bar", "diwali-gift-box": "box" };
+// Soap has a variant select, so only its postage line (refreshed by site.js) is shown, not a one-pack total.
+const DELIVERED_TOTAL_IDS = new Set(["curry-leaves", "black-tea", "diwali-gift-box"]);
+
+function pdpDeliveredCostHtml(product) {
+  const unit = DELIVERED_COST_UNITS[product.id];
+  if (!unit) return "";
+  const details = deliveredCostDetails(product);
+  const whole = n => `$${Number.isInteger(n) ? n : n.toFixed(2)}`;
+  if (details.rate === null) return `<p class="purchase-note" data-pdp-postage>AU postage is calculated in your cart. Free on orders from ${whole(details.threshold)}.</p>`;
+  const postage = `<p class="purchase-note" data-pdp-postage>One-pack AU postage ${money(details.rate)}. Free on orders from ${whole(details.threshold)}.</p>`;
+  if (!DELIVERED_TOTAL_IDS.has(product.id) || !details.underThreshold) return postage;
+  return `${postage}
+            <p class="purchase-note pdp-delivered-cost" data-delivery-cost>One ${unit} delivered in Australia: ${money(product.price + details.rate)}. Add ${whole(details.remaining)} more to your cart for free shipping. Your cart shows the exact total.</p>`;
+}
+
 function pdpPage(slug, d) {
   const p = d.product;
   const canonicalPath = d.canonicalPath || (slug === "diwali-gift-box" ? "/products/christmas-gift-box/" : `/products/${slug}/`);
@@ -2802,7 +2832,7 @@ function pdpPage(slug, d) {
           <div class="pdp-proof-strip" aria-label="Proof and reviews">
             <a class="pdp-proof-rating" href="#reviews">${stars()}<span>12 Google reviews</span></a>
           </div>
-          ${slug === "moringa-powder" ? "" : `<p class="pdp-intro"${freezeHero ? "" : " data-pdp-intro"}>${esc(p.detail || p.benefit)}</p>`}
+          ${slug === "moringa-powder" ? "" : `<p class="pdp-intro"${freezeHero ? "" : " data-pdp-intro"}>${esc(displayDetail(p))}</p>`}
           ${variantSelect}
           ${packChoices}
           ${variantHint}
@@ -2818,7 +2848,7 @@ function pdpPage(slug, d) {
             <div class="pdp-actions">
               <button class="btn btn-primary btn-block" type="button" data-add="${productPayload(buyProduct)}" data-label="Add to cart">Add to cart</button>
             </div>
-            ${slug === "moringa-powder" ? `<p class="purchase-note" data-pdp-postage>One-pack AU postage ${money(auSoloShippingRate(buyProduct.weight))}. Free on orders from $49.</p>` : ""}
+            ${slug === "moringa-powder" ? `<p class="purchase-note" data-pdp-postage>One-pack AU postage ${money(auSoloShippingRate(buyProduct.weight))}. Free on orders from $49.</p>` : pdpDeliveredCostHtml(buyProduct)}
             ${factsLine}
           </div>
           ${otherBundles}
@@ -3909,7 +3939,7 @@ function melbournePage() {
 
         <section class="city-local-section city-gifting" id="christmas-melbourne" aria-labelledby="christmas-melbourne-heading">
           <div class="wrap city-gift-grid">
-            <div><p class="city-local-kicker">A little something to share</p><h2 id="christmas-melbourne-heading">Christmas gifts in Melbourne</h2><p>Darjeeling tea, farm-grown curry leaves and handmade soap. Three thoughtful favourites, packed together for $20.</p><a class="btn btn-primary" href="${diwaliHref}">Explore the $20 Christmas gift box</a></div>
+            <div><p class="city-local-kicker">A little something to share</p><h2 id="christmas-melbourne-heading">Small gifts in Melbourne</h2><p>Darjeeling tea, farm-grown curry leaves and handmade soap. Three thoughtful favourites, packed together for $20.</p><a class="btn btn-primary" href="${diwaliHref}">Explore the $20 gift box</a></div>
             <div class="city-gift-note"><p>Prefer to collect? <a href="/contact">Arrange pickup from Truganina</a>. For team or community gifts, contact us with quantities and dates.</p></div>
           </div>
         </section>
@@ -4216,7 +4246,7 @@ function journalIndex(articles, opts = {}) {
         <p class="lede">${topicFilter
           ? `Every ${esc(topicFilter.name.toLowerCase())} guide, in one place.`
           : "Clear answers about choosing, using and storing our products—from the team that grows and manufactures our moringa and curry leaves."}</p>
-        ${topicFilter ? "" : `<p class="purchase-note">Christmas gifts: <a href="/products/christmas-gift-box/">$20 Christmas gift box</a></p>`}
+        ${topicFilter ? "" : `<p class="purchase-note">Gift ideas: <a href="/products/christmas-gift-box/">$20 tea, curry leaves and soap gift box</a></p>`}
         <form class="journal-search" role="search" data-journal-search-form>
           <label for="journal-search">What would you like to know?</label>
           <div class="journal-search-box">

@@ -5570,6 +5570,8 @@ select {
 .blog-shop-price span { color: var(--color-text-secondary, #586358); }
 .blog-shop-link, .blog-shop-all { display: inline-flex; align-items: center; min-height: 44px; font-size: 14px; text-underline-offset: 3px; }
 .blog-product-sidebar .blog-shop-context, .blog-product-sidebar .blog-shop-postage { font-size: 13px; line-height: 1.6; color: var(--color-text-secondary, #586358); margin: 12px 0; }
+.blog-product-sidebar [data-blog-card-postage] { margin: 4px 0 8px; }
+.blog-product-sidebar .blog-shop-add { min-height: 44px; padding: 8px 16px; font-size: 14px; margin-right: 12px; }
 @media (max-width: 1100px) {
   .article-layout { grid-template-columns: minmax(0, 1fr); }
   .blog-product-sidebar { padding-top: 0; }
@@ -5587,6 +5589,7 @@ select {
   article > [data-mobile-buying-guide] .blog-shop-product { grid-template-columns: 64px minmax(0, 1fr); max-width: none; gap: 12px; margin: 12px 0 0; }
   article > [data-mobile-buying-guide] .blog-shop-image img { width: 64px; height: 64px; }
   article > [data-mobile-buying-guide] .blog-shop-postage { margin: 0 0 12px; }
+  article > [data-mobile-buying-guide] [data-blog-card-postage] { margin: 4px 0 8px; }
 }
 
 /* Pack choices remain visible without opening a menu. */

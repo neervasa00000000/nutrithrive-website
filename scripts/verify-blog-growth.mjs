@@ -1,8 +1,9 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-import { applyBlogShop, blogShopProducts, mobileBuyingGuides } from './lib/blog-product-sidebar.mjs';
-import { PRODUCTS } from '../storefront/js/data.js';
+import { applyBlogShop, blogCardPilot, blogShopProducts, mobileBuyingGuides } from './lib/blog-product-sidebar.mjs';
+import { PRODUCTS, auSoloShippingRate } from '../storefront/js/data.js';
+import { deliveredCostDetails } from '../storefront/delivered-cost.mjs';
 let count = 0;
 for (const file of fs.readdirSync('site/blog').filter(f => f.endsWith('.html'))) {
   const html = fs.readFileSync(`site/blog/${file}`, 'utf8');
@@ -17,7 +18,19 @@ for (const file of fs.readdirSync('site/blog').filter(f => f.endsWith('.html')))
   }
   assert.equal((html.match(/nt-blog-shop:start/g) || []).length, 1, `${slug}: repeated sidebar`);
   assert.equal(applyBlogShop(html, slug), html, `${slug}: sidebar must survive repeated builds without accumulating markup`);
-  assert.ok(block.includes('Free AU shipping from $49'), `${slug}: shipping disclosure`);
+  const pilot = blogCardPilot.has(slug);
+  assert.equal(block.includes('data-blog-card-pilot'), pilot, `${slug}: product card pilot is limited to the listed buyer-intent articles`);
+  assert.equal((block.match(/data-add=/g) || []).length, pilot ? blogShopProducts(slug).length : 0, `${slug}: one Add to cart per pilot product, none elsewhere`);
+  assert.ok(block.includes(pilot ? 'Free on orders from $49' : 'Free AU shipping from $49'), `${slug}: shipping disclosure`);
+  if (pilot) {
+    for (const id of blogShopProducts(slug)) {
+      const p = PRODUCTS.find(p => p.id === id);
+      const rate = deliveredCostDetails(p).rate;
+      assert.equal(rate, auSoloShippingRate(p.weight), `${slug}: card postage matches the cart calculator`);
+      assert.ok(block.includes(`One-pack AU postage $${rate.toFixed(2)}`), `${slug}: one-pack postage`);
+      assert.doesNotMatch(block, /moringa-powder|moringa-400g|moringa-200g|combo-pack|gift-pack/, `${slug}: no ingestible moringa in the pilot card`);
+    }
+  }
   for (const [, src] of block.matchAll(/<img[^>]+src="([^"]+)"/g)) {
     assert.ok(src.startsWith('/assets/images/product_webp/'), `${slug}: approved product folder`);
     assert.ok(fs.existsSync(path.join('site', src)), `${slug}: sidebar image missing`);
@@ -26,7 +39,7 @@ for (const file of fs.readdirSync('site/blog').filter(f => f.endsWith('.html')))
   for (const id of (blogShopProducts(slug).length ? blogShopProducts(slug) : ['moringa-soap'])) {
     const p = PRODUCTS.find(p => p.id === id);
     assert.ok(block.includes(`href="${p.href}"`));
-    assert.ok(block.includes(`$${p.price.toFixed(2)} AUD`));
+    assert.ok(block.includes(pilot ? `$${p.price.toFixed(2)} <span>` : `$${p.price.toFixed(2)} AUD`));
   }
   count++;
 }

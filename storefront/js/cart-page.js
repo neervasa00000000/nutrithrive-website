@@ -280,12 +280,13 @@ function renderCart() {
       })
       .join("");
     const ship = shippingFor(items, sub);
+    const freeShipRemaining = Math.max(0, Math.round((auFreeShip() - sub) * 100) / 100);
     summary.innerHTML = `
     <h2>Order summary</h2>
     <div class="summary-row"><span>Subtotal</span><span>${money(sub)}</span></div>
     <div class="summary-row"><span>Shipping</span><span>${ship === 0 ? "Free" : money(ship)}</span></div>
     <div class="summary-row total"><span>Estimated total</span><span>${money(sub + ship)}</span></div>
-    <p class="cart-shipping-note">Free Australian shipping on orders from ${money(auFreeShip())}.</p>
+    <p class="cart-shipping-note" data-free-ship-remaining="${freeShipRemaining.toFixed(2)}">${freeShipRemaining > 0 ? `Add ${shipAwayLabel(freeShipRemaining)} more for free Australian shipping. Free on orders from ${money(auFreeShip())}.` : "Your order ships free within Australia."}</p>
     <a class="btn btn-primary btn-block cart-checkout" href="${checkoutPath()}">Continue to secure checkout <span aria-hidden="true">→</span></a>
     <div class="cart-mobile-checkout" aria-label="Mobile checkout">
       <a class="btn btn-primary btn-block cart-checkout" href="${checkoutPath()}">Checkout · ${money(sub + ship)}</a>
