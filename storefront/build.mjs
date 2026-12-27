@@ -313,11 +313,11 @@ const ARTICLE_SEO_OVERRIDES = {
     heroCaptionHtml: `<p class="article-hero-credit"><em>Photo: Pexels</em></p>`,
   },
   "dried-curry-leaves-australia-guide": {
-    title: "Dried Curry Leaves at Coles, Woolworths & Aldi (2026)",
-    description: "Do Coles or Woolworths sell dried curry leaves? What we found on 9 Nov 2026, Indian grocer prices, and whole dried leaves posted anywhere in Australia.",
+    title: "Curry Leaves at Coles, Woolworths & Aldi: Fresh or Dried?",
+    description: "Coles lists a 10g fresh curry leaf punnet. See what Coles, Woolworths and Aldi stock, and whole dried curry leaves, 30g for $7, posted from Melbourne.",
     h1: "Dried curry leaves in Australia: Coles, Woolworths, Aldi and Indian grocers",
-    ogTitle: "Dried Curry Leaves at Coles, Woolworths & Aldi (2026)",
-    ogDescription: "Do Coles or Woolworths sell dried curry leaves? What we found on 9 Nov 2026, Indian grocer prices, and whole dried leaves posted anywhere in Australia.",
+    ogTitle: "Curry Leaves at Coles, Woolworths & Aldi: Fresh or Dried?",
+    ogDescription: "Coles lists a 10g fresh curry leaf punnet. See what Coles, Woolworths and Aldi stock, and whole dried curry leaves, 30g for $7, posted from Melbourne.",
     ledeHtml: "Coles, Woolworths and Aldi online checks on 9 November 2026: who lists dried curry leaves, what Indian grocers charge, and a whole-leaf pantry pouch from Truganina.",
     articleSection: "Curry leaves",
   },
@@ -1236,7 +1236,7 @@ function productGuideLinks(slug) {
 }
 
 function growthProductBody(slug) {
-  return {"curry-leaves": "<section><h2>Dried kadi patta vs fresh curry leaves</h2><p>Our 30g pack contains dried whole curry leaves. Fresh supermarket punnets are smaller and contain water, so compare the format as well as the pack weight.</p></section><details><summary>Do you sell curry leaf powder?</summary><p>We sell whole dried leaves only, not curry leaf powder.</p></details>", "diwali-gift-box": "<details><summary>Do you ship Christmas gift boxes Australia-wide?</summary><p>Yes, Australia-wide. For delivery before Christmas, order by 2pm on Mon 21 Dec for Victoria, Fri 18 Dec for metro NSW, ACT, Qld, SA and Tas, Thu 17 Dec for WA and Tue 15 Dec for NT (one business day before Australia Post's last Parcel Post dates, so a 2pm order can still lodge by 2:30pm; regional areas need a few extra days).</p></details><details><summary>Is this a good Indian gift box for friends?</summary><p>It brings together Darjeeling tea, curry leaves from our family farm in Gujarat and soap handmade in Australia. Check your friend’s preferences before choosing.</p></details>", "gift-pack": "", "black-tea": "<section><h2>Loose leaf tea Melbourne (Truganina pickup by arrangement)</h2><p>Our Darjeeling black tea comes in a 100g pack. Order online for delivery or contact us to arrange pickup from Ridley Place, Truganina VIC 3029.</p></section>", "moringa-soap": "<section><h2>Handmade soap Melbourne</h2><p>We handmake our moringa and lavender soap in Australia and pack orders in Truganina. Arrange local pickup or order for delivery.</p></section>"}[slug] || "";
+  return {"curry-leaves": "<section><h2>Dried kadi patta vs fresh curry leaves</h2><p>Our 30g pack contains dried whole curry leaves. Fresh supermarket punnets are smaller and contain water, so compare the format as well as the pack weight.</p></section><details><summary>Do you sell curry leaf powder?</summary><p>We sell whole dried leaves only, not curry leaf powder.</p></details>", "diwali-gift-box": "<details><summary>Do you ship Christmas gift boxes Australia-wide?</summary><p>Yes, Australia-wide.</p></details><details><summary>Is this a good Indian gift box for friends?</summary><p>It brings together Darjeeling tea, curry leaves from our family farm in Gujarat and soap handmade in Australia. Check your friend’s preferences before choosing.</p></details>", "gift-pack": "", "black-tea": "<section><h2>Loose leaf tea Melbourne (Truganina pickup by arrangement)</h2><p>Our Darjeeling black tea comes in a 100g pack. Order online for delivery or contact us to arrange pickup from Ridley Place, Truganina VIC 3029.</p></section>", "moringa-soap": "<section><h2>Handmade soap Melbourne</h2><p>We handmake our moringa and lavender soap in Australia and pack orders in Truganina. Arrange local pickup or order for delivery.</p></section>"}[slug] || "";
 }
 
 function faqDetails(faqs) {
@@ -1842,7 +1842,6 @@ function christmasGiftSection() {
       const product = PRODUCTS.find(p => p.id === id);
       return `<article class="christmas-card"><a class="christmas-card__media" href="${product.href}"><img src="${product.image}" ${cardSrcset(product.image, "(max-width: 599px) 104px, 144px")} alt="${esc(id === "diwali-gift-box" ? "Darjeeling tea included in the Christmas Gift Box" : product.name)}" width="144" height="144" loading="lazy"></a><div class="christmas-card__body"><h3><a href="${product.href}"><span>${esc(product.name)}</span><span class="christmas-price">${money(product.price)}</span></a></h3><p>${copy}</p><a class="christmas-shop-link" href="${product.href}">Shop ${esc(product.name)} <span aria-hidden="true">→</span></a></div></article>`;
     }).join("")}</div>
-    <details class="christmas-delivery"><summary>Christmas delivery dates</summary><div><p>For Christmas delivery, order by the date for your destination. Regional and rural addresses may need more time.</p><dl class="christmas-cutoffs"><div><dt>VIC</dt><dd>Mon 21 Dec</dd></div><div><dt>Metro NSW, ACT, QLD, SA &amp; TAS</dt><dd>Fri 18 Dec</dd></div><div><dt>WA</dt><dd>Thu 17 Dec</dd></div><div><dt>NT</dt><dd>Tue 15 Dec</dd></div></dl><p><a href="/shipping">Shipping information</a></p></div></details>
   </div>
 </section>`;
 }
@@ -1891,7 +1890,6 @@ function homepage() {
     <a class="home-gift-photo" href="/products/gift-pack/"><img src="${PRODUCTS.find(p => p.id === "gift-pack").image}" ${cardSrcset(PRODUCTS.find(p => p.id === "gift-pack").image, "(max-width: 760px) 112px, 240px")} alt="Gift Pack with moringa powder, curry leaves, Darjeeling tea and handmade soap" width="240" height="240" loading="lazy"></a>
     <div class="home-gift-copy"><p class="kicker">Thoughtful gifting</p><h2 id="home-gifts-heading">Good things, together.</h2>
       <div class="home-gift-options"><a href="/products/gift-pack/"><strong>Gift Pack · ${money(PRODUCTS.find(p => p.id === "gift-pack").price)}</strong><span>Moringa, tea, curry leaves &amp; soap <span aria-hidden="true">→</span></span></a><a href="/products/christmas-gift-box/"><strong>Christmas Gift Box · ${money(PRODUCTS.find(p => p.id === "diwali-gift-box").price)}</strong><span>Tea, curry leaves &amp; soap <span aria-hidden="true">→</span></span></a></div>
-      <details class="christmas-delivery"><summary>Christmas delivery dates</summary><div><p>Order by Mon 21 Dec for VIC; Fri 18 Dec for metro NSW, ACT, QLD, SA and TAS; Thu 17 Dec for WA; Tue 15 Dec for NT. Regional and rural addresses may need more time.</p><a href="/shipping">Delivery information →</a></div></details>
     </div>
   </div>
 </section>
@@ -2106,7 +2104,7 @@ const PDP = {
       [
         "Do Woolworths and Coles sell curry leaves?",
         {
-          html: `On 5 Oct 2026, Coles listed a 10g fresh punnet, and Woolworths a 5g fresh punnet and a 5g dried pack. Stock varies. See <a href="/blog/dried-curry-leaves-australia-guide">Where to buy curry leaves in Australia</a>.`,
+          html: `On 9 November 2026, Coles listed a 10g fresh punnet and no dried pack, and Woolworths listed a 5g fresh punnet and a 5g dried pack. Stock varies. Our whole dried curry leaves are 30g for $7, posted Australia-wide from Melbourne. See our <a href="/blog/dried-curry-leaves-australia-guide">guide to curry leaves at Coles, Woolworths and Aldi</a>.`,
         },
       ],
       [
@@ -2276,7 +2274,7 @@ const PDP = {
     current: "Shop",
     product: PRODUCTS.find((p) => p.id === "diwali-gift-box"),
     intro:
-      "Our Christmas gift box brings together three things people use after the wrapping paper is gone: 100g of Darjeeling loose leaf black tea from a family farm in Darjeeling, 30g of whole dried curry leaves from our farm in Gujarat, and a 95g moringa and lavender soap bar we handmake in Australia. There's no moringa powder in this box. We pack it in Truganina, Melbourne, ready to give to family, hosts, neighbours, teachers or colleagues. Order by Fri 18 Dec for Christmas delivery to metro areas. Order before 2pm on a weekday for same-day dispatch, posted Australia-wide or picked up in Truganina by arrangement.",
+      "Our Christmas gift box brings together three things people use after the wrapping paper is gone: 100g of Darjeeling loose leaf black tea from a family farm in Darjeeling, 30g of whole dried curry leaves from our farm in Gujarat, and a 95g moringa and lavender soap bar we handmake in Australia. There's no moringa powder in this box. We pack it in Truganina, Melbourne, ready to give to family, hosts, neighbours, teachers or colleagues. Order before 2pm on a weekday for same-day dispatch, posted Australia-wide or picked up in Truganina by arrangement.",
     proofs: [
       "No moringa powder",
       "Handmade soap",
@@ -2369,10 +2367,6 @@ const PDP = {
         {
           html: `Yes, the <a href="/products/christmas-gift-box/">Christmas Gift Box</a>.`,
         },
-      ],
-      [
-        "Until when can I order for Christmas?",
-        "For delivery before Christmas, order by 2pm on Mon 21 Dec for Melbourne and Victoria, Fri 18 Dec for metro NSW, ACT, Qld, SA and Tas, Thu 17 Dec for WA and Tue 15 Dec for NT. These are one business day before Australia Post's last Parcel Post dates from Victoria, so a 2pm order can still lodge by 2:30pm; regional areas need a few extra days.",
       ],
       ["Gift message?", "Add a note at checkout or email us after you order."],
       ["Bulk orders?", "Contact us with numbers, postcodes and dates."],
@@ -3770,8 +3764,6 @@ function melbournePage() {
   const diwaliHref = "/products/christmas-gift-box/";
   const powder100Href = "/products/moringa-powder/100g/";
   const leavesGuideHref = r.article("where-to-buy-moringa-leaves-australia");
-  const christmasOrderLine =
-    "Order by Mon 21 Dec for Christmas delivery in Melbourne.";
   const faqs = [
     [
       "Where can I buy curry leaves in Melbourne?",
@@ -3780,7 +3772,6 @@ function melbournePage() {
     ["Do you sell fresh curry leaves?", "No, only dried."],
     ["Can I pick up?", "Yes, from Truganina by arrangement."],
     ["How long is delivery?", "Usually 1 to 3 business days after dispatch."],
-    ["When should I order for Christmas?", christmasOrderLine],
     ["Do you have handmade soap in Melbourne?", "Yes, $7 for a 95g bar."],
     [
       "Do you sell moringa powder in Melbourne?",
@@ -3860,7 +3851,7 @@ function melbournePage() {
         <section class="city-local-section city-gifting" id="christmas-melbourne" aria-labelledby="christmas-melbourne-heading">
           <div class="wrap city-gift-grid">
             <div><p class="city-local-kicker">A little something to share</p><h2 id="christmas-melbourne-heading">Christmas gifts in Melbourne</h2><p>Darjeeling tea, farm-grown curry leaves and handmade soap. Three thoughtful favourites, packed together for $20.</p><a class="btn btn-primary" href="${diwaliHref}">Explore the $20 Christmas gift box</a></div>
-            <div class="city-gift-note"><h3>Christmas delivery</h3><p>${esc(christmasOrderLine)}</p><p>Prefer to collect? <a href="/contact">Arrange pickup from Truganina</a>. For team or community gifts, contact us with quantities and dates.</p></div>
+            <div class="city-gift-note"><p>Prefer to collect? <a href="/contact">Arrange pickup from Truganina</a>. For team or community gifts, contact us with quantities and dates.</p></div>
           </div>
         </section>
 
@@ -4166,7 +4157,7 @@ function journalIndex(articles, opts = {}) {
         <p class="lede">${topicFilter
           ? `Every ${esc(topicFilter.name.toLowerCase())} guide, in one place.`
           : "Clear answers about choosing, using and storing our products—from the team that grows and manufactures our moringa and curry leaves."}</p>
-        ${topicFilter ? "" : `<p class="purchase-note">Christmas gifts: <a href="/products/christmas-gift-box/">$20 Christmas gift box</a> · Order by Fri 18 Dec for Christmas delivery to metro areas.</p>`}
+        ${topicFilter ? "" : `<p class="purchase-note">Christmas gifts: <a href="/products/christmas-gift-box/">$20 Christmas gift box</a></p>`}
         <form class="journal-search" role="search" data-journal-search-form>
           <label for="journal-search">What would you like to know?</label>
           <div class="journal-search-box">
