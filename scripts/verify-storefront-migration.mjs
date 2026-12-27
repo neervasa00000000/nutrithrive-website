@@ -458,7 +458,7 @@ for (const rel of [
   if (html && !articleHasSubstantialProse(html)) errors.push(`${rel}: article prose is missing or too short`);
 }
 const teaHtml = read("products/black-tea/index.html");
-if (teaHtml && !teaHtml.includes("<title>Darjeeling Loose Leaf Tea 100g, $7.50 | NutriThrive</title>")) {
+if (teaHtml && !teaHtml.includes("<title>Darjeeling Loose Leaf Black Tea 100g | $7.50 Australia</title>")) {
   errors.push("products/black-tea/index.html: title not updated");
 }
 const curryHtml = read("products/curry-leaves/index.html");

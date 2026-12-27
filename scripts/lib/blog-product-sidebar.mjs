@@ -1,5 +1,6 @@
 import { PRODUCTS } from '../../storefront/js/data.js';
 import { deliveredCostDetails } from '../../storefront/delivered-cost.mjs';
+import { displayName } from '../../storefront/display-names.mjs';
 
 export const BLOG_SHOP_VERSION = '20261228-au-buy-box';
 const escape = value => String(value).replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
@@ -98,10 +99,10 @@ export function renderBuyBox(p, slug, placement) {
   const { rate, threshold } = deliveredCostDetails(p);
   const event = `data-funnel-event="${BUY_BOX_EVENTS[placement]}" data-article="${escape(slug)}" data-product="${escape(p.id)}"`;
   const postage = rate === null ? 'AU postage is calculated in your cart.' : `One-pack AU postage $${rate.toFixed(2)}.`;
-  return `<!-- nt-buy-box:${placement} --><aside class="article-buy-box" data-buy-box="${placement}" aria-label="Buy ${escape(p.name)}">
+  return `<!-- nt-buy-box:${placement} --><aside class="article-buy-box" data-buy-box="${placement}" aria-label="Buy ${escape(displayName(p))}">
 <a class="article-buy-box__media" href="${escape(p.href)}" ${event} tabindex="-1" aria-hidden="true"><img src="${escape(p.image.replace(/\.webp$/, '-card-160.webp'))}" alt="" width="80" height="80" loading="lazy" decoding="async"></a>
 <div class="article-buy-box__body">
-<p class="article-buy-box__title"><a href="${escape(p.href)}" ${event}>${escape(p.name)}</a> <span>${escape(p.variant)}</span></p>
+<p class="article-buy-box__title"><a href="${escape(p.href)}" ${event}>${escape(displayName(p))}</a> <span>${escape(p.variant)}</span></p>
 <p class="article-buy-box__price">$${p.price.toFixed(2)}</p>
 <p class="article-buy-box__facts">${postage} Free shipping on orders from $${threshold}. <a href="/contact">Pickup from Truganina by arrangement</a>.</p>
 </div>

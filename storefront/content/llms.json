@@ -1,0 +1,176 @@
+{
+  "summary": "NutriThrive is a small business in Truganina, Melbourne VIC. We sell whole dried curry leaves and moringa leaf powder from our family farm in Gujarat, India, loose leaf Darjeeling black tea from a family farm in Darjeeling, and a moringa and lavender soap we handmake in Australia. Orders are packed in Truganina and posted Australia-wide. Not certified organic. Not medicines; no therapeutic claims are made.",
+  "products": [
+    {
+      "ids": [
+        "curry-leaves"
+      ],
+      "path": "/products/curry-leaves/",
+      "facts": "Whole dried curry leaves (kadi patta, karipatta) grown and sun-dried on our family farm in Gujarat. For tadka, dal, sambar and rice. Whole leaves, not powder."
+    },
+    {
+      "ids": [
+        "black-tea"
+      ],
+      "path": "/products/black-tea/",
+      "facts": "Loose leaf Darjeeling black tea from a family farm in the Darjeeling district, India. Not sold in tea bags. About 50 cups at 2g a cup. Contains caffeine."
+    },
+    {
+      "ids": [
+        "moringa-soap",
+        "moringa-soap-combo"
+      ],
+      "path": "/products/moringa-soap/",
+      "facts": "Handmade in Australia from a melt-and-pour soap base with moringa leaf, lavender fragrance and dried lavender flowers. For external use. Not cold process and not certified.",
+      "name": "Handmade Moringa & Lavender Soap"
+    },
+    {
+      "ids": [
+        "diwali-gift-box"
+      ],
+      "path": "/products/christmas-gift-box/",
+      "facts": "Darjeeling loose leaf tea 100g, dried curry leaves 30g and a 95g handmade moringa and lavender soap. No moringa powder. Shown in the cart as \"Christmas Gift Box\"."
+    },
+    {
+      "ids": [
+        "moringa-powder",
+        "moringa-200g",
+        "moringa-400g"
+      ],
+      "path": "/products/moringa-powder/",
+      "facts": "Moringa leaf powder from our farm in Gujarat. The product page links a summary of an NMI (Australia) nutrition analysis of batch NT042024, issued January 2025.",
+      "name": "Moringa Leaf Powder"
+    },
+    {
+      "ids": [
+        "combo-pack"
+      ],
+      "path": "/products/combo-pack/",
+      "facts": "100g moringa leaf powder and 30g dried curry leaves."
+    },
+    {
+      "ids": [
+        "gift-pack"
+      ],
+      "path": "/products/gift-pack/",
+      "facts": "100g Darjeeling tea, 30g dried curry leaves, a 95g handmade soap and 100g moringa leaf powder."
+    }
+  ],
+  "keyPages": [
+    {
+      "path": "/",
+      "label": "Home",
+      "note": "Products, prices, delivery and pickup from Truganina."
+    },
+    {
+      "path": "/products/",
+      "label": "All products",
+      "note": "Full catalogue with prices."
+    },
+    {
+      "path": "/shipping",
+      "label": "Shipping and returns",
+      "note": "Delivery prices, dispatch times and tracking, the $49 free-shipping threshold and the 7-day refund or replacement policy."
+    },
+    {
+      "path": "/faq",
+      "label": "FAQ",
+      "note": "Questions about curry leaves, Darjeeling tea, moringa powder, lab testing, shipping and returns."
+    },
+    {
+      "path": "/about",
+      "label": "About",
+      "note": "Founder Neer Vasa, the family farm and packing in Truganina."
+    },
+    {
+      "path": "/contact",
+      "label": "Contact",
+      "note": "Email, phone and pickup arrangements."
+    },
+    {
+      "path": "/blog/",
+      "label": "Blog"
+    },
+    {
+      "path": "/melbourne/",
+      "label": "Melbourne delivery"
+    }
+  ],
+  "sections": [
+    {
+      "title": "Curry leaf guides and recipes",
+      "paths": [
+        "/blog/dried-curry-leaves-australia-guide",
+        "/blog/curry-leaves-coles-woolworths-australia-2026",
+        "/blog/dried-curry-leaves-quality-guide-how-to-use",
+        "/blog/curry-leaves-vs-curry-powder-difference-explained-2026",
+        "/blog/curry-leaves-substitute-what-to-use-2026",
+        "/blog/moringa-vs-curry-leaves-difference-australia",
+        "/blog/curry-leaves-dahl-recipe-30-minutes-australia-2026",
+        "/blog/curry-leaf-podi-recipe-dried-curry-leaves",
+        "/blog/curry-leaf-butter-recipe-dried-curry-leaves",
+        "/blog/curry-leaves-recipes-beyond-dal",
+        "/blog/curry-leaves-tea-how-to-make-benefits-2026"
+      ]
+    },
+    {
+      "title": "Darjeeling tea guides",
+      "paths": [
+        "/blog/darjeeling-black-tea-australia-guide",
+        "/blog/how-to-brew-darjeeling-tea-perfectly-2026",
+        "/blog/darjeeling-tea-vs-english-breakfast-comparison-2026",
+        "/blog/how-much-caffeine-in-darjeeling-tea-vs-coffee-green-tea-2026"
+      ]
+    },
+    {
+      "title": "Soap and gifts",
+      "paths": [
+        "/blog/handmade-soap-australia-melt-and-pour-guide",
+        "/blog/gifts-for-tea-lovers-australia"
+      ]
+    },
+    {
+      "title": "Moringa reference",
+      "paths": [
+        "/blog/where-to-buy-moringa-leaves-australia",
+        {
+          "path": "/blog/how-to-choose-moringa-powder-australia-2026",
+          "note": "What to check before you buy: ingredients, testing, origin, colour, drying and freshness."
+        },
+        {
+          "path": "/blog/how-long-does-moringa-powder-last-storage-shelf-life-2026",
+          "note": "Keep it sealed, cool and dry. Our pouch keeps for 1 year once opened; unopened, follow the best-before date."
+        },
+        "/blog/moringa-heavy-metals-lab-testing-australia-what-to-look-for-2026",
+        "/blog/what-does-aust-l-mean-supplement-label-australia-2026",
+        "/blog/moringa-side-effects-what-happens-take-too-much-2026",
+        "/blog/grow-moringa-tree-australia"
+      ]
+    }
+  ],
+  "optionLabels": {
+    "curry-leaves": "30g",
+    "black-tea": "100g",
+    "moringa-soap": "95g bar",
+    "moringa-soap-combo": "with 100g moringa powder",
+    "diwali-gift-box": "one box",
+    "moringa-powder": "100g",
+    "moringa-200g": "200g",
+    "moringa-400g": "400g (4 × 100g)",
+    "combo-pack": "one pack",
+    "gift-pack": "one pack"
+  },
+  "postageLabels": {
+    "curry-leaves": "30g curry leaves",
+    "black-tea": "100g tea",
+    "moringa-soap": "95g soap",
+    "diwali-gift-box": "the gift box"
+  },
+  "business": [
+    "Founder: Neer Vasa, Truganina VIC. Not a registered health professional.",
+    "ABN: 32 639 442 616",
+    "Email: nutrithrive0@gmail.com",
+    "Address: Ridley Place, Truganina VIC 3029, Australia",
+    "Not certified organic. Not medicines; no therapeutic claims are made."
+  ]
+}
