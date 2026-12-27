@@ -610,6 +610,15 @@ window.NT_BLOG_ARTICLES = [
     "image": "/assets/images/product_webp/moringa-powder-texture.webp"
   },
   {
+    "slug": "moringa-powder-100g-200g-400g-which-pack-size",
+    "title": "Moringa Powder 100g, 200g or 400g: Which Pack Size to Buy",
+    "seoTitle": "Moringa Powder Pack Sizes: 100g, 200g or 400g, Which to Buy",
+    "description": "Moringa powder comes in a 100g pouch for $11, a 200g pouch for $22 and a 400g pack of four 100g pouches for $40. What each size is and how to choose.",
+    "category": "Moringa",
+    "href": "/blog/moringa-powder-100g-200g-400g-which-pack-size",
+    "image": "/assets/images/product_webp/moringa-powder-texture.webp"
+  },
+  {
     "slug": "why-always-tired-nutritional-deficiencies-australia-2026",
     "title": "Always tired? Nutrition causes worth checking",
     "description": "Nutrition-related reasons for feeling tired all the time, including iron, B12 and vitamin D, and which tests to ask your GP about.",
