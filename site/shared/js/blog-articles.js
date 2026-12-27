@@ -93,6 +93,15 @@ window.NT_BLOG_ARTICLES = [
     "image": "/assets/images/product_webp/dried-curry-leaves-texture.webp"
   },
   {
+    "slug": "buy-dried-curry-leaves-online-australia-30g",
+    "title": "Buy Dried Curry Leaves Online in Australia: 30g Whole Leaves for $7",
+    "seoTitle": "Buy Dried Curry Leaves Online Australia: 30g Whole Leaves, $7",
+    "description": "Buy whole dried curry leaves online in Australia: NutriThrive 30g for $7, whole leaves not powder, packed in Melbourne and posted Australia-wide.",
+    "category": "Curry Leaves",
+    "href": "/blog/buy-dried-curry-leaves-online-australia-30g",
+    "image": "/assets/images/product_webp/dried-curry-leaves-texture.webp"
+  },
+  {
     "slug": "curry-leaf-podi-recipe-dried-curry-leaves",
     "title": "Curry leaf podi with dried leaves",
     "description": "Make curry leaf podi from dried curry leaves: roasted dal, chilli and garlic ground into a powder for rice, idli and dosa. Keeps for weeks.",
@@ -158,6 +167,13 @@ window.NT_BLOG_ARTICLES = [
     "href": "/blog/darjeeling-black-tea-australia-guide"
   },
   {
+    "slug": "loose-leaf-black-tea-australia-darjeeling-buying-guide",
+    "title": "Buy Loose Leaf Black Tea in Australia: Darjeeling, 100g for $7.50",
+    "description": "Looking for loose leaf black tea in Australia? NutriThrive Darjeeling loose leaf black tea is 100g for $7.50, about 50 cups, posted from Melbourne.",
+    "category": "Wellness",
+    "href": "/blog/loose-leaf-black-tea-australia-darjeeling-buying-guide"
+  },
+  {
     "slug": "darjeeling-tea-vs-english-breakfast-comparison-2026",
     "title": "Darjeeling vs English Breakfast Tea: Taste & Choosing",
     "description": "Darjeeling or English Breakfast? Compare flavour, milk, brewing and buying options in Australia, with a clear route to Coles and Woolworths shopping information.",
@@ -219,6 +235,13 @@ window.NT_BLOG_ARTICLES = [
     "description": "Choose a tea gift by budget, brewing equipment and taste. Compare a $7.50 loose leaf pack and $20 gift box, with Australian postage shown separately.",
     "category": "Wellness",
     "href": "/blog/gifts-for-tea-lovers-australia"
+  },
+  {
+    "slug": "christmas-gift-box-vs-gift-pack-which-to-buy",
+    "title": "Christmas Gift Box or Gift Pack: Which One to Buy",
+    "description": "Christmas Gift Box $20 or Gift Pack $35? Both have Darjeeling tea, curry leaves and soap. The Gift Pack adds 100g moringa powder. Compare contents and prices.",
+    "category": "Wellness",
+    "href": "/blog/christmas-gift-box-vs-gift-pack-which-to-buy"
   },
   {
     "slug": "glp-1-ozempic-nutrition-gaps-what-to-eat-2026",
@@ -616,6 +639,24 @@ window.NT_BLOG_ARTICLES = [
     "description": "Moringa powder comes in a 100g pouch for $11, a 200g pouch for $22 and a 400g pack of four 100g pouches for $40. What each size is and how to choose.",
     "category": "Moringa",
     "href": "/blog/moringa-powder-100g-200g-400g-which-pack-size",
+    "image": "/assets/images/product_webp/moringa-powder-texture.webp"
+  },
+  {
+    "slug": "nutrithrive-bundles-combo-pack-and-gift-pack",
+    "title": "NutriThrive Bundles: Which Combo or Gift Pack to Buy",
+    "seoTitle": "NutriThrive Bundles Compared: Combo Pack, Powder Bundles, Gift Pack",
+    "description": "Compare NutriThrive bundles: Premium Combo Pack $17, moringa powder and soap $17, and the four-product Gift Pack $35, with what each costs bought separately.",
+    "category": "Moringa",
+    "href": "/blog/nutrithrive-bundles-combo-pack-and-gift-pack",
+    "image": "/assets/images/product_webp/moringa-curry-leaves-combo-main.webp"
+  },
+  {
+    "slug": "nutrithrive-shipping-delivery-pickup-australia",
+    "title": "NutriThrive Shipping and Delivery in Australia: Free from $49",
+    "seoTitle": "NutriThrive Shipping: Free AU Delivery from $49, Rates and Pickup",
+    "description": "NutriThrive shipping explained: free AU shipping from $49, postage by parcel weight below $49, dispatch times, delivery estimates, Truganina pickup and returns.",
+    "category": "Moringa",
+    "href": "/blog/nutrithrive-shipping-delivery-pickup-australia",
     "image": "/assets/images/product_webp/moringa-powder-texture.webp"
   },
   {
