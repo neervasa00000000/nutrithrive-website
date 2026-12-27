@@ -1,6 +1,6 @@
 import { PRODUCTS } from '../../storefront/js/data.js';
 
-export const BLOG_SHOP_VERSION = '20261205-au-buying-path-2';
+export const BLOG_SHOP_VERSION = '20261223-blog-layout-3';
 const escape = value => String(value).replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
 
 export function blogShopProducts(slug) {
@@ -41,7 +41,22 @@ export function renderBlogShop(slug) {
 
 export function applyBlogShop(html, slug) {
   if (!html.includes('class="wrap article-layout"') || !html.includes('</article>')) return html;
-  const block = `<!-- nt-blog-shop:start -->${renderBlogShop(slug)}<!-- nt-blog-shop:end -->`;
+  html = html.replace(/<aside class="article-sidebar"[\s\S]*?<\/aside>/g, '');
+  // Native disclosure keeps long contents lists available without delaying the answer.
+  if (!html.includes('class="article-contents"')) {
+    html = html.replace(/<nav class="article-toc"[\s\S]*?<\/nav>/,
+      nav => `<details class="article-contents"><summary>On this page</summary>${nav}</details>`);
+  }
+  // Reuse the curated navigation rather than adding a second set of recommendations.
+  // The asset pass also applies this shell to preserved articles, without rewriting prose.
+  let related = html.match(/<nav class="article-related"[\s\S]*?<\/nav>/)?.[0] || '';
+  // This preserved article's old recommendations were unrelated buying guides.
+  // Update its navigation only; leave its protected editorial content intact.
+  if (slug === 'moringa-calm-mind-stress-brain-fog-cortisol-science-2026') {
+    related = `<nav class="article-related" aria-labelledby="related-${slug}"><p class="kicker">Continue with</p><h2 id="related-${slug}">Related reading</h2><ul><li><a href="/blog/gut-brain-connection-digestion-mood-mental-health-2026" data-funnel-event="article_context_link_click" data-article="${slug}">The gut-brain connection: digestion and mood</a></li></ul></nav>`;
+  }
+  html = html.replace(/<nav class="article-related"[\s\S]*?<\/nav>/g, '');
+  const block = `<!-- nt-blog-shop:start --><div class="blog-support-rail">${renderBlogShop(slug)}${related}</div><!-- nt-blog-shop:end -->`;
   if (html.includes('<!-- nt-blog-shop:start -->')) {
     html = html.replace(/<!-- nt-blog-shop:start -->[\s\S]*?<!-- nt-blog-shop:end -->/g, block);
   } else {

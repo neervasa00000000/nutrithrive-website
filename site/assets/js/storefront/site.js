@@ -1053,11 +1053,11 @@ function bindArticleShopPlacement() {
   if (contents.closest('article').querySelector('.article-quick-product, .article-next-step')) return;
   const anchor = document.createComment('article-shop-desktop-position');
   panel.before(anchor);
-  const compact = window.matchMedia('(max-width: 1100px)');
+  const compact = window.matchMedia('(max-width: 960px)');
   const sync = () => {
     // Do not move a keyboard user's focused link while resizing.
     if (panel.contains(document.activeElement)) return;
-    if (compact.matches) contents.before(panel);
+    if (compact.matches) (contents.closest('.article-contents') || contents).before(panel);
     else anchor.after(panel);
   };
   sync();
