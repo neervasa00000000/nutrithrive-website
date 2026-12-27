@@ -395,6 +395,28 @@
     "image": "/assets/images/product_webp/dried-curry-leaves-texture.webp",
     "ctaHtml": "<p class=\"article-next-step\"><a href=\"/products/curry-leaves/\">Dried curry leaves, 30g for $7</a></p>"
   },
+  "curry-leaf-butter-recipe-dried-curry-leaves": {
+    "title": "Curry Leaf Butter Recipe with Dried Curry Leaves for Summer",
+    "h1": "Curry Leaf Butter for Summer Barbecues",
+    "description": "Make curry leaf butter with dried curry leaves, then melt it over corn, prawns, fish and barbecue bread. A summer recipe for Australian kitchens.",
+    "bylineHtml": "By <a href=\"/about#founder\" rel=\"author\">Neer Vasa, NutriThrive founder</a> · Published <time datetime=\"2026-12-27\">27 December 2026</time>",
+    "shortAnswerHtml": "<div class=\"answer-box\"><p><strong>Short answer</strong></p><p>Curry leaf butter is softened butter mixed with curry leaves that have been crisped in a little butter, cooled and crumbled. Roll it into a log, chill it, then slice coins onto hot corn, prawns, fish, bread or potatoes.</p><p>Dried curry leaves work well. Crisp them over low heat and take them off while they are still green, because leaves that turn dark brown taste bitter. You can make it with <a href=\"/products/curry-leaves/\">whole dried curry leaves, 30g for $7</a>.</p></div>",
+    "source": "new-blogs/curry-leaf-butter-recipe-dried-curry-leaves.html",
+    "published": "2026-12-27",
+    "modified": "2026-12-27",
+    "faqs": [
+      ["Can I make curry leaf butter with dried curry leaves?", "Yes. Crisp the dried leaves in a little butter over low heat, let them cool, crumble them and mix them into softened butter. Dried leaves crisp faster than fresh ones, so keep the heat low and take them off while they are still green."],
+      ["Why did my curry leaves turn bitter?", "They were probably fried too long or too hot. Curry leaves taste bitter once they turn dark brown. Keep the heat low and take the pan off the heat while the leaves are still green and crisp."],
+      ["Can I freeze curry leaf butter?", "Yes. Wrap the log well, or freeze slices on baking paper and then bag them, and take out only what you need."],
+      ["What can I put curry leaf butter on?", "Corn on the cob, barbecue prawns, grilled fish, barbecue bread, crisp potatoes, roast vegetables, scrambled eggs and plain rice. Anywhere a slice of butter can melt over hot food."],
+      ["Can I use curry powder instead of curry leaves?", "Not for this recipe. Curry powder is a spice blend with a different flavour. Curry leaf butter gets its aroma from the leaves themselves."],
+      ["Do I need garlic in curry leaf butter?", "No. Garlic is optional. Leave it out for a milder butter, or add it when you cook instead of mixing it into the log."]
+    ],
+    "disclaimerHtml": "",
+    "category": "Curry leaves",
+    "image": "/assets/images/product_webp/dried-curry-leaves-texture.webp",
+    "ctaHtml": "<p class=\"article-next-step\"><a href=\"/products/curry-leaves/\">Dried curry leaves, 30g for $7</a></p>"
+  },
   "how-to-use-moringa-powder-indian-cooking": {
     "title": "How to Use Moringa Powder in Indian Cooking: 6 Everyday Recipes",
     "h1": "How to Use Moringa Powder in Indian Cooking",
