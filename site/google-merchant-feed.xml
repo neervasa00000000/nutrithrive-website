@@ -7,7 +7,7 @@
     <item>
       <g:id>moringa-powder-100g</g:id>
       <g:title>NutriThrive Moringa Powder 100g</g:title>
-      <g:description>Farm-grown, sun-dried moringa leaf powder. NMI lab-tested in Australia and packed in Truganina.</g:description>
+      <g:description>Farm-grown, sun-dried moringa leaf powder. Packed in Truganina, with a published NMI nutrition analysis.</g:description>
       <g:link>https://nutrithrive.com.au/products/moringa-powder/100g/</g:link>
       <g:image_link>https://nutrithrive.com.au/assets/images/product_webp/moringa-powder-100g-main.webp</g:image_link>
       <g:availability>in_stock</g:availability>
@@ -24,7 +24,7 @@
     <item>
       <g:id>moringa-powder-200g</g:id>
       <g:title>NutriThrive Moringa Powder 200g</g:title>
-      <g:description>Farm-grown, sun-dried moringa leaf powder. NMI lab-tested in Australia and packed in Truganina.</g:description>
+      <g:description>Farm-grown, sun-dried moringa leaf powder. Packed in Truganina, with a published NMI nutrition analysis.</g:description>
       <g:link>https://nutrithrive.com.au/products/moringa-powder/200g/</g:link>
       <g:image_link>https://nutrithrive.com.au/assets/images/product_webp/moringa-powder-texture.webp</g:image_link>
       <g:availability>in_stock</g:availability>
@@ -41,7 +41,7 @@
     <item>
       <g:id>moringa-powder-400g</g:id>
       <g:title>NutriThrive Moringa Powder 400g</g:title>
-      <g:description>Four 100g pouches of farm-grown, sun-dried moringa leaf powder. NMI lab-tested in Australia and packed in Truganina.</g:description>
+      <g:description>Four 100g pouches of farm-grown, sun-dried moringa leaf powder. Packed in Truganina, with a published NMI nutrition analysis.</g:description>
       <g:link>https://nutrithrive.com.au/products/moringa-powder/</g:link>
       <g:image_link>https://nutrithrive.com.au/assets/images/product_webp/moringa-powder-400g-bundle-main.webp</g:image_link>
       <g:availability>in_stock</g:availability>
@@ -138,8 +138,8 @@
     </item>
     <item>
       <g:id>diwali-gift-box</g:id>
-      <g:title>NutriThrive Christmas Gift Box: Darjeeling Tea, Curry Leaves and Soap</g:title>
-      <g:description>Darjeeling tea, farm-grown dried curry leaves and a handmade moringa soap bar, packed together in Truganina as a Christmas gift box for neighbours, teachers and colleagues.</g:description>
+      <g:title>NutriThrive Tea, Curry Leaf &amp; Soap Gift Box: Darjeeling Tea, Curry Leaves and Handmade Soap</g:title>
+      <g:description>Darjeeling tea, farm-grown dried curry leaves and a handmade moringa soap bar, packed together in Truganina as a gift box for neighbours, teachers and colleagues.</g:description>
       <g:link>https://nutrithrive.com.au/products/christmas-gift-box/</g:link>
       <g:image_link>https://nutrithrive.com.au/assets/images/product_webp/christmas-gift-box-main.webp</g:image_link>
       <g:availability>in_stock</g:availability>

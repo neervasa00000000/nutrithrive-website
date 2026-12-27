@@ -37,8 +37,8 @@ const REPLACEMENTS = [
   },
   {
     file: 'buy-moringa-powder-australia/index.html',
-    from: '15 Europe Street, Truganina. Sydney and Brisbane usually 2–4 days; Perth 3–5.',
-    to: '15 Europe Street, Truganina. Metro delivery is usually a few business days — see our <a href="/shipping">shipping page</a> or your <a href="/melbourne/">local delivery guide</a>.',
+    from: 'Ridley Place, Truganina. Sydney and Brisbane usually 2–4 days; Perth 3–5.',
+    to: 'Ridley Place, Truganina. Metro delivery is usually a few business days — see our <a href="/shipping">shipping page</a> or your <a href="/melbourne/">local delivery guide</a>.',
   },
   {
     file: 'pages/shipping/shipping-returns.html',

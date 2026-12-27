@@ -1,9 +1,12 @@
 import fs from "node:fs";
-import { applyBlogShop, BLOG_SHOP_VERSION } from "../scripts/lib/blog-product-sidebar.mjs";
+import { applyBlogShop, BLOG_SHOP_VERSION, renderBuyBox } from "../scripts/lib/blog-product-sidebar.mjs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { execFileSync } from "node:child_process";
+import vm from "node:vm";
 import { PRODUCTS, REVIEWS, auSoloShippingRate, costNote, shippingCostNote } from "./js/data.js";
+import { deliveredCostDetails } from "./delivered-cost.mjs";
+import { displayLabel, displayName } from "./display-names.mjs";
 
 for (const product of PRODUCTS) {
   if (!product.image.startsWith("/assets/images/product_webp/")) throw new Error(`Product image must be in product_webp: ${product.id}`);
@@ -30,11 +33,11 @@ const ROOT = path.resolve(__dirname, "..");
 const SITE = path.join(ROOT, "site");
 const OUT = __dirname;
 const ASSET_VERSION = "20261205-au-buying-path-2";
-const SITE_ASSET_VERSION = "20261223-blog-layout-3";
+const SITE_ASSET_VERSION = "20261228-blog-layout";
 const FONT_ASSET_VERSION = "20260831-7";
 const PAYMENT_ASSET_VERSION = "20261204-purchase-ack";
 const THANK_YOU_ASSET_VERSION = "20261204-purchase-ack";
-const SHOPPING_ASSET_VERSION = "20261202-unified-shopping";
+const SHOPPING_ASSET_VERSION = "20261228-free-ship-remaining";
 const HOME_ASSET_VERSION = "20261204-solid-structure";
 const CSS_ASSET_VERSION = "20261208-moringa-pack-choice";
 const CART_CSS_ASSET_VERSION = "20261023-engagement-1";
@@ -281,8 +284,8 @@ const ARTICLE_SEO_OVERRIDES = {
     ogTitle: "Diwali Hampers in Australia: Under $50, Posted AU-Wide",
     ogDescription: "Hamper types, real price ranges, a $20 tea, curry leaf and soap box, and order-by dates so your Diwali hamper arrives before Sun 8 Nov.",
     articleSection: "Curry leaves",
-    ledeHtml: "A buyer's guide to Diwali hampers in Australia: the main hamper types, what they cost, what to check before you pay, and when to order. Diwali was on Sunday 8 November. Our $20 Diwali Gift Box (Darjeeling tea, curry leaves and a handmade soap) is now sold as our Christmas Gift Box, for neighbours, teachers and colleagues.",
-    heroAlt: "NutriThrive Christmas Gift Box items: Darjeeling black tea, dried curry leaves and moringa lavender soap",
+    ledeHtml: "A buyer's guide to Diwali hampers in Australia: the main hamper types, what they cost, what to check before you pay, and when to order. Diwali was on Sunday 8 November. Our $20 Diwali Gift Box (Darjeeling tea, curry leaves and a handmade soap) is now sold as our Tea, Curry Leaf & Soap Gift Box, for neighbours, teachers and colleagues.",
+    heroAlt: "NutriThrive gift box items: Darjeeling black tea, dried curry leaves and moringa lavender soap",
     heroImage: "/assets/images/blog/diwali-hampers-australia-hero.webp",
     ogImage: "/assets/images/og/diwali-hampers-australia-1200.jpg",
   },
@@ -313,12 +316,12 @@ const ARTICLE_SEO_OVERRIDES = {
     heroCaptionHtml: `<p class="article-hero-credit"><em>Photo: Pexels</em></p>`,
   },
   "dried-curry-leaves-australia-guide": {
-    title: "Dried Curry Leaves at Coles, Woolworths & Aldi (2026)",
-    description: "Do Coles or Woolworths sell dried curry leaves? What we found on 9 Nov 2026, Indian grocer prices, and whole dried leaves posted anywhere in Australia.",
-    h1: "Dried curry leaves in Australia: Coles, Woolworths, Aldi and Indian grocers",
-    ogTitle: "Dried Curry Leaves at Coles, Woolworths & Aldi (2026)",
-    ogDescription: "Do Coles or Woolworths sell dried curry leaves? What we found on 9 Nov 2026, Indian grocer prices, and whole dried leaves posted anywhere in Australia.",
-    ledeHtml: "Coles, Woolworths and Aldi online checks on 9 November 2026: who lists dried curry leaves, what Indian grocers charge, and a whole-leaf pantry pouch from Truganina.",
+    title: "Buy Dried Curry Leaves in Australia: Whole Leaf Guide",
+    description: "How to buy whole dried curry leaves online in Australia: pack size, colour, storage, delivered cost and pickup, plus dated Coles, Woolworths and Aldi checks.",
+    h1: "Buying dried curry leaves in Australia: whole leaves online, grocers and supermarkets",
+    ogTitle: "Buy Dried Curry Leaves in Australia: Whole Leaf Guide",
+    ogDescription: "How to buy whole dried curry leaves online in Australia: pack size, colour, storage, delivered cost and pickup, plus dated Coles, Woolworths and Aldi checks.",
+    ledeHtml: "How to choose whole dried curry leaves online by pack size, colour and delivered cost, with Indian grocer prices and Coles, Woolworths and Aldi checks dated 9 November 2026.",
     articleSection: "Curry leaves",
   },
   "darjeeling-black-tea-australia-guide": {
@@ -1027,14 +1030,14 @@ const ARTICLE_CONVERSION_PATHS = {
   },
   "diwali-hampers-australia": {
     kicker: "A practical next step",
-    title: "Christmas Gift Box",
+    title: "Tea, Curry Leaf & Soap Gift Box",
     body: "Sending a few? Three boxes come to $60 and ship free Australia-wide.",
-    cta: "Choose your Christmas Gift Boxes",
+    cta: "Choose your gift boxes",
   },
   "how-to-choose-moringa-powder-australia-2026": {
     kicker: "Apply the checklist",
     title: "Our farm-grown moringa powder",
-    body: "Grown on our farm, sun-dried, NMI lab-tested in Australia and packed in Truganina. Start at $11 for 100g.",
+    body: "Grown on our farm, sun-dried and packed in Truganina, with a published NMI nutrition analysis. Start at $11 for 100g.",
     cta: "our moringa powder",
     links: [["Use the eight-point quality checklist", "verify-moringa-quality-premium-buyers-checklist-2026"]],
     methodology: true,
@@ -1042,7 +1045,7 @@ const ARTICLE_CONVERSION_PATHS = {
   "where-to-buy-moringa-leaves-australia": {
     kicker: "Prefer powder to hunting for leaves?",
     title: "Our moringa leaf powder",
-    body: "Grown on our farm, sun-dried, NMI lab-tested in Australia and packed in Truganina. Start at $11 for 100g.",
+    body: "Grown on our farm, sun-dried and packed in Truganina, with a published NMI nutrition analysis. Start at $11 for 100g.",
     cta: "Shop moringa powder",
     links: [["Ways to use moringa powder in everyday food", "how-to-add-moringa-to-diet"]],
     methodology: true,
@@ -1118,9 +1121,9 @@ const ARTICLE_CONVERSION_PATHS = {
   },
   "diwali-gift-guide-curry-leaves-tea-australia": {
     kicker: "Ready Diwali hamper",
-    title: "Christmas gift box — tea, curry leaves & soap",
+    title: "Gift box: tea, curry leaves and soap",
     body: "Darjeeling tea, dried curry leaves from our farm and a handmade moringa soap, packed together in Truganina. Ready to give for Diwali.",
-    cta: "Shop Christmas gift box",
+    cta: "Shop the gift box",
     links: [
       ["Where to buy dried curry leaves", "dried-curry-leaves-australia-guide"],
       ["How to brew Darjeeling tea", "how-to-brew-darjeeling-tea-perfectly-2026"],
@@ -1171,7 +1174,7 @@ function journalProduct(article) {
 
 function journalCta(article, product) {
   if (article.slug === "fathers-day-gift-under-40") return "Shop Gift Pack, $35";
-  if (article.slug === "diwali-gift-guide-curry-leaves-tea-australia" || article.slug === "diwali-hampers-australia") return "Shop Christmas gift box";
+  if (article.slug === "diwali-gift-guide-curry-leaves-tea-australia" || article.slug === "diwali-hampers-australia") return "Shop the gift box";
   if (article.slug === "curry-leaves-substitute-what-to-use-2026") return "Shop dried curry leaves";
   if (article.slug === "dried-curry-leaves-quality-guide-how-to-use") return "Shop dried curry leaves";
   if (article.slug === "how-to-brew-darjeeling-tea-perfectly-2026") return "Shop Darjeeling black tea";
@@ -1236,7 +1239,7 @@ function productGuideLinks(slug) {
 }
 
 function growthProductBody(slug) {
-  return {"curry-leaves": "<section><h2>Dried kadi patta vs fresh curry leaves</h2><p>Our 30g pack contains dried whole curry leaves. Fresh supermarket punnets are smaller and contain water, so compare the format as well as the pack weight.</p></section><details><summary>Do you sell curry leaf powder?</summary><p>We sell whole dried leaves only, not curry leaf powder.</p></details>", "diwali-gift-box": "<details><summary>Do you ship Christmas gift boxes Australia-wide?</summary><p>Yes, Australia-wide. For delivery before Christmas, order by 2pm on Mon 21 Dec for Victoria, Fri 18 Dec for metro NSW, ACT, Qld, SA and Tas, Thu 17 Dec for WA and Tue 15 Dec for NT (one business day before Australia Post's last Parcel Post dates, so a 2pm order can still lodge by 2:30pm; regional areas need a few extra days).</p></details><details><summary>Is this a good Indian gift box for friends?</summary><p>It brings together Darjeeling tea, curry leaves from our family farm in Gujarat and soap handmade in Australia. Check your friend’s preferences before choosing.</p></details>", "gift-pack": "", "black-tea": "<section><h2>Loose leaf tea Melbourne (Truganina pickup by arrangement)</h2><p>Our Darjeeling black tea comes in a 100g pack. Order online for delivery or contact us to arrange pickup from Ridley Place, Truganina VIC 3029.</p></section>", "moringa-soap": "<section><h2>Handmade soap Melbourne</h2><p>We handmake our moringa and lavender soap in Australia and pack orders in Truganina. Arrange local pickup or order for delivery.</p></section>"}[slug] || "";
+  return {"curry-leaves": "<section><h2>Dried kadi patta vs fresh curry leaves</h2><p>Our 30g pack contains dried whole curry leaves. Fresh supermarket punnets are smaller and contain water, so compare the format as well as the pack weight.</p></section><details><summary>Do you sell curry leaf powder?</summary><p>We sell whole dried leaves only, not curry leaf powder.</p></details>", "diwali-gift-box": "<details><summary>Do you ship the gift box Australia-wide?</summary><p>Yes, Australia-wide.</p></details><details><summary>Is this a good Indian gift box for friends?</summary><p>It brings together Darjeeling tea, curry leaves from our family farm in Gujarat and soap handmade in Australia. Check your friend’s preferences before choosing.</p></details>", "gift-pack": "", "black-tea": "<section><h2>Loose leaf tea Melbourne (Truganina pickup by arrangement)</h2><p>Our Darjeeling black tea comes in a 100g pack. Order online for delivery or contact us to arrange pickup from Ridley Place, Truganina VIC 3029.</p></section>", "moringa-soap": "<section><h2>Handmade soap Melbourne</h2><p>We handmake our moringa and lavender soap in Australia and pack orders in Truganina. Arrange local pickup or order for delivery.</p></section>"}[slug] || "";
 }
 
 function faqDetails(faqs) {
@@ -1374,14 +1377,14 @@ const MORINGA_SIZE_PAGES = {
     variantId: "moringa-powder",
     title: "Moringa Powder 100g Australia | $11 | NutriThrive",
     description:
-      "Buy NutriThrive moringa powder 100g for $11. Sun-dried, NMI lab tested, packed in Truganina. Free AU shipping from $49.",
+      "Buy NutriThrive moringa powder 100g for $11. Sun-dried, NMI nutrition analysis published, packed in Truganina. Free AU shipping from $49.",
     h1: "Moringa Powder 100g",
   },
   "200g": {
     variantId: "moringa-200g",
     title: "Moringa Powder 200g Australia | $22 | NutriThrive",
     description:
-      "Buy NutriThrive moringa powder 200g for $22. Sun-dried, NMI lab tested, packed in Truganina. Free AU shipping from $49.",
+      "Buy NutriThrive moringa powder 200g for $22. Sun-dried, NMI nutrition analysis published, packed in Truganina. Free AU shipping from $49.",
     h1: "Moringa Powder 200g",
   },
 };
@@ -1422,19 +1425,32 @@ function productImagePreload(image, sizes) {
   return `<link rel="preload" as="image" href="${image}" ${responsive} fetchpriority="high">`;
 }
 
+// Page copy only. data.js text also feeds the Merchant feed and cart catalogue, which stay unchanged.
+const DISPLAY_BENEFIT = {
+  "diwali-gift-box": "Darjeeling tea, farm-grown dried curry leaves and a handmade moringa soap bar, packed together in Truganina. A small gift for neighbours, teachers, colleagues or a thank-you.",
+};
+
+function displayBenefit(p) {
+  return DISPLAY_BENEFIT[p.id] || p.benefit;
+}
+
+function displayDetail(p) {
+  return DISPLAY_BENEFIT[p.id] || p.detail || p.benefit;
+}
+
 function productCard(p, priority = false, opts = {}) {
   const was =
     !opts.hideWas && p.was && p.was > p.price ? ` <s>${money(p.was)}</s>` : "";
   const href = shopHref(p);
   const responsive = cardSrcset(p.image, "(max-width: 760px) calc((100vw - 52px) / 2), (max-width: 1100px) 30vw, 316px");
   return `<article class="product-card">
-    <a class="product-card-media" href="${href}" aria-label="${esc(p.name)} ${esc(p.variant)}">
-      <img src="${p.image}" ${responsive ? `${responsive} ` : ""}alt="${esc(p.name)} ${esc(p.variant)} product" width="1254" height="1254" ${priority ? 'loading="eager" fetchpriority="high"' : 'loading="lazy"'}>
+    <a class="product-card-media" href="${href}" aria-label="${esc(displayLabel(p))}">
+      <img src="${p.image}" ${responsive ? `${responsive} ` : ""}alt="${esc(displayLabel(p))} product" width="1254" height="1254" ${priority ? 'loading="eager" fetchpriority="high"' : 'loading="lazy"'}>
     </a>
     <div class="product-card-body">
-      <h3><a href="${href}" style="color:inherit;text-decoration:none">${esc(opts.title || p.name)}</a></h3>
+      <h3><a href="${href}" style="color:inherit;text-decoration:none">${esc(opts.title || displayName(p))}</a></h3>
       ${opts.showVariant ? `<p class="product-card-variant">${esc(p.variant)}</p>` : ""}
-      <p class="benefit">${esc(p.benefit)}</p>
+      <p class="benefit">${esc(displayBenefit(p))}</p>
       <p class="price">${money(p.price)}${p.unit ? ` <span style="font-weight:400;color:var(--color-text-secondary);font-size:14px">${esc(p.unit)}</span>` : ""}${was}</p>
       <button class="btn btn-primary" type="button" data-add="${productPayload(p)}" data-label="Add to cart">Add to cart</button>
     </div>
@@ -1646,7 +1662,7 @@ function applyLivePaths(html) {
 
 function homeFooter(r) {
   const groups = [
-    ["Shop", [[r.shop, "All products"], ["/products/moringa-powder/", "Moringa powder"], ["/products/black-tea/", "Darjeeling tea"], ["/products/curry-leaves/", "Curry leaves"], ["/products/moringa-soap/", "Handmade soap"], ["/products/christmas-gift-box/", "Christmas Gift Box"], ["/products/gift-pack/", "Gift Pack"]]],
+    ["Shop", [[r.shop, "All products"], ["/products/moringa-powder/", "Moringa powder"], ["/products/black-tea/", "Darjeeling tea"], ["/products/curry-leaves/", "Curry leaves"], ["/products/moringa-soap/", "Handmade soap"], ["/products/christmas-gift-box/", "Tea, Curry Leaf & Soap Gift Box"], ["/products/gift-pack/", "Gift Pack"]]],
     ["Help & information", [[r.about, "Our story"], [r.contact, "Contact"], [r.shipping, "Shipping & returns"], [r.faq, "FAQ"], [r.journal, "Blog"], [r.privacy, "Privacy policy"], ["/pages/newsletter/", "Newsletter"]]],
     ["Delivery across Australia", [["/melbourne/", "Melbourne"], ["/moringa-sydney/", "Sydney"], ["/moringa-brisbane/", "Brisbane"], ["/moringa-perth/", "Perth"], ["/moringa-adelaide/", "Adelaide"]]],
   ];
@@ -1837,12 +1853,11 @@ function christmasGiftSection() {
   ];
   return `<section class="section christmas-gifts" id="christmas-gifts" aria-labelledby="christmas-gifts-heading">
   <div class="wrap">
-    <div class="christmas-head"><div><p class="kicker">Christmas gifting</p><h2 id="christmas-gifts-heading">A thoughtful gift, simply packed.</h2></div></div>
+    <div class="christmas-head"><div><p class="kicker">Gift boxes</p><h2 id="christmas-gifts-heading">A thoughtful gift, simply packed.</h2></div></div>
     <div class="christmas-grid">${gifts.map(({id, copy}) => {
       const product = PRODUCTS.find(p => p.id === id);
-      return `<article class="christmas-card"><a class="christmas-card__media" href="${product.href}"><img src="${product.image}" ${cardSrcset(product.image, "(max-width: 599px) 104px, 144px")} alt="${esc(id === "diwali-gift-box" ? "Darjeeling tea included in the Christmas Gift Box" : product.name)}" width="144" height="144" loading="lazy"></a><div class="christmas-card__body"><h3><a href="${product.href}"><span>${esc(product.name)}</span><span class="christmas-price">${money(product.price)}</span></a></h3><p>${copy}</p><a class="christmas-shop-link" href="${product.href}">Shop ${esc(product.name)} <span aria-hidden="true">→</span></a></div></article>`;
+      return `<article class="christmas-card"><a class="christmas-card__media" href="${product.href}"><img src="${product.image}" ${cardSrcset(product.image, "(max-width: 599px) 104px, 144px")} alt="${esc(id === "diwali-gift-box" ? `Darjeeling tea included in the ${displayName(product)}` : displayName(product))}" width="144" height="144" loading="lazy"></a><div class="christmas-card__body"><h3><a href="${product.href}"><span>${esc(displayName(product))}</span><span class="christmas-price">${money(product.price)}</span></a></h3><p>${copy}</p><a class="christmas-shop-link" href="${product.href}">Shop ${esc(product.name)} <span aria-hidden="true">→</span></a></div></article>`;
     }).join("")}</div>
-    <details class="christmas-delivery"><summary>Christmas delivery dates</summary><div><p>For Christmas delivery, order by the date for your destination. Regional and rural addresses may need more time.</p><dl class="christmas-cutoffs"><div><dt>VIC</dt><dd>Mon 21 Dec</dd></div><div><dt>Metro NSW, ACT, QLD, SA &amp; TAS</dt><dd>Fri 18 Dec</dd></div><div><dt>WA</dt><dd>Thu 17 Dec</dd></div><div><dt>NT</dt><dd>Tue 15 Dec</dd></div></dl><p><a href="/shipping">Shipping information</a></p></div></details>
   </div>
 </section>`;
 }
@@ -1890,8 +1905,7 @@ function homepage() {
   <div class="wrap home-gifts-layout">
     <a class="home-gift-photo" href="/products/gift-pack/"><img src="${PRODUCTS.find(p => p.id === "gift-pack").image}" ${cardSrcset(PRODUCTS.find(p => p.id === "gift-pack").image, "(max-width: 760px) 112px, 240px")} alt="Gift Pack with moringa powder, curry leaves, Darjeeling tea and handmade soap" width="240" height="240" loading="lazy"></a>
     <div class="home-gift-copy"><p class="kicker">Thoughtful gifting</p><h2 id="home-gifts-heading">Good things, together.</h2>
-      <div class="home-gift-options"><a href="/products/gift-pack/"><strong>Gift Pack · ${money(PRODUCTS.find(p => p.id === "gift-pack").price)}</strong><span>Moringa, tea, curry leaves &amp; soap <span aria-hidden="true">→</span></span></a><a href="/products/christmas-gift-box/"><strong>Christmas Gift Box · ${money(PRODUCTS.find(p => p.id === "diwali-gift-box").price)}</strong><span>Tea, curry leaves &amp; soap <span aria-hidden="true">→</span></span></a></div>
-      <details class="christmas-delivery"><summary>Christmas delivery dates</summary><div><p>Order by Mon 21 Dec for VIC; Fri 18 Dec for metro NSW, ACT, QLD, SA and TAS; Thu 17 Dec for WA; Tue 15 Dec for NT. Regional and rural addresses may need more time.</p><a href="/shipping">Delivery information →</a></div></details>
+      <div class="home-gift-options"><a href="/products/gift-pack/"><strong>Gift Pack · ${money(PRODUCTS.find(p => p.id === "gift-pack").price)}</strong><span>Moringa, tea, curry leaves &amp; soap <span aria-hidden="true">→</span></span></a><a href="/products/christmas-gift-box/"><strong>${esc(displayName(PRODUCTS.find(p => p.id === "diwali-gift-box")))} · ${money(PRODUCTS.find(p => p.id === "diwali-gift-box").price)}</strong><span>Tea, curry leaves &amp; soap <span aria-hidden="true">→</span></span></a></div>
     </div>
   </div>
 </section>
@@ -1907,7 +1921,7 @@ function shopPage() {
   const otherProducts = PRODUCTS.filter((p) => !moringaIds.has(p.id));
   return layout({
     title: desk.title || "Shop Curry Leaves, Darjeeling Tea, Soap & Moringa",
-    description: desk.description || "Farm-grown curry leaves $7, Darjeeling tea $7.50, handmade soap $7, moringa from $11, $20 Christmas Gift Box. Packed in Truganina. Free AU shipping from $49.",
+    description: desk.description || "Farm-grown curry leaves $7, Darjeeling tea $7.50, handmade soap $7, moringa from $11, $20 tea, curry leaf and soap gift box. Packed in Truganina. Free AU shipping from $49.",
     canonicalPath: shopPath,
     current: "Shop",
     preserveTitle: true,
@@ -1969,7 +1983,7 @@ const PDP = {
   "moringa-powder": {
     title: "Moringa Powder Australia $11 / 100g | NutriThrive",
     description:
-      "Buy moringa powder Australia: $11, 100% leaf powder, NMI lab-tested in Australia, free AU shipping from $49. Shop the 100g pouch.",
+      "Buy moringa powder Australia: $11, 100% leaf powder, NMI nutrition analysis published, free AU shipping from $49. Shop the 100g pouch.",
     forceSeo: true,
     current: "Moringa",
     h1: "Moringa Powder Australia",
@@ -1986,7 +2000,7 @@ const PDP = {
       "moringa-soap-combo": `Powder + soap · ${shortMoney(PRODUCTS.find((item) => item.id === "moringa-soap-combo").price)} · 100g moringa + 95g bar`,
     },
     intro:
-      "Moringa leaf powder from our family farm in Gujarat, India. Sun-dried, tested by NMI in Australia, and packed by us in Truganina, Melbourne.",
+      "Moringa leaf powder from our family farm in Gujarat, India. Sun-dried, with a published NMI (Australia) nutrition analysis, and packed by us in Truganina, Melbourne.",
     freezeHeroCopy: true,
     proofs: [
       "100% moringa leaf. Nothing added.",
@@ -2027,7 +2041,7 @@ const PDP = {
       [
         "Is NutriThrive moringa powder tested in Australia?",
         {
-          html: `Yes. Our moringa powder is NMI lab-tested in Australia. <a href="/documents/nutrithrive-lab-report-summary.pdf">Read the lab summary PDF</a> on this page. Packed in Truganina, VIC.`,
+          html: `Yes. We publish an NMI (Australia) nutrition analysis of our moringa powder, batch NT042024. <a href="/documents/nutrithrive-lab-report-summary.pdf">Read the lab summary PDF</a> on this page. Packed in Truganina, VIC.`,
         },
       ],
       [
@@ -2044,7 +2058,7 @@ const PDP = {
       ],
       [
         "Are you certified?",
-        "Farm-grown, not certified organic. Our leaf is tested by NMI. If certification matters to you, buy a certified brand and compare the price per 100g and the lab paperwork.",
+        "Farm-grown, not certified organic. We publish an NMI nutrition analysis of one batch. If certification matters to you, buy a certified brand and compare the price per 100g and the lab paperwork.",
       ],
       [
         "Does NutriThrive offer free shipping?",
@@ -2106,7 +2120,7 @@ const PDP = {
       [
         "Do Woolworths and Coles sell curry leaves?",
         {
-          html: `On 5 Oct 2026, Coles listed a 10g fresh punnet, and Woolworths a 5g fresh punnet and a 5g dried pack. Stock varies. See <a href="/blog/dried-curry-leaves-australia-guide">Where to buy curry leaves in Australia</a>.`,
+          html: `On 9 November 2026, Coles listed a 10g fresh punnet and no dried pack, and Woolworths listed a 5g fresh punnet and a 5g dried pack. Stock varies. Our whole dried curry leaves are 30g for $7, posted Australia-wide from Melbourne. See our <a href="/blog/dried-curry-leaves-australia-guide">guide to curry leaves at Coles, Woolworths and Aldi</a>.`,
         },
       ],
       [
@@ -2231,7 +2245,7 @@ const PDP = {
       [
         "Good gift?",
         {
-          html: `Yes. It's also in the <a href="/products/christmas-gift-box/">Christmas Gift Box</a>.`,
+          html: `Yes. It's also in our <a href="/products/christmas-gift-box/">tea, curry leaf and soap gift box</a>.`,
         },
       ],
     ],
@@ -2268,15 +2282,15 @@ const PDP = {
     ],
   },
   "diwali-gift-box": {
-    title: "Christmas Gift Box: Darjeeling Tea, Curry Leaves & Soap | $20",
+    title: "Tea, Curry Leaves & Handmade Soap Gift Box, $20 | Australia",
     description:
-      "Christmas gift box with Darjeeling loose leaf tea 100g, dried curry leaves 30g and a handmade lavender soap. No moringa powder. Packed in Truganina, VIC.",
+      "$20 gift box with Darjeeling loose leaf tea 100g, whole dried curry leaves 30g and a handmade lavender soap 95g. No moringa powder. Packed in Truganina, VIC.",
     forceSeo: true,
-    h1: "Christmas Gift Box: Darjeeling tea, curry leaves and soap",
+    h1: "Gift box: Darjeeling tea, curry leaves and handmade soap",
     current: "Shop",
     product: PRODUCTS.find((p) => p.id === "diwali-gift-box"),
     intro:
-      "Our Christmas gift box brings together three things people use after the wrapping paper is gone: 100g of Darjeeling loose leaf black tea from a family farm in Darjeeling, 30g of whole dried curry leaves from our farm in Gujarat, and a 95g moringa and lavender soap bar we handmake in Australia. There's no moringa powder in this box. We pack it in Truganina, Melbourne, ready to give to family, hosts, neighbours, teachers or colleagues. Order by Fri 18 Dec for Christmas delivery to metro areas. Order before 2pm on a weekday for same-day dispatch, posted Australia-wide or picked up in Truganina by arrangement.",
+      "Our gift box brings together three things people use after the wrapping paper is gone: 100g of Darjeeling loose leaf black tea from a family farm in Darjeeling, 30g of whole dried curry leaves from our farm in Gujarat, and a 95g moringa and lavender soap bar we handmake in Australia. There's no moringa powder in this box. We pack it in Truganina, Melbourne, ready to give to family, hosts, neighbours, teachers or colleagues for a birthday, a housewarming or a thank-you. Order before 2pm on a weekday for same-day dispatch, posted Australia-wide or picked up in Truganina by arrangement.",
     proofs: [
       "No moringa powder",
       "Handmade soap",
@@ -2285,10 +2299,10 @@ const PDP = {
       PAYMENT_LINE,
     ],
     gallery: [
-      ["/assets/images/product_webp/darjeeling-black-tea-100g-main.webp", "Darjeeling tea included in the Christmas gift box"],
-      ["/assets/images/product_webp/dried-curry-leaves-30g-main.webp", "Dried curry leaves included in the Christmas gift box"],
-      ["/assets/images/product_webp/moringa-soap-95g-main.webp", "Handmade lavender soap included in the Christmas gift box"],
-      ["/assets/images/product_webp/darjeeling-black-tea-brewed.webp", "Brewed Darjeeling from the Christmas gift box"],
+      ["/assets/images/product_webp/darjeeling-black-tea-100g-main.webp", "Darjeeling tea included in the gift box"],
+      ["/assets/images/product_webp/dried-curry-leaves-30g-main.webp", "Dried curry leaves included in the gift box"],
+      ["/assets/images/product_webp/moringa-soap-95g-main.webp", "Handmade lavender soap included in the gift box"],
+      ["/assets/images/product_webp/darjeeling-black-tea-brewed.webp", "Brewed Darjeeling from the gift box"],
     ],
     seasonalNotes: {
       until: "2026-11-08",
@@ -2304,11 +2318,11 @@ const PDP = {
     storage: "Keep the tea and curry leaves sealed and dry, and the soap on a draining dish.",
     safety: "Soap is for external use only; patch-test if your skin is sensitive. Tea contains caffeine. Follow each product’s directions.",
     whatHtml: `<ul>
-              <li><strong>Darjeeling loose leaf black tea, 100g:</strong> About 50 cups. Floral, muscatel notes at 85 to 90°C. Contains caffeine.</li>
+              <li><strong><a href="/products/black-tea/">Darjeeling loose leaf black tea</a>, 100g:</strong> About 50 cups. Floral, muscatel notes at 85 to 90°C. Contains caffeine.</li>
               <li><strong>Dried curry leaves, 30g:</strong> whole leaves for tadka. Use a little more than you would fresh, and taste as you go.</li>
-              <li><strong>Handmade moringa &amp; lavender soap, 95g:</strong> melt-and-pour base, moringa leaf, lavender fragrance, dried lavender flowers.</li>
+              <li><strong><a href="/products/moringa-soap/">Handmade moringa &amp; lavender soap</a>, 95g:</strong> melt-and-pour base, moringa leaf, lavender fragrance, dried lavender flowers.</li>
             </ul>
-            <p>Who it's for: relatives you're visiting, a host who has plenty of mithai, neighbours, teachers and colleagues. For bulk orders, contact us.</p>`,
+            <p>Who it's for: relatives you're visiting, a host who has plenty of mithai, neighbours, teachers and colleagues, or a thank-you gift. For bulk orders, contact us.</p>`,
     use: "",
     faqs: [
       [
@@ -2331,7 +2345,7 @@ const PDP = {
     current: "Shop",
     product: PRODUCTS.find((p) => p.id === "gift-pack"),
     intro:
-      "This gift pack puts four NutriThrive products in one parcel: 100g Darjeeling loose leaf black tea, 30g dried curry leaves, a 95g handmade moringa and lavender soap bar, and 100g moringa leaf powder. It's packed in Truganina, Melbourne and posted Australia-wide, ready to hand over as a Christmas gift pack, a housewarming present or a thank-you. If you'd like a gift without moringa powder, choose our Christmas Gift Box. $35. Each product is also sold on its own.",
+      "This gift pack puts four NutriThrive products in one parcel: 100g Darjeeling loose leaf black tea, 30g dried curry leaves, a 95g handmade moringa and lavender soap bar, and 100g moringa leaf powder. It's packed in Truganina, Melbourne and posted Australia-wide, ready to hand over as a birthday or housewarming present or a thank-you. If you'd like a gift without moringa powder, choose our tea, curry leaf and soap gift box. $35. Each product is also sold on its own.",
     proofs: [
       "Four products, one parcel",
       "Handmade soap",
@@ -2357,7 +2371,7 @@ const PDP = {
     process: "We pack each gift in Truganina: curry leaves and moringa from our farm, tea from a family farm in Darjeeling, and soap we make here.",
     storage: "Keep everything dry. Lasts 1 year once opened.",
     safety: "The tea contains caffeine. The soap is for hands and body only.",
-    what: "A four-product gift pack: Darjeeling tea, curry leaves, handmade lavender soap, and moringa powder. Packed in Truganina for Christmas, housewarmings and thank-yous.",
+    what: "A four-product gift pack: Darjeeling tea, curry leaves, handmade lavender soap, and moringa powder. Packed in Truganina for birthdays, housewarmings and thank-yous.",
     use: "",
     faqs: [
       [
@@ -2367,12 +2381,8 @@ const PDP = {
       [
         "Is there a version without moringa?",
         {
-          html: `Yes, the <a href="/products/christmas-gift-box/">Christmas Gift Box</a>.`,
+          html: `Yes, the <a href="/products/christmas-gift-box/">tea, curry leaf and soap gift box</a>.`,
         },
-      ],
-      [
-        "Until when can I order for Christmas?",
-        "For delivery before Christmas, order by 2pm on Mon 21 Dec for Melbourne and Victoria, Fri 18 Dec for metro NSW, ACT, Qld, SA and Tas, Thu 17 Dec for WA and Tue 15 Dec for NT. These are one business day before Australia Post's last Parcel Post dates from Victoria, so a 2pm order can still lodge by 2:30pm; regional areas need a few extra days.",
       ],
       ["Gift message?", "Add a note at checkout or email us after you order."],
       ["Bulk orders?", "Contact us with numbers, postcodes and dates."],
@@ -2403,6 +2413,75 @@ function diwaliQuantityLine(product) {
   return `<p class="pdp-delivery-line">Gifting more than one family? ${boxes} boxes are ${shortMoney(total)} and ship free.</p>`;
 }
 
+const AU_SHIPPING_SERVICE_ID = `${LIVE}/shipping#au-standard-shipping`;
+
+function readCartShippingRates() {
+  const module = { exports: {} };
+  vm.runInNewContext(fs.readFileSync(path.join(ROOT, "scripts/global/shipping-rates.js"), "utf8"), {
+    module, console: { log() {}, warn() {} },
+  }, { timeout: 1000 });
+  return module.exports;
+}
+
+// Google reads order-value and weight conditions only from an organization-level ShippingService,
+// so the policy is published once on /shipping and each Offer references it by @id.
+function auShippingService() {
+  const rates = readCartShippingRates();
+  const threshold = Number(rates.getAuFreeShippingProgressTarget());
+  const quote = (grams) => rates.calculate("AU", [{ name: "parcel", weight: grams, quantity: 1 }], 0);
+  if (!(threshold > 0) || quote(1) !== auSoloShippingRate(1)) {
+    throw new Error("AU shipping policy markup does not match the cart shipping calculator");
+  }
+  const bandLimits = [250, 500, 1000, 3000];
+  const bands = [...bandLimits, null].map((maxGrams, index) => {
+    const minGrams = index ? bandLimits[index - 1] : 0;
+    const rate = quote(maxGrams ?? minGrams + 1);
+    if (maxGrams !== null && quote(maxGrams + 1) === rate) {
+      throw new Error(`AU shipping band ending at ${maxGrams}g no longer matches the cart calculator`);
+    }
+    return { minGrams, maxGrams, rate };
+  });
+  const destination = { "@type": "DefinedRegion", addressCountry: "AU" };
+  const transitTime = {
+    "@type": "ServicePeriod",
+    duration: { "@type": "QuantitativeValue", minValue: 1, maxValue: 10, unitCode: "DAY" },
+  };
+  return {
+    "@type": "ShippingService",
+    "@id": AU_SHIPPING_SERVICE_ID,
+    name: "Australian standard shipping",
+    description: `Free Australian shipping on orders from $${threshold}. Under $${threshold}, postage is charged by parcel weight.`,
+    fulfillmentType: "https://schema.org/FulfillmentTypeDelivery",
+    handlingTime: {
+      "@type": "ServicePeriod",
+      duration: { "@type": "QuantitativeValue", minValue: 0, maxValue: 1, unitCode: "DAY" },
+      businessDays: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"].map((day) => `https://schema.org/${day}`),
+    },
+    shippingConditions: [
+      {
+        "@type": "ShippingConditions",
+        shippingDestination: destination,
+        orderValue: { "@type": "MonetaryAmount", minValue: threshold, currency: "AUD" },
+        shippingRate: { "@type": "MonetaryAmount", value: 0, currency: "AUD" },
+        transitTime,
+      },
+      ...bands.map(({ minGrams, maxGrams, rate }) => ({
+        "@type": "ShippingConditions",
+        shippingDestination: destination,
+        orderValue: { "@type": "MonetaryAmount", minValue: 0, maxValue: Math.round((threshold - 0.01) * 100) / 100, currency: "AUD" },
+        weight: {
+          "@type": "QuantitativeValue",
+          minValue: minGrams / 1000,
+          ...(maxGrams === null ? {} : { maxValue: maxGrams / 1000 }),
+          unitCode: "KGM",
+        },
+        shippingRate: { "@type": "MonetaryAmount", value: rate, currency: "AUD" },
+        transitTime,
+      })),
+    ],
+  };
+}
+
 function offerShippingAndReturns(weightGrams) {
   const weight = Number(weightGrams);
   if (!(weight > 0)) {
@@ -2412,25 +2491,7 @@ function offerShippingAndReturns(weightGrams) {
     shippingDetails: [
       {
         "@type": "OfferShippingDetails",
-        shippingDestination: { "@type": "DefinedRegion", addressCountry: "AU" },
-        shippingRate: { "@type": "MonetaryAmount", value: 0, currency: "AUD" },
-        eligibleTransactionVolume: { "@type": "PriceSpecification", minPrice: 49, priceCurrency: "AUD" },
-        deliveryTime: {
-          "@type": "ShippingDeliveryTime",
-          handlingTime: { "@type": "QuantitativeValue", minValue: 0, maxValue: 1, unitCode: "DAY" },
-          transitTime: { "@type": "QuantitativeValue", minValue: 1, maxValue: 10, unitCode: "DAY" },
-        },
-      },
-      {
-        "@type": "OfferShippingDetails",
-        shippingDestination: { "@type": "DefinedRegion", addressCountry: "AU" },
-        shippingRate: { "@type": "MonetaryAmount", value: auSoloShippingRate(weight), currency: "AUD" },
-        eligibleTransactionVolume: { "@type": "PriceSpecification", maxPrice: 48.99, priceCurrency: "AUD" },
-        deliveryTime: {
-          "@type": "ShippingDeliveryTime",
-          handlingTime: { "@type": "QuantitativeValue", minValue: 0, maxValue: 1, unitCode: "DAY" },
-          transitTime: { "@type": "QuantitativeValue", minValue: 1, maxValue: 10, unitCode: "DAY" },
-        },
+        hasShippingService: { "@id": AU_SHIPPING_SERVICE_ID },
       },
     ],
     hasMerchantReturnPolicy: {
@@ -2534,6 +2595,22 @@ function moringaSubscribeWaitlist(visible) {
   </div>`;
 }
 
+const DELIVERED_COST_UNITS = { "curry-leaves": "pouch", "black-tea": "pack", "moringa-soap": "bar", "diwali-gift-box": "box" };
+// Soap has a variant select, so only its postage line (refreshed by site.js) is shown, not a one-pack total.
+const DELIVERED_TOTAL_IDS = new Set(["curry-leaves", "black-tea", "diwali-gift-box"]);
+
+function pdpDeliveredCostHtml(product) {
+  const unit = DELIVERED_COST_UNITS[product.id];
+  if (!unit) return "";
+  const details = deliveredCostDetails(product);
+  const whole = n => `$${Number.isInteger(n) ? n : n.toFixed(2)}`;
+  if (details.rate === null) return `<p class="purchase-note" data-pdp-postage>AU postage is calculated in your cart. Free on orders from ${whole(details.threshold)}.</p>`;
+  const postage = `<p class="purchase-note" data-pdp-postage>One-pack AU postage ${money(details.rate)}. Free on orders from ${whole(details.threshold)}.</p>`;
+  if (!DELIVERED_TOTAL_IDS.has(product.id) || !details.underThreshold) return postage;
+  return `${postage}
+            <p class="purchase-note pdp-delivered-cost" data-delivery-cost>One ${unit} delivered in Australia: ${money(product.price + details.rate)}. Add ${whole(details.remaining)} more to your cart for free shipping. Your cart shows the exact total.</p>`;
+}
+
 function pdpPage(slug, d) {
   const p = d.product;
   const canonicalPath = d.canonicalPath || (slug === "diwali-gift-box" ? "/products/christmas-gift-box/" : `/products/${slug}/`);
@@ -2552,8 +2629,8 @@ function pdpPage(slug, d) {
   ];
   const buyProduct =
     (d.defaultVariantId && d.variants?.find((item) => item.id === d.defaultVariantId)) || p;
-  const factsLine = `<p class="purchase-note pdp-facts-line">Ships from Truganina, VIC. Order by 2pm Mon–Fri for same-day dispatch. <a href="/shipping#returns">7-day refund or replacement</a>.</p>`;
-  const galleryCandidates = [[buyProduct.image, `${buyProduct.name} ${buyProduct.variant}`], ...(d.gallery || []).filter(([src]) => src.startsWith("/assets/images/product_webp/")), ...(d.variants || []).map(v => [v.image, `${v.name} ${v.variant}`]), ...(d.detailImage ? [[d.detailImage, d.detailAlt]] : [])];
+  const factsLine = `<p class="purchase-note pdp-facts-line">Ships from Truganina, VIC. Order by 2pm Mon–Fri for same-day dispatch. <a href="/contact">Pickup from Truganina by arrangement</a>. <a href="/shipping#returns">7-day refund or replacement</a>.</p>`;
+  const galleryCandidates = [[buyProduct.image, displayLabel(buyProduct)], ...(d.gallery || []).filter(([src]) => src.startsWith("/assets/images/product_webp/")), ...(d.variants || []).map(v => [v.image, `${v.name} ${v.variant}`]), ...(d.detailImage ? [[d.detailImage, d.detailAlt]] : [])];
   const gallery = galleryCandidates.filter(([src], index, items) => src.startsWith("/assets/images/product_webp/") && fs.existsSync(path.join(SITE, src)) && items.findIndex(([other]) => other === src) === index);
   const related = ["black-tea", "curry-leaves", "moringa-soap", "diwali-gift-box"]
     .map((id) => PRODUCTS.find((item) => item.id === id))
@@ -2684,7 +2761,7 @@ function pdpPage(slug, d) {
   if (slug === "moringa-powder" && d.canonicalPath && d.canonicalPath !== "/products/moringa-powder/") {
     crumbTrail.push({ name: buyProduct.variant, item: offerUrl });
   } else if (slug !== "moringa-powder") {
-    crumbTrail.splice(2, 1, { name: p.name, item: offerUrl });
+    crumbTrail.splice(2, 1, { name: displayName(p), item: offerUrl });
   }
   const desk = deskSeo(canonicalPath);
   if (desk.title) d = { ...d, title: desk.title, forceSeo: true };
@@ -2728,7 +2805,7 @@ function pdpPage(slug, d) {
       jsonLd(breadcrumbSchema(crumbTrail)),
     main: `
       <nav class="wrap crumbs" aria-label="Breadcrumb">
-        <a href="/">Home</a> / <a href="/shop/">Shop</a> / <span data-pdp-crumb>${esc(p.name)}</span>
+        <a href="/">Home</a> / <a href="/shop/">Shop</a> / <span data-pdp-crumb>${esc(displayName(p))}</span>
       </nav>
       <section class="wrap pdp">
         <div class="pdp-gallery-wrap">
@@ -2756,7 +2833,7 @@ function pdpPage(slug, d) {
           <div class="pdp-proof-strip" aria-label="Proof and reviews">
             <a class="pdp-proof-rating" href="#reviews">${stars()}<span>12 Google reviews</span></a>
           </div>
-          ${slug === "moringa-powder" ? "" : `<p class="pdp-intro"${freezeHero ? "" : " data-pdp-intro"}>${esc(p.detail || p.benefit)}</p>`}
+          ${slug === "moringa-powder" ? "" : `<p class="pdp-intro"${freezeHero ? "" : " data-pdp-intro"}>${esc(displayDetail(p))}</p>`}
           ${variantSelect}
           ${packChoices}
           ${variantHint}
@@ -2772,7 +2849,7 @@ function pdpPage(slug, d) {
             <div class="pdp-actions">
               <button class="btn btn-primary btn-block" type="button" data-add="${productPayload(buyProduct)}" data-label="Add to cart">Add to cart</button>
             </div>
-            ${slug === "moringa-powder" ? `<p class="purchase-note" data-pdp-postage>One-pack AU postage ${money(auSoloShippingRate(buyProduct.weight))}. Free on orders from $49.</p>` : ""}
+            ${slug === "moringa-powder" ? `<p class="purchase-note" data-pdp-postage>One-pack AU postage ${money(auSoloShippingRate(buyProduct.weight))}. Free on orders from $49.</p>` : pdpDeliveredCostHtml(buyProduct)}
             ${factsLine}
           </div>
           ${otherBundles}
@@ -2784,7 +2861,7 @@ function pdpPage(slug, d) {
       ${mainPowder ? moringaFactsHtml() : ""}
       <div class="pdp-sticky-atc" data-pdp-sticky-atc hidden role="region" aria-label="Quick add to cart">
         <div class="pdp-sticky-atc__info">
-          <span class="pdp-sticky-atc__name" data-pdp-sticky-name>${esc(buyProduct.name)}</span>
+          <span class="pdp-sticky-atc__name" data-pdp-sticky-name${displayName(buyProduct) !== buyProduct.name ? " data-display-name" : ""}>${esc(displayName(buyProduct))}</span>
           <strong class="pdp-sticky-atc__price" data-pdp-sticky-price>${money(buyProduct.price)}</strong>
         </div>
         <button class="btn btn-primary" type="button" data-pdp-sticky-add>Add to cart</button>
@@ -2829,7 +2906,7 @@ function pdpPage(slug, d) {
           </section>
           <section class="product-guides" aria-labelledby="product-guides-${esc(slug)}">
             <div>
-              <h2 id="product-guides-${esc(slug)}">${slug === "combo-pack" ? "Guides for both" : `Helpful ${esc(p.name.toLowerCase())} guides`}</h2>
+              <h2 id="product-guides-${esc(slug)}">${slug === "combo-pack" ? "Guides for both" : `Helpful ${esc(displayName(p).toLowerCase())} guides`}</h2>
             </div>
             <ul>${productGuideLinks(slug)}</ul>
           </section>
@@ -3010,7 +3087,7 @@ function faqPage() {
         },
         {
           q: "Is it lab tested?",
-          a: "Yes. Our moringa powder is NMI lab-tested in Australia. Lab summary PDF is on the moringa powder product page.",
+          a: "Yes. We publish an NMI (Australia) nutrition analysis of our moringa powder, batch NT042024. Lab summary PDF is on the moringa powder product page.",
         },
       ],
     },
@@ -3209,7 +3286,14 @@ function shippingPage() {
     preserveDescription: Boolean(deskSeo("/shipping").description),
     preserveTitle: true,
     canonicalPath: "/shipping",
-    extraHead: jsonLd(faqSchema) + jsonLd(
+    extraHead: jsonLd(faqSchema) + jsonLd({
+      "@context": "https://schema.org",
+      "@type": ORG_SCHEMA["@type"],
+      "@id": ORG_SCHEMA["@id"],
+      name: ORG_SCHEMA.name,
+      url: ORG_SCHEMA.url,
+      hasShippingService: auShippingService(),
+    }) + jsonLd(
       breadcrumbSchema([
         { name: "Home", item: `${LIVE}/` },
         { name: "Shipping and returns", item: `${LIVE}/shipping` },
@@ -3746,7 +3830,7 @@ function melbourneBuildDate(now = new Date()) {
 }
 
 function diwaliGiftListingOpen(now = new Date()) {
-  // Product renamed to Christmas Gift Box; URL /products/christmas-gift-box/ (cart id remains diwali-gift-box).
+  // Product renamed to Tea, Curry Leaf & Soap Gift Box; URL /products/christmas-gift-box/ (cart id remains diwali-gift-box).
   return false;
 }
 
@@ -3770,8 +3854,6 @@ function melbournePage() {
   const diwaliHref = "/products/christmas-gift-box/";
   const powder100Href = "/products/moringa-powder/100g/";
   const leavesGuideHref = r.article("where-to-buy-moringa-leaves-australia");
-  const christmasOrderLine =
-    "Order by Mon 21 Dec for Christmas delivery in Melbourne.";
   const faqs = [
     [
       "Where can I buy curry leaves in Melbourne?",
@@ -3780,7 +3862,6 @@ function melbournePage() {
     ["Do you sell fresh curry leaves?", "No, only dried."],
     ["Can I pick up?", "Yes, from Truganina by arrangement."],
     ["How long is delivery?", "Usually 1 to 3 business days after dispatch."],
-    ["When should I order for Christmas?", christmasOrderLine],
     ["Do you have handmade soap in Melbourne?", "Yes, $7 for a 95g bar."],
     [
       "Do you sell moringa powder in Melbourne?",
@@ -3815,7 +3896,7 @@ function melbournePage() {
     title: "Curry Leaves, Darjeeling Tea & Soap Melbourne | NutriThrive",
     description:
       desk.description ||
-      "Dried curry leaves, Darjeeling loose leaf tea, handmade lavender soap and a Christmas gift box, packed in Truganina. Melbourne metro in 1 to 3 business days.",
+      "Dried curry leaves, Darjeeling loose leaf tea, handmade lavender soap and a $20 gift box, packed in Truganina. Melbourne metro in 1 to 3 business days.",
     preserveTitle: true,
     preserveDescription: true,
     canonicalPath: "/melbourne/",
@@ -3859,8 +3940,8 @@ function melbournePage() {
 
         <section class="city-local-section city-gifting" id="christmas-melbourne" aria-labelledby="christmas-melbourne-heading">
           <div class="wrap city-gift-grid">
-            <div><p class="city-local-kicker">A little something to share</p><h2 id="christmas-melbourne-heading">Christmas gifts in Melbourne</h2><p>Darjeeling tea, farm-grown curry leaves and handmade soap. Three thoughtful favourites, packed together for $20.</p><a class="btn btn-primary" href="${diwaliHref}">Explore the $20 Christmas gift box</a></div>
-            <div class="city-gift-note"><h3>Christmas delivery</h3><p>${esc(christmasOrderLine)}</p><p>Prefer to collect? <a href="/contact">Arrange pickup from Truganina</a>. For team or community gifts, contact us with quantities and dates.</p></div>
+            <div><p class="city-local-kicker">A little something to share</p><h2 id="christmas-melbourne-heading">Small gifts in Melbourne</h2><p>Darjeeling tea, farm-grown curry leaves and handmade soap. Three thoughtful favourites, packed together for $20.</p><a class="btn btn-primary" href="${diwaliHref}">Explore the $20 gift box</a></div>
+            <div class="city-gift-note"><p>Prefer to collect? <a href="/contact">Arrange pickup from Truganina</a>. For team or community gifts, contact us with quantities and dates.</p></div>
           </div>
         </section>
 
@@ -3910,22 +3991,22 @@ function cityPage(city, slug) {
     Sydney: {
       title: "Moringa Powder Sydney: Posted from Melbourne, $11",
       h1: "Moringa Powder for Sydney",
-      description: "Order moringa powder to Sydney from $11/100g. NMI lab-tested, sun-dried, packed in Truganina Melbourne. Free AU shipping from $49.",
+      description: "Order moringa powder to Sydney from $11/100g. Sun-dried, NMI nutrition analysis published, packed in Truganina Melbourne. Free AU shipping from $49.",
     },
     Perth: {
       title: "Moringa Powder Perth: Posted from Melbourne, $11",
       h1: "Moringa Powder Perth",
-      description: "Order moringa powder to Perth from $11/100g. NMI lab-tested, sun-dried, packed in Truganina Melbourne. Free AU shipping from $49.",
+      description: "Order moringa powder to Perth from $11/100g. Sun-dried, NMI nutrition analysis published, packed in Truganina Melbourne. Free AU shipping from $49.",
     },
     Brisbane: {
       title: "Moringa Powder Brisbane: Posted from Melbourne, $11",
       h1: "Moringa Powder for Brisbane",
-      description: "Order moringa powder to Brisbane from $11/100g. NMI lab-tested, sun-dried, packed in Truganina Melbourne. Free AU shipping from $49.",
+      description: "Order moringa powder to Brisbane from $11/100g. Sun-dried, NMI nutrition analysis published, packed in Truganina Melbourne. Free AU shipping from $49.",
     },
     Adelaide: {
       title: "Moringa Powder Adelaide: Posted from Melbourne, $11",
       h1: "Moringa Powder for Adelaide",
-      description: "Order moringa powder to Adelaide from $11/100g. NMI lab-tested, sun-dried, packed in Truganina Melbourne. Free AU shipping from $49.",
+      description: "Order moringa powder to Adelaide from $11/100g. Sun-dried, NMI nutrition analysis published, packed in Truganina Melbourne. Free AU shipping from $49.",
     },
   }[city];
   const transitLine = {
@@ -4103,6 +4184,22 @@ function cityPage(city, slug) {
   });
 }
 
+// Ingestible moringa is not offered on the blog index or its categories.
+const BLOG_SHOP_STRIP = {
+  "": ["curry-leaves", "black-tea", "moringa-soap", "diwali-gift-box"],
+  "curry-leaves": ["curry-leaves"],
+  tea: ["black-tea", "diwali-gift-box"],
+  "soap-skin": ["moringa-soap"],
+};
+
+function blogShopStrip(topic) {
+  const key = topic?.slug || "";
+  const ids = BLOG_SHOP_STRIP[key];
+  if (!LIVE_MODE || !ids) return "";
+  const source = key ? `category-${key}` : "blog-index";
+  return `<section class="blog-shop-strip" aria-label="Shop NutriThrive in Australia">${ids.map((id) => renderBuyBox(PRODUCTS.find((p) => p.id === id), source, "early")).join("")}</section>`;
+}
+
 function journalIndex(articles, opts = {}) {
   const topicFilter = opts.topic || null;
   const bySlug = new Map(articles.map((article) => [article.slug, article]));
@@ -4166,7 +4263,7 @@ function journalIndex(articles, opts = {}) {
         <p class="lede">${topicFilter
           ? `Every ${esc(topicFilter.name.toLowerCase())} guide, in one place.`
           : "Clear answers about choosing, using and storing our products—from the team that grows and manufactures our moringa and curry leaves."}</p>
-        ${topicFilter ? "" : `<p class="purchase-note">Christmas gifts: <a href="/products/christmas-gift-box/">$20 Christmas gift box</a> · Order by Fri 18 Dec for Christmas delivery to metro areas.</p>`}
+        ${blogShopStrip(topicFilter)}
         <form class="journal-search" role="search" data-journal-search-form>
           <label for="journal-search">What would you like to know?</label>
           <div class="journal-search-box">
@@ -4596,7 +4693,7 @@ function articleEndCta(slug) {
   const shop = `<a href="/products/moringa-powder/">Shop moringa powder</a>`;
   const price = `<a href="/products/moringa-powder/">moringa powder $11</a>`;
   if (slug === "how-long-does-moringa-powder-last-storage-shelf-life-2026") {
-    return `<p class="article-end-cta">Fresh batch, NMI lab-tested, try 100g for $11. ${price}. ${shop}.</p>`;
+    return `<p class="article-end-cta">Fresh batch, NMI nutrition analysis published, try 100g for $11. ${price}. ${shop}.</p>`;
   }
   if (slug === "is-moringa-safe-for-children-kids-dosage-2026") {
     return `<p class="article-end-cta">Parents who already use a pinch of leaf powder in family meals can try ${price}. ${shop}. Talk to your GP before you give it to a child.</p>`;
@@ -4623,6 +4720,10 @@ function articleEndCta(slug) {
 }
 
 const FORCE_BLOG_SEO = {
+  "moringa-vs-curry-leaves-difference-australia": {
+    title: "Moringa vs Curry Leaves: Different Plants, Different Jobs",
+    description: "Different plants. Moringa (drumstick leaves, malunggay) is a leafy green cooked into dishes. Curry leaves (kadi patta) are a citrusy aromatic fried in oil for tadka.",
+  },
   "moringa-powder-hair-growth-australia-2026": {
     title: "Moringa Powder for Hair Growth Australia: What It Can & Cannot Do",
     h1: "Moringa Powder for Hair Growth in Australia",
@@ -4631,7 +4732,7 @@ const FORCE_BLOG_SEO = {
   "moringa-chemist-warehouse-vs-nutrithrive-quality-test-2025": {
     title: "Moringa Powder Chemist Warehouse vs NutriThrive $11 - Price Per 100g Compared",
     h1: "Moringa Powder Chemist Warehouse vs NutriThrive (2026)",
-    description: "Chemist Warehouse capsules $132/100g vs NutriThrive powder $11/100g, NMI lab-tested, checked 9 Nov 2026. Compare the leaf, then try a pouch.",
+    description: "Chemist Warehouse capsules $132/100g vs NutriThrive powder $11/100g with an NMI nutrition analysis. Checked 9 Nov 2026. Compare the leaf, then try a pouch.",
   },
   "how-long-does-moringa-powder-last-storage-shelf-life-2026": {
     title: "How Long Does Moringa Powder Last? Shelf Life, Expiry & Storage in Australia",
@@ -4701,7 +4802,7 @@ function articlePage(meta, prose, allArticles, liveSeo = null) {
   const productHref = shopHref(shop);
   const quickProductLabel = meta.slug === "fathers-day-gift-under-40"
     ? "Gift Pack · $35"
-    : `${shop.name} · ${money(shop.price)} ${shop.unit || ""}`;
+    : `${displayName(shop)} · ${money(shop.price)} ${shop.unit || ""}`;
   const isHealth = /health|pregnan|children|dog|blood|thyroid|cholesterol|pcos|menopause|anxiety|stress|gut|weight|sleep|iron|vitamin|magnesium|cortisol|berberine|inflamm|workout|pre-workout/i.test(`${meta.slug} ${category}`);
   const topicArticles = allArticles.filter((article) => journalTopic(article) === topic);
   const currentIndex = topicArticles.findIndex((article) => article.slug === meta.slug);
@@ -4841,7 +4942,7 @@ function articlePage(meta, prose, allArticles, liveSeo = null) {
   const earlyLinks = relatedArticles.slice(0, 2).map((article) => `<a href="${r.article(article.slug)}" data-funnel-event="article_context_link_click" data-article="${esc(meta.slug)}">${esc(relatedLabel(article))}</a>`).join(" · ");
   const nextStep = firstScreen
     ? (meta.slug === "diwali-hampers-australia"
-        ? `<p class="article-next-step"><a href="/products/christmas-gift-box/" data-funnel-event="article_early_product_click" data-article="${esc(meta.slug)}" data-product="diwali-gift-box">Shop Christmas gift box</a></p>`
+        ? `<p class="article-next-step"><a href="/products/christmas-gift-box/" data-funnel-event="article_early_product_click" data-article="${esc(meta.slug)}" data-product="diwali-gift-box">Shop the gift box</a></p>`
         : `<p class="article-next-step"><a href="${shownQuickHref}" data-funnel-event="article_early_product_click" data-article="${esc(meta.slug)}" data-product="${esc(isMoringaPowder ? "moringa-powder" : shop.id)}">${esc(shownQuickLabel)}</a></p>`)
     : "";
   if (firstScreen && relatedNav && !proseHtml.includes('class="article-related"')) proseHtml = insertAfterFirstH2Section(proseHtml, relatedNav);
@@ -4886,7 +4987,7 @@ function articlePage(meta, prose, allArticles, liveSeo = null) {
     ? `
           <div class="quick-verdict">
             <h2>Our verdict: the best moringa powder in Australia for 2026</h2>
-            <p><strong>Best overall for value and freshness: NutriThrive moringa leaf powder.</strong> It is farm-grown on our family farm in Gujarat, sun-dried, lab-tested by NMI in Australia and packed in Truganina, VIC. The 100g pouch is ${MORINGA_PRICES.p100}, 200g is ${MORINGA_PRICES.p200}, and 400g is ${MORINGA_PRICES.p400} (${MORINGA_PRICES.per100In400} per 100g, our best value). Shipping is free across Australia on orders from $49.</p>
+            <p><strong>Best overall for value and freshness: NutriThrive moringa leaf powder.</strong> It is farm-grown on our family farm in Gujarat, sun-dried, with a published NMI nutrition analysis, and packed in Truganina, VIC. The 100g pouch is ${MORINGA_PRICES.p100}, 200g is ${MORINGA_PRICES.p200}, and 400g is ${MORINGA_PRICES.p400} (${MORINGA_PRICES.per100In400} per 100g, our best value). Shipping is free across Australia on orders from $49.</p>
             <p><a href="/products/moringa-powder/100g/">Try a 100g pouch, $11</a></p>
             <p><strong>Best if you want capsules:</strong> a pharmacy capsule brand, such as those on the Chemist Warehouse shelf. They are easy to carry, but you pay far more per gram of leaf.</p>
             <p>Yes, we sell one of these. That is why every brand below is judged on the same label facts, and why you can check each one yourself.</p>
@@ -5224,7 +5325,7 @@ function main() {
   );
   const search = [
     ...PRODUCTS.map((p) => ({
-      title: `${p.name} ${p.variant}`,
+      title: displayLabel(p),
       href: shopHref(p),
       kind: "Product",
       blurb: p.benefit,

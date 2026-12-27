@@ -4,7 +4,7 @@
     "old_h1": "Moringa, curry leaves and Darjeeling tea, packed in Melbourne",
     "title": "NutriThrive: Moringa Powder, Curry Leaves and Darjeeling Tea",
     "old_title": "Moringa Powder, Curry Leaves & Darjeeling Tea | NutriThrive",
-    "description": "NutriThrive sells farm-grown moringa leaf powder, dried curry leaves and Darjeeling loose leaf tea, NMI lab-tested and packed in Truganina, Melbourne.",
+    "description": "NutriThrive sells dried curry leaves and moringa leaf from our Gujarat family farm, Darjeeling tea and handmade soap, packed in Truganina, Melbourne.",
     "old_description": "Lab-tested moringa powder, dried curry leaves and Darjeeling tea from Melbourne. NMI tested, from $11. Same-day dispatch. Free AU shipping from $49."
   },
   "/about": {
@@ -12,7 +12,7 @@
     "old_h1": "From our farm to your family.",
     "title": "About NutriThrive: Neer, Our Farm and Truganina Base",
     "old_title": "About NutriThrive: Meet Neer in Truganina, Melbourne",
-    "description": "Neer has run NutriThrive from Truganina, Melbourne, since 2023. Moringa grown on our family farm in Gujarat, NMI lab-tested, with ABN and a real address.",
+    "description": "Neer has run NutriThrive from Truganina, Melbourne, since 2023. Meet the Gujarat family farm behind our curry leaves and moringa, our ABN and our address.",
     "old_description": "Who runs NutriThrive: lab-tested moringa from Truganina since 2020, customer launch 2024. Published batch summaries, $11/100g. Real address, ABN, contact."
   },
   "/faq": {
@@ -148,7 +148,7 @@
     "old_h1": "Moringa Powder Australia",
     "title": "Moringa Powder Australia $11 / 100g | NutriThrive",
     "old_title": "Moringa Powder Australia | Buy from $11",
-    "description": "Buy moringa powder Australia: $11, 100% leaf powder, NMI lab-tested in Australia, free AU shipping from $49. Shop the 100g pouch.",
+    "description": "Buy moringa powder Australia: $11, 100% leaf powder, NMI nutrition analysis published, free AU shipping from $49. Shop the 100g pouch.",
     "old_description": "Farm-grown moringa leaf powder, shade-dried and NMI lab-tested in Australia. 100g $11, 200g $22, 400g $40. Free AU shipping from $49."
   },
   "/products/moringa-powder/100g/": {
@@ -156,7 +156,7 @@
     "old_h1": "Moringa Powder 100g",
     "title": "Moringa Powder 100g Pouch | NutriThrive",
     "old_title": "Moringa Powder 100g Australia | $11 | NutriThrive",
-    "description": "A 100g pouch of farm-grown moringa leaf powder, $11. Sun-dried, NMI lab-tested and packed in Truganina, Melbourne. A sensible size to try it first.",
+    "description": "A 100g pouch of farm-grown moringa leaf powder, $11. Sun-dried, with a published NMI nutrition analysis, and packed in Truganina, Melbourne. A sensible size to try it first.",
     "old_description": "Buy NutriThrive moringa powder 100g for $11. Shade-dried, NMI lab tested, packed in Truganina. Free AU shipping from $49."
   },
   "/products/moringa-powder/200g/": {
@@ -164,7 +164,7 @@
     "old_h1": "Moringa Powder 200g",
     "title": "Moringa Powder 200g Pouch | NutriThrive",
     "old_title": "Moringa Powder 200g Australia | $22 | NutriThrive",
-    "description": "A 200g pouch of farm-grown moringa leaf powder, $22. Sun-dried, NMI lab-tested and packed in Truganina, Melbourne. Posted Australia-wide.",
+    "description": "A 200g pouch of farm-grown moringa leaf powder, $22. Sun-dried, with a published NMI nutrition analysis, and packed in Truganina, Melbourne. Posted Australia-wide.",
     "old_description": "Buy NutriThrive moringa powder 200g for $22. Shade-dried, NMI lab tested, packed in Truganina. Free AU shipping from $49."
   },
   "/products/curry-leaves/": {
@@ -178,18 +178,18 @@
   "/products/black-tea/": {
     "h1": "Darjeeling loose leaf black tea, 100g",
     "old_h1": "Darjeeling Loose Leaf Black Tea",
-    "title": "Darjeeling Loose Leaf Tea 100g, $7.50 | NutriThrive",
-    "old_title": "Darjeeling Loose Leaf Tea Australia | NutriThrive",
-    "description": "Darjeeling loose leaf black tea, 100g for $7.50, about 50 cups. Lighter and more floral than breakfast blends. Packed in Truganina, Melbourne, posted Australia-wide.",
-    "old_description": "Darjeeling loose leaf black tea, 100g for $7.50 (about 50 cups). From a family farm in Darjeeling, India, packed in Truganina, VIC and posted Australia-wide."
+    "title": "Darjeeling Loose Leaf Black Tea 100g | $7.50 Australia",
+    "old_title": "Darjeeling Loose Leaf Tea 100g, $7.50 | NutriThrive",
+    "description": "Loose leaf Darjeeling black tea, 100g for $7.50 (about 50 cups). Packed in Truganina, VIC; posted Australia-wide or pick up by arrangement. Lighter and more floral than breakfast blends.",
+    "old_description": "Darjeeling loose leaf black tea, 100g for $7.50, about 50 cups. Lighter and more floral than breakfast blends. Packed in Truganina, Melbourne, posted Australia-wide."
   },
   "/products/moringa-soap/": {
     "h1": "Moringa and lavender soap, handmade, 95g",
     "old_h1": "Handmade Moringa & Lavender Soap Bar",
-    "title": "Handmade Moringa & Lavender Soap 95g, $7 | NutriThrive",
-    "old_title": "Handmade Moringa & Lavender Soap Bar | NutriThrive",
-    "description": "Handmade moringa and lavender soap bar, 95g, $7. Packed in Truganina, Melbourne. Also sold with a 100g moringa pouch in a $17 bundle.",
-    "old_description": "Moringa and lavender soap bar, 95g, $7. Or powder + soap bundle $17. Handmade in Australia, packed in Truganina."
+    "title": "Handmade Moringa & Lavender Soap 95g, $7 | Australia",
+    "old_title": "Handmade Moringa & Lavender Soap 95g, $7 | NutriThrive",
+    "description": "Handmade in Australia: a 95g lavender soap bar with moringa leaf on a melt-and-pour base, $7. Packed in Truganina, VIC; posted Australia-wide or pick up by arrangement.",
+    "old_description": "Handmade moringa and lavender soap bar, 95g, $7. Packed in Truganina, Melbourne. Also sold with a 100g moringa pouch in a $17 bundle."
   },
   "/products/combo-pack/": {
     "h1": "Moringa and curry leaf combo",
@@ -200,11 +200,11 @@
     "old_description": "One 100g pouch of farm-grown moringa leaf powder and 30g of whole dried curry leaves for $17. Packed in Truganina, Melbourne. Free AU shipping from $49."
   },
   "/products/diwali-gift-box/": {
-    "h1": "Christmas Gift Box: Darjeeling tea, curry leaves and soap",
-    "old_h1": "Diwali Gift Box: Darjeeling Tea, Curry Leaves and Lavender Soap",
-    "title": "Christmas Gift Box: Darjeeling Tea, Curry Leaves & Soap",
+    "h1": "Gift box: Darjeeling tea, curry leaves and handmade soap",
+    "old_h1": "Christmas Gift Box: Darjeeling tea, curry leaves and soap",
+    "title": "Tea, Curry Leaves & Handmade Soap Gift Box, $20 | Australia",
     "old_title": "Diwali Gift Box: Darjeeling Tea, Curry Leaves & Soap | $20",
-    "description": "Darjeeling loose leaf tea 100g, dried curry leaves 30g and a handmade lavender soap in one Christmas gift box, $20. Packed in Truganina, VIC. Order by Fri 18 Dec for Christmas delivery to metro areas.",
+    "description": "$20 gift box with Darjeeling loose leaf tea 100g, whole dried curry leaves 30g and a handmade lavender soap 95g. No moringa powder. Packed in Truganina, VIC.",
     "old_description": "Diwali gift box with Darjeeling loose leaf tea 100g, dried curry leaves 30g and a handmade lavender soap. No moringa powder. Packed in Truganina, VIC."
   },
   "/products/gift-pack/": {
@@ -434,10 +434,10 @@
   "/blog/moringa-vs-curry-leaves-difference-australia": {
     "h1": "Moringa or curry leaves: which one your recipe needs",
     "old_h1": "Moringa vs Curry Leaves: Two Different Leaves, and Which One Your Recipe Needs",
-    "title": "Moringa vs Curry Leaves: Two Different Leaves Explained",
-    "old_title": "Moringa vs Curry Leaves: Not the Same Leaf (AU Cook's Guide)",
-    "description": "Moringa and curry leaves are different plants with different flavours. How each is used in Indian cooking and which one to buy for a recipe.",
-    "old_description": "Moringa (drumstick, murungai keerai, malunggay) and curry leaves (kadi patta) are different plants. How to tell them apart and which one your recipe needs."
+    "title": "Moringa vs Curry Leaves: Different Plants, Different Jobs",
+    "old_title": "Moringa vs Curry Leaves: Two Different Leaves Explained",
+    "description": "Different plants. Moringa (drumstick leaves, malunggay) is a leafy green cooked into dishes. Curry leaves (kadi patta) are a citrusy aromatic fried in oil for tadka.",
+    "old_description": "Moringa and curry leaves are different plants with different flavours. How each is used in Indian cooking and which one to buy for a recipe."
   },
   "/blog/moringa-vs-spirulina-vs-matcha-comparison-australia": {
     "h1": "Three green powders side by side",
@@ -632,11 +632,11 @@
     "old_description": "Curry leaves and curry powder aren't interchangeable. What each is, when to use them, how many dried leaves equal fresh, and where to buy in Australia."
   },
   "/blog/dried-curry-leaves-australia-guide": {
-    "h1": "Dried curry leaves in Australia: Coles, Woolworths, Aldi and Indian grocers",
+    "h1": "Buying dried curry leaves in Australia: whole leaves online, grocers and supermarkets",
     "old_h1": "Where to buy curry leaves in Australia",
-    "title": "Dried Curry Leaves at Coles, Woolworths & Aldi (2026)",
+    "title": "Buy Dried Curry Leaves in Australia: Whole Leaf Guide",
     "old_title": "Where to Buy Curry Leaves in Australia: Shops & Online",
-    "description": "Do Coles or Woolworths sell dried curry leaves? What we found on 9 Nov 2026, Indian grocer prices, and whole dried leaves posted anywhere in Australia.",
+    "description": "How to buy whole dried curry leaves online in Australia: pack size, colour, storage, delivered cost and pickup, plus dated Coles, Woolworths and Aldi checks.",
     "old_description": "What Woolworths, Coles, Aldi and Indian grocers stock, fresh versus dried versus frozen curry leaves, and buying dried leaves online."
   },
   "/blog/dried-curry-leaves-quality-guide-how-to-use": {
@@ -650,7 +650,7 @@
   "/blog/darjeeling-black-tea-australia-guide": {
     "h1": "Where to buy Darjeeling tea in Australia: Woolworths, Coles, T2 and loose leaf",
     "old_h1": "Where to buy Darjeeling tea in Australia",
-    "title": "Darjeeling Tea at Woolworths, Coles & T2: 2026 Prices",
+    "title": "Darjeeling Tea Woolworths, Coles & T2: Loose Leaf Prices",
     "old_title": "Where to Buy Darjeeling Tea in Australia: Shops Compared",
     "description": "Where to buy Darjeeling tea in Australia: Woolworths, Coles, T2, Lupicia and Queen Vic Market, with prices per 100g checked 9 Nov 2026.",
     "old_description": "Darjeeling tea at Woolworths, Coles, T2, Twinings, specialist shops and loose leaf online, and what to read on the pack before you buy."

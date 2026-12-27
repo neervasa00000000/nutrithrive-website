@@ -177,7 +177,7 @@ const approvedSeoChanges = {
   },
   "blog/moringa-chemist-warehouse-vs-nutrithrive-quality-test-2025.html": {
     title: "Moringa Powder Chemist Warehouse vs NutriThrive $11 - Price Per 100g Compared",
-    description: "Chemist Warehouse capsules $132/100g vs NutriThrive powder $11/100g, NMI lab-tested, checked 9 Nov 2026. Compare the leaf, then try a pouch.",
+    description: "Chemist Warehouse capsules $132/100g vs NutriThrive powder $11/100g with an NMI nutrition analysis. Checked 9 Nov 2026. Compare the leaf, then try a pouch.",
   },
   "blog/moringa-wellness-shot-recipe-winter-2026.html": {
     title: "Moringa Shot Recipe: A Small Drink You Mix at Home",
@@ -458,7 +458,7 @@ for (const rel of [
   if (html && !articleHasSubstantialProse(html)) errors.push(`${rel}: article prose is missing or too short`);
 }
 const teaHtml = read("products/black-tea/index.html");
-if (teaHtml && !teaHtml.includes("<title>Darjeeling Loose Leaf Tea 100g, $7.50 | NutriThrive</title>")) {
+if (teaHtml && !teaHtml.includes("<title>Darjeeling Loose Leaf Black Tea 100g | $7.50 Australia</title>")) {
   errors.push("products/black-tea/index.html: title not updated");
 }
 const curryHtml = read("products/curry-leaves/index.html");

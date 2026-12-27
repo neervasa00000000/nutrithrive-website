@@ -131,10 +131,10 @@ export const PRODUCTS = [
   {
     id: "diwali-gift-box",
     sku: "NT-DIWALI-BOX",
-    name: "Christmas Gift Box",
+    name: "Tea, Curry Leaf & Soap Gift Box",
     variant: "Tea + curry + soap",
     benefit:
-      "Darjeeling tea, farm-grown dried curry leaves and a handmade moringa soap bar, packed together in Truganina as a Christmas gift box for neighbours, teachers and colleagues.",
+      "Darjeeling tea, farm-grown dried curry leaves and a handmade moringa soap bar, packed together in Truganina as a gift box for neighbours, teachers and colleagues.",
     price: 20,
     weight: 225,
     image: "/assets/images/product_webp/christmas-gift-box-main.webp",
@@ -142,7 +142,7 @@ export const PRODUCTS = [
     unit: "",
     lab: false,
     detail:
-      "Darjeeling tea, farm-grown dried curry leaves and a handmade moringa soap bar, packed together in Truganina as a Christmas gift box for neighbours, teachers and colleagues.",
+      "Darjeeling tea, farm-grown dried curry leaves and a handmade moringa soap bar, packed together in Truganina as a gift box for neighbours, teachers and colleagues.",
   },
   {
     id: "gift-pack",
