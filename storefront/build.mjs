@@ -2106,7 +2106,7 @@ const PDP = {
       [
         "Do Woolworths and Coles sell curry leaves?",
         {
-          html: `On 5 Oct 2026, Coles listed a 10g fresh punnet, and Woolworths a 5g fresh punnet and a 5g dried pack. Stock varies. See <a href="/blog/dried-curry-leaves-australia-guide">Where to buy curry leaves in Australia</a>.`,
+          html: `On 9 November 2026, Coles listed a 10g fresh punnet and no dried pack, and Woolworths listed a 5g fresh punnet and a 5g dried pack. Stock varies. Our whole dried curry leaves are 30g for $7, posted Australia-wide from Melbourne. See our <a href="/blog/dried-curry-leaves-australia-guide">guide to curry leaves at Coles, Woolworths and Aldi</a>.`,
         },
       ],
       [
