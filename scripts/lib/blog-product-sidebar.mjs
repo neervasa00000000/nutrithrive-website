@@ -1,7 +1,7 @@
 import { PRODUCTS } from '../../storefront/js/data.js';
 import { deliveredCostDetails } from '../../storefront/delivered-cost.mjs';
 
-export const BLOG_SHOP_VERSION = '20261228-blog-card-pilot';
+export const BLOG_SHOP_VERSION = '20261228-au-buy-box';
 const escape = value => String(value).replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
 
 export function blogShopProducts(slug) {
@@ -67,8 +67,85 @@ export function renderBlogShop(slug) {
   </div></aside>`.replace(/^[ \t]+$/gm, "");
 }
 
+// Australian buyer boxes on curry leaf, tea, soap and gift articles. "high" adds a mid-article box.
+// Ingestible moringa is never offered here, and health articles are not listed.
+export const buyBoxArticles = {
+  'curry-leaves-coles-woolworths-australia-2026': ['curry-leaves', 'high'],
+  'dried-curry-leaves-australia-guide': ['curry-leaves', 'high'],
+  'darjeeling-black-tea-australia-guide': ['black-tea', 'high'],
+  'diwali-hampers-australia': ['diwali-gift-box', 'high'],
+  'gifts-for-tea-lovers-australia': ['black-tea', 'high'],
+  'handmade-soap-australia-melt-and-pour-guide': ['moringa-soap', 'high'],
+  'curry-leaf-butter-recipe-dried-curry-leaves': ['curry-leaves', 'med'],
+  'curry-leaf-podi-recipe-dried-curry-leaves': ['curry-leaves', 'med'],
+  'curry-leaves-dahl-recipe-30-minutes-australia-2026': ['curry-leaves', 'med'],
+  'curry-leaves-recipes-beyond-dal': ['curry-leaves', 'med'],
+  'curry-leaves-substitute-what-to-use-2026': ['curry-leaves', 'med'],
+  'curry-leaves-tea-how-to-make-benefits-2026': ['curry-leaves', 'med'],
+  'curry-leaves-vs-curry-powder-difference-explained-2026': ['curry-leaves', 'med'],
+  'darjeeling-tea-vs-english-breakfast-comparison-2026': ['black-tea', 'med'],
+  'diwali-gift-guide-curry-leaves-tea-australia': ['diwali-gift-box', 'med'],
+  'diwali-gifts-for-friends-curry-leaf-snacks': ['curry-leaves', 'med'],
+  'dried-curry-leaves-quality-guide-how-to-use': ['curry-leaves', 'med'],
+  'how-much-caffeine-in-darjeeling-tea-vs-coffee-green-tea-2026': ['black-tea', 'med'],
+  'how-to-brew-darjeeling-tea-perfectly-2026': ['black-tea', 'med'],
+  'moringa-vs-curry-leaves-difference-australia': ['curry-leaves', 'med'],
+};
+
+const BUY_BOX_EVENTS = { early: 'article_early_product_click', mid: 'article_mid_product_click', end: 'article_end_product_click' };
+
+export function renderBuyBox(p, slug, placement) {
+  const { rate, threshold } = deliveredCostDetails(p);
+  const event = `data-funnel-event="${BUY_BOX_EVENTS[placement]}" data-article="${escape(slug)}" data-product="${escape(p.id)}"`;
+  const postage = rate === null ? 'AU postage is calculated in your cart.' : `One-pack AU postage $${rate.toFixed(2)}.`;
+  return `<!-- nt-buy-box:${placement} --><aside class="article-buy-box" data-buy-box="${placement}" aria-label="Buy ${escape(p.name)}">
+<a class="article-buy-box__media" href="${escape(p.href)}" ${event} tabindex="-1" aria-hidden="true"><img src="${escape(p.image.replace(/\.webp$/, '-card-160.webp'))}" alt="" width="80" height="80" loading="lazy" decoding="async"></a>
+<div class="article-buy-box__body">
+<p class="article-buy-box__title"><a href="${escape(p.href)}" ${event}>${escape(p.name)}</a> <span>${escape(p.variant)}</span></p>
+<p class="article-buy-box__price">$${p.price.toFixed(2)}</p>
+<p class="article-buy-box__facts">${postage} Free shipping on orders from $${threshold}. <a href="/contact">Pickup from Truganina by arrangement</a>.</p>
+</div>
+<button class="btn btn-primary article-buy-box__add" type="button" data-add="${cartPayload(p)}" data-label="Add to cart">Add to cart</button>
+</aside><!-- /nt-buy-box:${placement} -->`;
+}
+
+function midArticleIndex(html, from, to) {
+  const heads = [...html.slice(from, to).matchAll(/<h2[\s>]/g)].map(m => from + m.index);
+  if (heads.length < 4) return -1;
+  const middle = from + (to - from) / 2;
+  const inner = heads.slice(1, -1);
+  return inner.reduce((best, i) => Math.abs(i - middle) < Math.abs(best - middle) ? i : best, inner[0]);
+}
+
+export function applyBuyBoxes(html, slug) {
+  html = html.replace(/<!-- nt-buy-box:(early|mid|end) -->[\s\S]*?<!-- \/nt-buy-box:\1 -->\n?/g, '');
+  const entry = buyBoxArticles[slug];
+  if (!entry) return html;
+  const p = PRODUCTS.find(product => product.id === entry[0]);
+  // The early box replaces the short first-screen product prompt.
+  html = html.replace(/<aside class="article-quick-product"[\s\S]*?<\/aside>\s*/, '').replace(/<p class="article-next-step">[\s\S]*?<\/p>\s*/, '');
+  const articleStart = html.indexOf('<article');
+  const articleEnd = html.indexOf('</article>');
+  let early = html.indexOf('<nav class="article-toc"', articleStart);
+  if (early < 0 || early > articleEnd) early = html.indexOf('<h2', articleStart);
+  // Large hero images push the box below the first screen, so it sits above them.
+  const hero = html.indexOf('<div class="article-hero"', articleStart);
+  if (hero > 0 && hero < early) early = hero;
+  const author = html.lastIndexOf('<aside class="article-author"', articleEnd);
+  const related = html.lastIndexOf('<nav class="article-related"', articleEnd);
+  const faq = html.indexOf('id="faq"', early);
+  let end = related > early && (faq < 0 || related > faq) ? related : author > early ? author : articleEnd;
+  const tocClose = html.indexOf('</nav>', early);
+  const mid = entry[1] === 'high' ? midArticleIndex(html, tocClose > 0 && tocClose < end ? tocClose : early, faq > early && faq < end ? faq : end) : -1;
+  const inserts = [[end, renderBuyBox(p, slug, 'end')], [mid, renderBuyBox(p, slug, 'mid')], [early, renderBuyBox(p, slug, 'early')]]
+    .filter(([i]) => i > 0).sort((a, b) => b[0] - a[0]);
+  for (const [i, box] of inserts) html = `${html.slice(0, i)}${box}\n${html.slice(i)}`;
+  return html;
+}
+
 export function applyBlogShop(html, slug) {
   if (!html.includes('class="wrap article-layout"') || !html.includes('</article>')) return html;
+  html = applyBuyBoxes(html, slug);
   const block = `<!-- nt-blog-shop:start -->${renderBlogShop(slug)}<!-- nt-blog-shop:end -->`;
   if (html.includes('<!-- nt-blog-shop:start -->')) {
     html = html.replace(/<!-- nt-blog-shop:start -->[\s\S]*?<!-- nt-blog-shop:end -->/g, block);

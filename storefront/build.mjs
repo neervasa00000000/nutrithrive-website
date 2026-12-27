@@ -1,5 +1,5 @@
 import fs from "node:fs";
-import { applyBlogShop, BLOG_SHOP_VERSION } from "../scripts/lib/blog-product-sidebar.mjs";
+import { applyBlogShop, BLOG_SHOP_VERSION, renderBuyBox } from "../scripts/lib/blog-product-sidebar.mjs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { execFileSync } from "node:child_process";
@@ -4183,6 +4183,22 @@ function cityPage(city, slug) {
   });
 }
 
+// Ingestible moringa is not offered on the blog index or its categories.
+const BLOG_SHOP_STRIP = {
+  "": ["curry-leaves", "black-tea", "moringa-soap", "diwali-gift-box"],
+  "curry-leaves": ["curry-leaves"],
+  tea: ["black-tea", "diwali-gift-box"],
+  "soap-skin": ["moringa-soap"],
+};
+
+function blogShopStrip(topic) {
+  const key = topic?.slug || "";
+  const ids = BLOG_SHOP_STRIP[key];
+  if (!LIVE_MODE || !ids) return "";
+  const source = key ? `category-${key}` : "blog-index";
+  return `<section class="blog-shop-strip" aria-label="Shop NutriThrive in Australia">${ids.map((id) => renderBuyBox(PRODUCTS.find((p) => p.id === id), source, "early")).join("")}</section>`;
+}
+
 function journalIndex(articles, opts = {}) {
   const topicFilter = opts.topic || null;
   const bySlug = new Map(articles.map((article) => [article.slug, article]));
@@ -4246,7 +4262,7 @@ function journalIndex(articles, opts = {}) {
         <p class="lede">${topicFilter
           ? `Every ${esc(topicFilter.name.toLowerCase())} guide, in one place.`
           : "Clear answers about choosing, using and storing our products—from the team that grows and manufactures our moringa and curry leaves."}</p>
-        ${topicFilter ? "" : `<p class="purchase-note">Gift ideas: <a href="/products/christmas-gift-box/">$20 tea, curry leaves and soap gift box</a></p>`}
+        ${blogShopStrip(topicFilter)}
         <form class="journal-search" role="search" data-journal-search-form>
           <label for="journal-search">What would you like to know?</label>
           <div class="journal-search-box">

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-import { applyBlogShop, blogCardPilot, blogShopProducts, mobileBuyingGuides } from './lib/blog-product-sidebar.mjs';
+import { applyBlogShop, blogCardPilot, blogShopProducts, buyBoxArticles, mobileBuyingGuides } from './lib/blog-product-sidebar.mjs';
 import { PRODUCTS, auSoloShippingRate } from '../storefront/js/data.js';
 import { deliveredCostDetails } from '../storefront/delivered-cost.mjs';
 let count = 0;
@@ -18,6 +18,22 @@ for (const file of fs.readdirSync('site/blog').filter(f => f.endsWith('.html')))
   }
   assert.equal((html.match(/nt-blog-shop:start/g) || []).length, 1, `${slug}: repeated sidebar`);
   assert.equal(applyBlogShop(html, slug), html, `${slug}: sidebar must survive repeated builds without accumulating markup`);
+  const buyBox = buyBoxArticles[slug];
+  const boxes = [...html.matchAll(/<aside class="article-buy-box" data-buy-box="(early|mid|end)"[\s\S]*?<\/aside>/g)];
+  assert.deepEqual(boxes.map(m => m[1]), buyBox ? (buyBox[1] === 'high' ? ['early', 'mid', 'end'] : ['early', 'end']) : [], `${slug}: buy boxes in reading order`);
+  for (const [box] of boxes) {
+    const p = PRODUCTS.find(p => p.id === buyBox[0]);
+    assert.ok(box.includes(`href="${p.href}"`) && box.includes(`$${p.price.toFixed(2)}`), `${slug}: buy box product and price`);
+    assert.ok(box.includes(`One-pack AU postage $${auSoloShippingRate(p.weight).toFixed(2)}. Free shipping on orders from $49.`) && box.includes('Pickup from Truganina by arrangement'), `${slug}: postage, threshold and pickup`);
+    assert.equal((box.match(/data-add=/g) || []).length, 1, `${slug}: one Add to cart per box`);
+    assert.doesNotMatch(box, /moringa-powder|moringa-200g|moringa-400g|combo-pack|gift-pack|moringa-soap-combo/, `${slug}: no ingestible moringa in buy boxes`);
+  }
+  if (buyBox) {
+    assert.doesNotMatch(html, /class="article-quick-product"|class="article-next-step"/, `${slug}: early buy box replaces the short product prompt`);
+    const article = html.slice(html.indexOf('<article'), html.indexOf('</article>'));
+    assert.ok(article.indexOf('data-buy-box="early"') < article.indexOf('class="article-toc"'), `${slug}: early box before contents`);
+    if (article.includes('class="article-hero"')) assert.ok(article.indexOf('data-buy-box="early"') < article.indexOf('class="article-hero"'), `${slug}: early box above the hero image`);
+  }
   const pilot = blogCardPilot.has(slug);
   assert.equal(block.includes('data-blog-card-pilot'), pilot, `${slug}: product card pilot is limited to the listed buyer-intent articles`);
   assert.equal((block.match(/data-add=/g) || []).length, pilot ? blogShopProducts(slug).length : 0, `${slug}: one Add to cart per pilot product, none elsewhere`);
@@ -74,3 +90,17 @@ assert.equal((gardenArticle.match(/id="city-planting-guide"/g) || []).length, 1)
 assert.doesNotMatch(gardenArticle, /href="\/products\/|id="climate-zones"|id="grow-by-city"/);
 assert.match(gardenArticle, /This is not our farm or a Melbourne winter-growing trial/);
 assert.match(gardenArticle, /We don’t sell trees or seeds/);
+
+for (const [file, ids] of [
+  ['site/blog/index.html', ['curry-leaves', 'black-tea', 'moringa-soap', 'diwali-gift-box']],
+  ['site/blog/category/curry-leaves/index.html', ['curry-leaves']],
+  ['site/blog/category/tea/index.html', ['black-tea', 'diwali-gift-box']],
+  ['site/blog/category/soap-skin/index.html', ['moringa-soap']],
+  ['site/blog/category/moringa-guides/index.html', []],
+  ['site/blog/category/ways-to-use-it/index.html', []],
+]) {
+  const strip = fs.readFileSync(file, 'utf8').match(/<section class="blog-shop-strip"[\s\S]*?<\/section>/)?.[0] || '';
+  assert.deepEqual([...strip.matchAll(/data-add="[^"]*?&quot;id&quot;:&quot;([^&]+)&quot;/g)].map(m => m[1]), ids, `${file}: AU product cards`);
+  assert.doesNotMatch(strip, /moringa-powder|moringa-400g|combo-pack|gift-pack/, `${file}: no ingestible moringa`);
+}
+console.log('Blog buyer boxes passed: 20 curry, tea, soap and gift articles, blog index and categories; no moringa powder offered.');
