@@ -84,6 +84,15 @@ window.NT_BLOG_ARTICLES = [
     "image": "/assets/images/product_webp/dried-curry-leaves-texture.webp"
   },
   {
+    "slug": "curry-leaf-butter-recipe-dried-curry-leaves",
+    "title": "Curry Leaf Butter for Summer Barbecues",
+    "seoTitle": "Curry Leaf Butter Recipe with Dried Curry Leaves for Summer",
+    "description": "Make curry leaf butter with dried curry leaves, then melt it over corn, prawns, fish and barbecue bread. A summer recipe for Australian kitchens.",
+    "category": "Curry Leaves",
+    "href": "/blog/curry-leaf-butter-recipe-dried-curry-leaves",
+    "image": "/assets/images/product_webp/dried-curry-leaves-texture.webp"
+  },
+  {
     "slug": "curry-leaf-podi-recipe-dried-curry-leaves",
     "title": "Curry leaf podi with dried leaves",
     "description": "Make curry leaf podi from dried curry leaves: roasted dal, chilli and garlic ground into a powder for rice, idli and dosa. Keeps for weeks.",
