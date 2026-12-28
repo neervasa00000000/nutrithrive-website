@@ -2,7 +2,7 @@ import { PRODUCTS } from '../../storefront/js/data.js';
 import { deliveredCostDetails } from '../../storefront/delivered-cost.mjs';
 import { displayName } from '../../storefront/display-names.mjs';
 
-export const BLOG_SHOP_VERSION = '20261228-blog-layout';
+export const BLOG_SHOP_VERSION = '20261229-shared-ui';
 const escape = value => String(value).replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
 
 export function blogShopProducts(slug) {
@@ -127,7 +127,8 @@ export function applyBuyBoxes(html, slug) {
   html = html.replace(/<aside class="article-quick-product"[\s\S]*?<\/aside>\s*/, '').replace(/<p class="article-next-step">[\s\S]*?<\/p>\s*/, '');
   const articleStart = html.indexOf('<article');
   const articleEnd = html.indexOf('</article>');
-  let early = html.indexOf('<nav class="article-toc"', articleStart);
+  let early = html.indexOf('<details class="article-contents"', articleStart);
+  if (early < 0) early = html.indexOf('<nav class="article-toc"', articleStart);
   if (early < 0 || early > articleEnd) early = html.indexOf('<h2', articleStart);
   // Large hero images push the box below the first screen, so it sits above them.
   const hero = html.indexOf('<div class="article-hero"', articleStart);
@@ -146,7 +147,6 @@ export function applyBuyBoxes(html, slug) {
 
 export function applyBlogShop(html, slug) {
   if (!html.includes('class="wrap article-layout"') || !html.includes('</article>')) return html;
-  html = applyBuyBoxes(html, slug);
   html = html.replace(/<aside class="article-sidebar"[\s\S]*?<\/aside>/g, '');
   // Native disclosure keeps long contents lists available without delaying the answer.
   if (!html.includes('class="article-contents"')) {
@@ -162,6 +162,7 @@ export function applyBlogShop(html, slug) {
     related = `<nav class="article-related" aria-labelledby="related-${slug}"><p class="kicker">Continue with</p><h2 id="related-${slug}">Related reading</h2><ul><li><a href="/blog/gut-brain-connection-digestion-mood-mental-health-2026" data-funnel-event="article_context_link_click" data-article="${slug}">The gut-brain connection: digestion and mood</a></li></ul></nav>`;
   }
   html = html.replace(/\s*<nav class="article-related"[\s\S]*?<\/nav>/g, '');
+  html = applyBuyBoxes(html, slug);
   const block = `<!-- nt-blog-shop:start --><div class="blog-support-rail">${renderBlogShop(slug)}${related}</div><!-- nt-blog-shop:end -->`;
   if (html.includes('<!-- nt-blog-shop:start -->')) {
     html = html.replace(/<!-- nt-blog-shop:start -->[\s\S]*?<!-- nt-blog-shop:end -->/g, block);

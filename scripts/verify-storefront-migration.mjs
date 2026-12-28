@@ -101,8 +101,8 @@ const approvedSeoChanges = {
     description: "Moringa powder Coles and Aldi: none on 9 Nov 2026. Moringa powder Woolworths Everyday Market was $5.86-$18.75 per 100g. NutriThrive leaf powder is $11 for 100g, packed in Truganina.",
   },
   "blog/dried-curry-leaves-australia-guide.html": {
-    title: "Dried Curry Leaves at Coles, Woolworths & Aldi (2026)",
-    description: "Do Coles or Woolworths sell dried curry leaves? What we found on 9 Nov 2026, Indian grocer prices, and whole dried leaves posted anywhere in Australia.",
+    title: "Curry Leaves at Coles and Woolworths, and Dried Curry Leaves in Australia",
+    description: "Curry leaves at Coles and Woolworths, checked by date, plus how to buy whole dried curry leaves in Australia: pack size, colour, storage and delivered cost.",
   },
   "blog/darjeeling-black-tea-australia-guide.html": {
     title: "Darjeeling Tea at Woolworths, Coles & T2: 2026 Prices",
@@ -176,8 +176,8 @@ const approvedSeoChanges = {
     description: "Rosabella moringa Australia: $52 a bottle, about $217 per 100g, shipped from Ohio. NutriThrive leaf powder is $11 for 100g, packed in Truganina. Checked 9 Nov 2026.",
   },
   "blog/moringa-chemist-warehouse-vs-nutrithrive-quality-test-2025.html": {
-    title: "Moringa Powder Chemist Warehouse vs NutriThrive $11 - Price Per 100g Compared",
-    description: "Chemist Warehouse capsules $132/100g vs NutriThrive powder $11/100g with an NMI nutrition analysis. Checked 9 Nov 2026. Compare the leaf, then try a pouch.",
+    title: "Moringa Capsules and Powder at Chemist Warehouse: Price per 100g",
+    description: "Moringa capsules at Chemist Warehouse were $132 per 100g of leaf, against NutriThrive powder at $11 per 100g. Checked 9 Nov 2026. Capsules, tablets and powder compared.",
   },
   "blog/moringa-wellness-shot-recipe-winter-2026.html": {
     title: "Moringa Shot Recipe: A Small Drink You Mix at Home",

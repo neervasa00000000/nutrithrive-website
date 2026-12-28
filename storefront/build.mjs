@@ -33,14 +33,14 @@ const ROOT = path.resolve(__dirname, "..");
 const SITE = path.join(ROOT, "site");
 const OUT = __dirname;
 const ASSET_VERSION = "20261205-au-buying-path-2";
-const SITE_ASSET_VERSION = "20261228-blog-layout";
+const SITE_ASSET_VERSION = "20261229-shared-ui";
 const FONT_ASSET_VERSION = "20260831-7";
 const PAYMENT_ASSET_VERSION = "20261204-purchase-ack";
 const THANK_YOU_ASSET_VERSION = "20261204-purchase-ack";
 const SHOPPING_ASSET_VERSION = "20261228-free-ship-remaining";
-const HOME_ASSET_VERSION = "20261204-solid-structure";
-const CSS_ASSET_VERSION = "20261208-moringa-pack-choice";
-const CART_CSS_ASSET_VERSION = "20261023-engagement-1";
+const HOME_ASSET_VERSION = "20261229-shared-ui";
+const CSS_ASSET_VERSION = "20261229-shared-ui";
+const CART_CSS_ASSET_VERSION = "20261229-shared-ui";
 const LIVE_MODE = process.env.STOREFRONT_PRODUCTION === "1";
 const DESK_SEO = JSON.parse(fs.readFileSync(path.join(__dirname, "seo-desk-2026-10-15.json"), "utf8"));
 const BLOG_REFRESH = JSON.parse(fs.readFileSync(path.join(__dirname, "content/blog-refresh.json"), "utf8"));
@@ -4720,6 +4720,11 @@ function articleEndCta(slug) {
 }
 
 const FORCE_BLOG_SEO = {
+  "dried-curry-leaves-australia-guide": {
+    title: "Curry Leaves at Coles and Woolworths, and Dried Curry Leaves in Australia",
+    h1: "Curry Leaves at Coles and Woolworths, and Dried Curry Leaves in Australia",
+    description: "Curry leaves at Coles and Woolworths, checked by date, plus how to buy whole dried curry leaves in Australia: pack size, colour, storage and delivered cost.",
+  },
   "moringa-vs-curry-leaves-difference-australia": {
     title: "Moringa vs Curry Leaves: Different Plants, Different Jobs",
     description: "Different plants. Moringa (drumstick leaves, malunggay) is a leafy green cooked into dishes. Curry leaves (kadi patta) are a citrusy aromatic fried in oil for tadka.",
@@ -4730,9 +4735,9 @@ const FORCE_BLOG_SEO = {
     description: "Moringa powder for hair growth in Australia: food, not a hair-loss treatment. Evidence, nutrition limits and when to see your GP. Leaf powder $11/100g."
   },
   "moringa-chemist-warehouse-vs-nutrithrive-quality-test-2025": {
-    title: "Moringa Powder Chemist Warehouse vs NutriThrive $11 - Price Per 100g Compared",
-    h1: "Moringa Powder Chemist Warehouse vs NutriThrive (2026)",
-    description: "Chemist Warehouse capsules $132/100g vs NutriThrive powder $11/100g with an NMI nutrition analysis. Checked 9 Nov 2026. Compare the leaf, then try a pouch.",
+    title: "Moringa Capsules and Powder at Chemist Warehouse: Price per 100g",
+    h1: "Moringa Capsules and Powder at Chemist Warehouse: Price per 100g",
+    description: "Moringa capsules at Chemist Warehouse were $132 per 100g of leaf, against NutriThrive powder at $11 per 100g. Checked 9 Nov 2026. Capsules, tablets and powder compared.",
   },
   "how-long-does-moringa-powder-last-storage-shelf-life-2026": {
     title: "How Long Does Moringa Powder Last? Shelf Life, Expiry & Storage in Australia",
@@ -4777,6 +4782,7 @@ function articlePage(meta, prose, allArticles, liveSeo = null) {
   let displayH1 = forcedSeo?.h1 || liveSeo?.h1 || desk.h1 || seoOverride?.h1 || articleDisplayH1(meta, liveSeo, title);
   const seoBaseline = BLOG_SEO_BASELINE[meta.slug];
   const pageSeo = new Set([
+    "dried-curry-leaves-australia-guide",
     "moringa-chemist-warehouse-vs-nutrithrive-quality-test-2025",
     "diwali-hampers-australia",
     "moringa-brands-comparison-australia-2026",

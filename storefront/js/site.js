@@ -310,12 +310,24 @@ function bindHeader() {
   const menuBtn = document.querySelector("[data-menu]");
   const mobile = document.getElementById("nav-mobile");
   if (menuBtn && mobile) {
-    menuBtn.addEventListener("click", () => {
-      const open = mobile.hidden;
+    const setMenuOpen = (open) => {
       mobile.hidden = !open;
       menuBtn.setAttribute("aria-expanded", String(open));
       menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
       menuBtn.innerHTML = open ? icons.close : icons.menu;
+    };
+    menuBtn.addEventListener("click", () => setMenuOpen(mobile.hidden));
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && !mobile.hidden) {
+        setMenuOpen(false);
+        menuBtn.focus();
+      }
+    });
+    window.matchMedia("(max-width: 1100px)").addEventListener("change", () => {
+      if (!mobile.hidden) setMenuOpen(false);
+    });
+    document.querySelector("[data-search]")?.addEventListener("click", () => {
+      if (!mobile.hidden) setMenuOpen(false);
     });
   }
 
