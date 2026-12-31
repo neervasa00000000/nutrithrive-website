@@ -181,7 +181,7 @@ window.NT_BLOG_ARTICLES = [
   {
     "slug": "diwali-hampers-australia",
     "title": "Diwali hampers under $50, posted Australia-wide",
-    "description": "Small Diwali hampers and gift boxes posted Australia-wide from $20: what to put in one, what hampers cost, and order-by dates for Diwali on 8 November.",
+    "description": "Small Diwali hampers and gift boxes posted Australia-wide from $20: what to put in one, what hampers cost, and what to check before you pay.",
     "category": "Wellness",
     "href": "/blog/diwali-hampers-australia"
   },
