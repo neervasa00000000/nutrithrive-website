@@ -399,7 +399,7 @@ for (const rel of generatedHtml) {
     errors.push(`${rel}: stale $49.50 free-shipping threshold`);
   }
   if (/^blog\/[^/]+\.html$/.test(rel) && rel !== "blog/index.html" && /content="index,\s*follow"/i.test(html)) {
-    if (!html.includes("article-quick-product") && !html.includes("article-next-step") && !html.includes("blog-product-sidebar")) {
+    if (!html.includes("article-quick-product") && !html.includes("article-next-step") && !html.includes("blog-product-sidebar") && !html.includes('data-buy-box="early"')) {
       errors.push(`${rel}: missing early article-to-product path`);
     }
     if (moneyBlogSeo[path.basename(rel, ".html")]?.relatedGuides !== false && !html.includes("article-related")) errors.push(`${rel}: missing related article navigation`);
