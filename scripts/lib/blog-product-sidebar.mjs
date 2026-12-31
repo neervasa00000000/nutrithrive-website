@@ -16,7 +16,6 @@ export function blogShopProducts(slug) {
 }
 
 export const mobileBuyingGuides = new Set([
-  'curry-leaves-coles-woolworths-australia-2026',
   'dried-curry-leaves-australia-guide',
   'darjeeling-black-tea-australia-guide',
   'handmade-soap-australia-melt-and-pour-guide',
@@ -25,7 +24,6 @@ export const mobileBuyingGuides = new Set([
 // Pilot: Add to cart and one-pack postage on buyer-intent articles only.
 export const blogCardPilot = new Set([
   'dried-curry-leaves-australia-guide',
-  'curry-leaves-coles-woolworths-australia-2026',
   'darjeeling-tea-vs-english-breakfast-comparison-2026',
   'darjeeling-black-tea-australia-guide',
 ]);
@@ -38,6 +36,7 @@ function pilotPostage(p) {
 }
 
 export function renderBlogShop(slug) {
+  if (buyBoxArticles[slug]?.[1] === 'early-only') return '';
   const ids = blogShopProducts(slug);
   // A neutral shop link serves informational articles where no product is appropriate.
   // It never labels an unrelated soap/tea as a remedy for the article's topic.
@@ -71,7 +70,7 @@ export function renderBlogShop(slug) {
 // Australian buyer boxes on curry leaf, tea, soap and gift articles. "high" adds a mid-article box.
 // Ingestible moringa is never offered here, and health articles are not listed.
 export const buyBoxArticles = {
-  'curry-leaves-coles-woolworths-australia-2026': ['curry-leaves', 'high'],
+  'curry-leaves-coles-woolworths-australia-2026': ['curry-leaves', 'early-only'],
   'dried-curry-leaves-australia-guide': ['curry-leaves', 'high'],
   'darjeeling-black-tea-australia-guide': ['black-tea', 'high'],
   'diwali-hampers-australia': ['diwali-gift-box', 'high'],
@@ -139,7 +138,7 @@ export function applyBuyBoxes(html, slug) {
   let end = related > early && (faq < 0 || related > faq) ? related : author > early ? author : articleEnd;
   const tocClose = html.indexOf('</nav>', early);
   const mid = entry[1] === 'high' ? midArticleIndex(html, tocClose > 0 && tocClose < end ? tocClose : early, faq > early && faq < end ? faq : end) : -1;
-  const inserts = [[end, renderBuyBox(p, slug, 'end')], [mid, renderBuyBox(p, slug, 'mid')], [early, renderBuyBox(p, slug, 'early')]]
+  const inserts = [[entry[1] === 'early-only' ? -1 : end, renderBuyBox(p, slug, 'end')], [mid, renderBuyBox(p, slug, 'mid')], [early, renderBuyBox(p, slug, 'early')]]
     .filter(([i]) => i > 0).sort((a, b) => b[0] - a[0]);
   for (const [i, box] of inserts) html = `${html.slice(0, i)}${box}\n${html.slice(i)}`;
   return html;
