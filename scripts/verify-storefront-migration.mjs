@@ -101,8 +101,8 @@ const approvedSeoChanges = {
     description: "Moringa powder Coles and Aldi: none on 9 Nov 2026. Moringa powder Woolworths Everyday Market was $5.86-$18.75 per 100g. NutriThrive leaf powder is $11 for 100g, packed in Truganina.",
   },
   "blog/dried-curry-leaves-australia-guide.html": {
-    title: "Curry Leaves at Coles and Woolworths, and Dried Curry Leaves in Australia",
-    description: "Curry leaves at Coles and Woolworths, checked by date, plus how to buy whole dried curry leaves in Australia: pack size, colour, storage and delivered cost.",
+    title: "Curry Leaves at Coles, Woolworths and Aldi: Fresh or Dried?",
+    description: "Curry leaves at Coles, Woolworths and Aldi, checked 9 November 2026, plus how to buy whole dried curry leaves in Australia: pack size, colour, storage and delivered cost.",
   },
   "blog/darjeeling-black-tea-australia-guide.html": {
     title: "Darjeeling Tea at Woolworths, Coles & T2: 2026 Prices",
@@ -399,7 +399,7 @@ for (const rel of generatedHtml) {
     errors.push(`${rel}: stale $49.50 free-shipping threshold`);
   }
   if (/^blog\/[^/]+\.html$/.test(rel) && rel !== "blog/index.html" && /content="index,\s*follow"/i.test(html)) {
-    if (!html.includes("article-quick-product") && !html.includes("article-next-step") && !html.includes("blog-product-sidebar")) {
+    if (!html.includes("article-quick-product") && !html.includes("article-next-step") && !html.includes("blog-product-sidebar") && !html.includes('data-buy-box="early"')) {
       errors.push(`${rel}: missing early article-to-product path`);
     }
     if (moneyBlogSeo[path.basename(rel, ".html")]?.relatedGuides !== false && !html.includes("article-related")) errors.push(`${rel}: missing related article navigation`);
