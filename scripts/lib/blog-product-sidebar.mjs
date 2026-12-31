@@ -16,7 +16,6 @@ export function blogShopProducts(slug) {
 }
 
 export const mobileBuyingGuides = new Set([
-  'curry-leaves-coles-woolworths-australia-2026',
   'dried-curry-leaves-australia-guide',
   'darjeeling-black-tea-australia-guide',
   'handmade-soap-australia-melt-and-pour-guide',
@@ -71,7 +70,6 @@ export function renderBlogShop(slug) {
 // Australian buyer boxes on curry leaf, tea, soap and gift articles. "high" adds a mid-article box.
 // Ingestible moringa is never offered here, and health articles are not listed.
 export const buyBoxArticles = {
-  'curry-leaves-coles-woolworths-australia-2026': ['curry-leaves', 'high'],
   'dried-curry-leaves-australia-guide': ['curry-leaves', 'high'],
   'darjeeling-black-tea-australia-guide': ['black-tea', 'high'],
   'diwali-hampers-australia': ['diwali-gift-box', 'high'],
@@ -163,7 +161,7 @@ export function applyBlogShop(html, slug) {
   }
   html = html.replace(/\s*<nav class="article-related"[\s\S]*?<\/nav>/g, '');
   html = applyBuyBoxes(html, slug);
-  const block = `<!-- nt-blog-shop:start --><div class="blog-support-rail">${renderBlogShop(slug)}${related}</div><!-- nt-blog-shop:end -->`;
+  const block = `<!-- nt-blog-shop:start --><div class="blog-support-rail"${slug === "curry-leaves-coles-woolworths-australia-2026" ? ' style="align-self:end;position:static"' : ""}>${renderBlogShop(slug)}${related}</div><!-- nt-blog-shop:end -->`;
   if (html.includes('<!-- nt-blog-shop:start -->')) {
     html = html.replace(/<!-- nt-blog-shop:start -->[\s\S]*?<!-- nt-blog-shop:end -->/g, block);
   } else {
