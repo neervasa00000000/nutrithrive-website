@@ -71,8 +71,8 @@ export function renderBlogShop(slug) {
 // Australian buyer boxes on curry leaf, tea, soap and gift articles. "high" adds a mid-article box.
 // Ingestible moringa is never offered here, and health articles are not listed.
 export const buyBoxArticles = {
-  'curry-leaves-coles-woolworths-australia-2026': ['curry-leaves', 'high'],
-  'dried-curry-leaves-australia-guide': ['curry-leaves', 'high'],
+  'curry-leaves-coles-woolworths-australia-2026': ['curry-leaves', 'early-only'],
+  'dried-curry-leaves-australia-guide': ['curry-leaves', 'early-only'],
   'darjeeling-black-tea-australia-guide': ['black-tea', 'high'],
   'diwali-hampers-australia': ['diwali-gift-box', 'high'],
   'gifts-for-tea-lovers-australia': ['black-tea', 'high'],
@@ -139,7 +139,8 @@ export function applyBuyBoxes(html, slug) {
   let end = related > early && (faq < 0 || related > faq) ? related : author > early ? author : articleEnd;
   const tocClose = html.indexOf('</nav>', early);
   const mid = entry[1] === 'high' ? midArticleIndex(html, tocClose > 0 && tocClose < end ? tocClose : early, faq > early && faq < end ? faq : end) : -1;
-  const inserts = [[end, renderBuyBox(p, slug, 'end')], [mid, renderBuyBox(p, slug, 'mid')], [early, renderBuyBox(p, slug, 'early')]]
+  const endIndex = entry[1] === 'early-only' ? -1 : end;
+  const inserts = [[endIndex, renderBuyBox(p, slug, 'end')], [mid, renderBuyBox(p, slug, 'mid')], [early, renderBuyBox(p, slug, 'early')]]
     .filter(([i]) => i > 0).sort((a, b) => b[0] - a[0]);
   for (const [i, box] of inserts) html = `${html.slice(0, i)}${box}\n${html.slice(i)}`;
   return html;
