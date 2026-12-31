@@ -4721,9 +4721,9 @@ function articleEndCta(slug) {
 
 const FORCE_BLOG_SEO = {
   "dried-curry-leaves-australia-guide": {
-    title: "Curry Leaves at Coles and Woolworths, and Dried Curry Leaves in Australia",
-    h1: "Curry Leaves at Coles and Woolworths, and Dried Curry Leaves in Australia",
-    description: "Curry leaves at Coles and Woolworths, checked by date, plus how to buy whole dried curry leaves in Australia: pack size, colour, storage and delivered cost.",
+    title: "Curry Leaves at Coles, Woolworths and Aldi: Fresh or Dried?",
+    h1: "Curry Leaves at Coles, Woolworths and Aldi: Fresh or Dried?",
+    description: "Curry leaves at Coles, Woolworths and Aldi, checked 9 November 2026, plus how to buy whole dried curry leaves in Australia: pack size, colour, storage and delivered cost.",
   },
   "moringa-vs-curry-leaves-difference-australia": {
     title: "Moringa vs Curry Leaves: Different Plants, Different Jobs",

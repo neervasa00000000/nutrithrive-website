@@ -20,7 +20,7 @@ for (const file of fs.readdirSync('site/blog').filter(f => f.endsWith('.html')))
   assert.equal(applyBlogShop(html, slug), html, `${slug}: sidebar must survive repeated builds without accumulating markup`);
   const buyBox = buyBoxArticles[slug];
   const boxes = [...html.matchAll(/<aside class="article-buy-box" data-buy-box="(early|mid|end)"[\s\S]*?<\/aside>/g)];
-  assert.deepEqual(boxes.map(m => m[1]), buyBox ? (buyBox[1] === 'high' ? ['early', 'mid', 'end'] : ['early', 'end']) : [], `${slug}: buy boxes in reading order`);
+  assert.deepEqual(boxes.map(m => m[1]), buyBox?.[1] === 'early-only' ? ['early'] : buyBox ? (buyBox[1] === 'high' ? ['early', 'mid', 'end'] : ['early', 'end']) : [], `${slug}: buy boxes in reading order`);
   for (const [box] of boxes) {
     const p = PRODUCTS.find(p => p.id === buyBox[0]);
     assert.ok(box.includes(`href="${p.href}"`) && box.includes(`$${p.price.toFixed(2)}`), `${slug}: buy box product and price`);
@@ -33,6 +33,12 @@ for (const file of fs.readdirSync('site/blog').filter(f => f.endsWith('.html')))
     const article = html.slice(html.indexOf('<article'), html.indexOf('</article>'));
     assert.ok(article.indexOf('data-buy-box="early"') < article.indexOf('class="article-toc"'), `${slug}: early box before contents`);
     if (article.includes('class="article-hero"')) assert.ok(article.indexOf('data-buy-box="early"') < article.indexOf('class="article-hero"'), `${slug}: early box above the hero image`);
+  }
+  if (buyBox?.[1] === 'early-only') {
+    assert.doesNotMatch(block, /class="blog-product-sidebar"|data-add=/);
+    assert.equal((html.match(/data-add=/g) || []).length, 1, `${slug}: one purchase card`);
+    count++;
+    continue;
   }
   const pilot = blogCardPilot.has(slug);
   assert.equal(block.includes('data-blog-card-pilot'), pilot, `${slug}: product card pilot is limited to the listed buyer-intent articles`);
