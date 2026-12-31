@@ -4770,6 +4770,22 @@ const FORCE_BLOG_SEO = {
   },
 };
 
+// Populate only with owner-supplied, published videos that have captions.
+const practicalGuideVideos = {
+  "dried-curry-leaves-quality-guide-how-to-use": null,
+  "how-to-brew-darjeeling-tea-perfectly-2026": null,
+  "handmade-soap-australia-melt-and-pour-guide": null,
+};
+
+function guideVideo(slug) {
+  const video = practicalGuideVideos[slug];
+  if (!video) return "";
+  if (!/^[A-Za-z0-9_-]{11}$/.test(video.youtubeId) || !video.title?.trim()) {
+    throw new Error(`Missing published video ID or accessible title for ${slug}`);
+  }
+  return `<iframe src="https://www.youtube-nocookie.com/embed/${video.youtubeId}" title="${esc(video.title)}" loading="lazy" width="640" height="360" style="width:100%;height:auto;aspect-ratio:16/9;border:0" allowfullscreen></iframe>`;
+}
+
 function articlePage(meta, prose, allArticles, liveSeo = null) {
   const moneyBlog = BLOG_REFRESH[meta.slug] || MONEY_BLOG_EDITS[meta.slug] || NEW_BLOGS[meta.slug];
   if (moneyBlog) allArticles = allArticles.filter(article => !NOINDEX_BLOG_SLUGS.has(article.slug) && !JOURNAL_REDIRECTS[article.slug] && !JOURNAL_EXTERNAL_REDIRECTS[article.slug] && !REDIRECTED_JOURNAL_SLUGS.has(article.slug));
@@ -4919,7 +4935,8 @@ function articlePage(meta, prose, allArticles, liveSeo = null) {
   const skipAnswerLift = meta.slug === "moringa-patches-australia-review-do-they-work" || meta.slug === "moringa-brands-comparison-australia-2026";
   let proseHtml = stripMidCtas(enhancedProse.html);
   let liftedAnswer = "";
-  if (firstScreen && !skipAnswerLift) {
+  const practicalGuide = Object.hasOwn(practicalGuideVideos, meta.slug);
+  if ((firstScreen || (practicalGuide && !moneyBlog)) && !skipAnswerLift) {
     const lifted = liftShortAnswer(proseHtml);
     proseHtml = lifted.html;
     liftedAnswer = lifted.box;
@@ -5031,10 +5048,10 @@ function articlePage(meta, prose, allArticles, liveSeo = null) {
           ${moneyBlog ? `<p class="meta-line">${moneyBlog.bylineHtml}</p>` : `<p class="meta-line">${esc(topic)}${seoBaseline ? ` · Last updated: <time datetime="${BLOG_SEO_UPDATED}">23 October 2026</time>` : `${dates.publishedIso ? ` · Published <time datetime="${dates.publishedIso}">${dates.publishedLabel}</time>` : ""}${dates.modifiedIso && dates.modifiedIso !== dates.publishedIso ? ` · Updated <time datetime="${dates.modifiedIso}">${dates.modifiedLabel}</time>` : ""}`} · By <a href="${r.about}#founder" rel="author">Neer Vasa, NutriThrive founder</a></p>`}
           <h1>${esc(displayH1)}</h1>${underH1}
           ${moneyBlog?.disclaimerHtml || ""}
-          ${moneyBlog ? moneyBlog.shortAnswerHtml : liftedAnswer}
+          ${moneyBlog ? moneyBlog.shortAnswerHtml : liftedAnswer}${guideVideo(meta.slug)}
           ${moneyBlog?.ctaHtml || ""}
           ${nextStep}
-          ${moneyBlog ? "" : `<p class="lede">${ledeHtml}</p>`}
+          ${moneyBlog || practicalGuide ? "" : `<p class="lede">${ledeHtml}</p>`}
           ${!moneyBlog && meta.slug === "moringa-vs-ashwagandha-comparison-2026" ? articleEndCta(meta.slug) : ""}
           ${(meta.slug === "moringa-patches-australia-review-do-they-work" || BLOG_REFRESH[meta.slug]) ? "" : `<div class="article-hero"><img src="${heroSrc}" alt="${esc(seoOverride?.heroAlt || title)}" width="${seoOverride?.heroWidth || 1200}" height="${seoOverride?.heroHeight || 675}" fetchpriority="high"></div>`}
           ${seoOverride?.heroCaptionHtml || ""}
