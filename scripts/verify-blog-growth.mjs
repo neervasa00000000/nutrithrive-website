@@ -20,7 +20,7 @@ for (const file of fs.readdirSync('site/blog').filter(f => f.endsWith('.html')))
   assert.equal(applyBlogShop(html, slug), html, `${slug}: sidebar must survive repeated builds without accumulating markup`);
   const buyBox = buyBoxArticles[slug];
   const boxes = [...html.matchAll(/<aside class="article-buy-box" data-buy-box="(early|mid|end)"[\s\S]*?<\/aside>/g)];
-  assert.deepEqual(boxes.map(m => m[1]), buyBox ? (buyBox[1] === 'high' ? ['early', 'mid', 'end'] : ['early', 'end']) : [], `${slug}: buy boxes in reading order`);
+  assert.deepEqual(boxes.map(m => m[1]), buyBox?.[1] === 'early-only' ? ['early'] : buyBox ? (buyBox[1] === 'high' ? ['early', 'mid', 'end'] : ['early', 'end']) : [], `${slug}: buy boxes in reading order`);
   for (const [box] of boxes) {
     const p = PRODUCTS.find(p => p.id === buyBox[0]);
     assert.ok(box.includes(`href="${p.href}"`) && box.includes(`$${p.price.toFixed(2)}`), `${slug}: buy box product and price`);
