@@ -30,6 +30,18 @@ export const blogCardPilot = new Set([
   'darjeeling-black-tea-australia-guide',
 ]);
 
+// Moringa buying blogs keep the neutral shop heading, but offer 100g powder.
+export const moringaBuyingShop = new Set([
+  'moringa-chemist-warehouse-vs-nutrithrive-quality-test-2025',
+  'how-to-choose-moringa-powder-australia-2026',
+  'moringa-brands-comparison-australia-2026',
+  'buy-moringa-powder-online-australia',
+  'where-to-buy-moringa-powder-australia-2026',
+  'moringa-capsules-vs-powder-which-is-better-2026',
+  'moringa-powder-100g-200g-400g-which-pack-size',
+  'why-premium-moringa-costs-11-not-25-value-vs-markup-2026',
+]);
+
 const cartPayload = p => escape(JSON.stringify({ id: p.id, name: p.name, price: p.price, image: p.image, href: p.href, variant: p.variant, weight: p.weight || 0 }));
 
 function pilotPostage(p) {
@@ -38,6 +50,19 @@ function pilotPostage(p) {
 }
 
 export function renderBlogShop(slug) {
+  if (moringaBuyingShop.has(slug)) {
+    const p = PRODUCTS.find(product => product.id === 'moringa-powder');
+    return `<aside class="blog-product-sidebar" aria-label="NutriThrive shop"><div class="blog-product-sidebar-inner">
+    <p class="kicker">From our shop</p>
+    <h2>Explore NutriThrive</h2>
+    <p class="blog-shop-context">Retailer information, separate from this article. These products are not treatments or pet products.</p>
+    <div class="blog-shop-product">
+      <a class="blog-shop-image" href="${escape(p.href)}" data-funnel-event="article_sidebar_product_click" data-article="${escape(slug)}" data-product="${escape(p.id)}" aria-label="View ${escape(p.name)}"><img src="${escape(p.image.replace(/\.webp$/, '-card-160.webp'))}" alt="${escape(`${p.name} ${p.variant}`)}" width="88" height="88" loading="lazy" decoding="async"></a>
+      <div><h3><a href="${escape(p.href)}" data-funnel-event="article_sidebar_product_click" data-article="${escape(slug)}" data-product="${escape(p.id)}">${escape(p.name)}</a></h3><p class="blog-shop-price">$${p.price.toFixed(2)} <span>· ${escape(p.variant)}</span></p><p class="blog-shop-postage" data-blog-card-postage>One-pack AU postage $11.12. Free on orders from $49.</p><button class="btn btn-primary blog-shop-add" type="button" data-add="${cartPayload(p)}" data-label="Add to cart">Add to cart</button><a class="blog-shop-link" href="${escape(p.href)}" data-funnel-event="article_sidebar_product_click" data-article="${escape(slug)}" data-product="${escape(p.id)}">View product →</a></div>
+    </div>
+    <a class="blog-shop-all" href="/products/">Browse all products →</a>
+  </div></aside>`.replace(/^[ \t]+$/gm, "");
+  }
   const ids = blogShopProducts(slug);
   // A neutral shop link serves informational articles where no product is appropriate.
   // It never labels an unrelated soap/tea as a remedy for the article's topic.
