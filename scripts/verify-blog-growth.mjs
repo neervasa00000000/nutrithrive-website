@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-import { applyBlogShop, blogCardPilot, blogShopProducts, buyBoxArticles, mobileBuyingGuides } from './lib/blog-product-sidebar.mjs';
+import { applyBlogShop, blogCardPilot, blogShopProducts, buyBoxArticles, mobileBuyingGuides, moringaBuyingShop } from './lib/blog-product-sidebar.mjs';
 import { PRODUCTS, auSoloShippingRate } from '../storefront/js/data.js';
 import { deliveredCostDetails } from '../storefront/delivered-cost.mjs';
 let count = 0;
@@ -35,9 +35,10 @@ for (const file of fs.readdirSync('site/blog').filter(f => f.endsWith('.html')))
     if (article.includes('class="article-hero"')) assert.ok(article.indexOf('data-buy-box="early"') < article.indexOf('class="article-hero"'), `${slug}: early box above the hero image`);
   }
   const pilot = blogCardPilot.has(slug);
+  const moringaShop = moringaBuyingShop.has(slug);
   assert.equal(block.includes('data-blog-card-pilot'), pilot, `${slug}: product card pilot is limited to the listed buyer-intent articles`);
-  assert.equal((block.match(/data-add=/g) || []).length, pilot ? blogShopProducts(slug).length : 0, `${slug}: one Add to cart per pilot product, none elsewhere`);
-  assert.ok(block.includes(pilot ? 'Free on orders from $49' : 'Free AU shipping from $49'), `${slug}: shipping disclosure`);
+  assert.equal((block.match(/data-add=/g) || []).length, moringaShop ? 1 : pilot ? blogShopProducts(slug).length : 0, `${slug}: one Add to cart per pilot product, none elsewhere`);
+  assert.ok(block.includes(pilot || moringaShop ? 'Free on orders from $49' : 'Free AU shipping from $49'), `${slug}: shipping disclosure`);
   if (pilot) {
     for (const id of blogShopProducts(slug)) {
       const p = PRODUCTS.find(p => p.id === id);
@@ -47,15 +48,26 @@ for (const file of fs.readdirSync('site/blog').filter(f => f.endsWith('.html')))
       assert.doesNotMatch(block, /moringa-powder|moringa-400g|moringa-200g|combo-pack|gift-pack/, `${slug}: no ingestible moringa in the pilot card`);
     }
   }
+  if (moringaShop) {
+    assert.ok(block.includes('From our shop') && block.includes('Explore NutriThrive'), `${slug}: keep the neutral shop heading`);
+    assert.ok(block.includes('Retailer information, separate from this article. These products are not treatments or pet products.'), `${slug}: keep the shop context line`);
+    assert.ok(block.includes('One-pack AU postage $11.12. Free on orders from $49.'), `${slug}: one-pack postage`);
+    const panel = block.match(/<aside class="blog-product-sidebar"[\s\S]*?<\/aside>/)?.[0] || '';
+    assert.doesNotMatch(panel, /data-product="moringa-soap"|\/products\/moringa-soap\/|\/products\/moringa-shots\/|\/products\/moringa-capsules\//, `${slug}: shop panel offers 100g powder only`);
+  }
   for (const [, src] of block.matchAll(/<img[^>]+src="([^"]+)"/g)) {
     assert.ok(src.startsWith('/assets/images/product_webp/'), `${slug}: approved product folder`);
     assert.ok(fs.existsSync(path.join('site', src)), `${slug}: sidebar image missing`);
   }
-  assert.doesNotMatch(block, /href="\/products\/(?:moringa-powder|combo-pack|gift-pack)\/|width="(?:600|900|1254)"/, `${slug}: no new moringa food offer or oversized image`);
-  for (const id of (blogShopProducts(slug).length ? blogShopProducts(slug) : ['moringa-soap'])) {
+  if (moringaShop) {
+    assert.doesNotMatch(block, /href="\/products\/(?:combo-pack|gift-pack)\/|width="(?:600|900|1254)"/, `${slug}: no oversized image`);
+  } else {
+    assert.doesNotMatch(block, /href="\/products\/(?:moringa-powder|combo-pack|gift-pack)\/|width="(?:600|900|1254)"/, `${slug}: no new moringa food offer or oversized image`);
+  }
+  for (const id of (moringaShop ? ['moringa-powder'] : blogShopProducts(slug).length ? blogShopProducts(slug) : ['moringa-soap'])) {
     const p = PRODUCTS.find(p => p.id === id);
     assert.ok(block.includes(`href="${p.href}"`));
-    assert.ok(block.includes(pilot ? `$${p.price.toFixed(2)} <span>` : `$${p.price.toFixed(2)} AUD`));
+    assert.ok(block.includes(pilot || moringaShop ? `$${p.price.toFixed(2)} <span>` : `$${p.price.toFixed(2)} AUD`));
   }
   count++;
 }
