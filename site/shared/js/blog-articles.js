@@ -167,7 +167,7 @@ window.NT_BLOG_ARTICLES = [
   {
     "slug": "diwali-gift-guide-curry-leaves-tea-australia",
     "title": "Diwali Gift Ideas Australia: Tea & Pantry Gifts",
-    "description": "Plan a small Diwali gift in Australia: choose useful tea and pantry items, check the recipient and arrange delivery. Past festival deadlines are not current promises.",
+    "description": "Plan a small Diwali gift in Australia: tea for a tea drinker, pantry items for someone who cooks, and the $20 Tea, Curry Leaves & Handmade Soap Gift Box posted Australia-wide.",
     "category": "Wellness",
     "href": "/blog/diwali-gift-guide-curry-leaves-tea-australia"
   },

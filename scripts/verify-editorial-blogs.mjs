@@ -10,7 +10,7 @@ for (const [slug, post] of Object.entries(config)) {
   const article = html.match(/<article\b[^>]*>([\s\S]*?)<\/article>/)?.[1] || '';
   assert.equal(plain(html.match(/<title>(.*?)<\/title>/s)?.[1] || ''), post.title, `${slug}: title`);
   assert.equal(plain(article.match(/<h1>(.*?)<\/h1>/s)?.[1] || ''), post.h1, `${slug}: H1`);
-  assert.equal(metaContent(html, 'description'), post.description, `${slug}: description`);
+  assert.equal(normalizeMetaText(metaContent(html, 'description') || ''), post.description, `${slug}: description`);
   assert.ok(post.description.length <= 200, `${slug}: oversized description`);
   assert.equal((article.match(/<h1\b/g) || []).length, 1, `${slug}: one H1`);
   assert.equal((article.match(/class="answer-box"/g) || []).length, 1, `${slug}: one answer`);
