@@ -4749,7 +4749,7 @@ const FORCE_BLOG_SEO = {
   },
   "moringa-brands-comparison-australia-2026": {
     title: "Best Moringa Powder Australia 2026 - Price Per 100g Compared",
-    description: "$11/100g vs $217/100g vs $132/100g. Best overall for value: NutriThrive. Price per 100g compared, checked 9 Nov 2026.",
+    description: "Compare moringa powder brands in Australia by price per 100g, checked 9 November 2026. NutriThrive moringa leaf powder is $11 for 100g, $22 for 200g and $40 for 400g.",
   },
   "moringa-capsules-vs-powder-which-is-better-2026": {
     description: "$40 for 60 capsules at 500mg is 30g of leaf, about $1.33/g. NutriThrive at $11/100g is $0.11/g. Compare capsules vs powder in Australia.",
