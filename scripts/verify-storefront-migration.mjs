@@ -238,6 +238,12 @@ const approvedSeoChanges = {
   "blog/moringa-with-vitamin-c-iron-absorption-guide-2026.html": {
     description: "How to pair moringa leaf powder with vitamin-C foods for plant iron absorption in Australian kitchens. Food guidance, then Shop moringa powder.",
   },
+  "blog/moringa-powder-iron-deficiency-australia-2026.html": {
+    description: "Moringa powder for iron deficiency in Australia? Leaf powder adds iron and vitamin C as food. $11 for 100g. Not a treatment. See your GP first.",
+  },
+  "blog/moringa-tablets-vs-powder-australia-2026.html": {
+    description: "Moringa tablets vs powder in Australia, compared on price per 100g. NutriThrive powder is $11 for 100g. See the maths before you buy.",
+  },
 };
 
 // Explicitly approved metadata changes for the seven-blog CTR cleanup.
