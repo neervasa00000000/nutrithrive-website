@@ -451,7 +451,7 @@ window.NT_BLOG_ARTICLES = [
     "slug": "moringa-powder-iron-deficiency-australia-2026",
     "title": "Moringa Powder for Iron Deficiency in Australia",
     "seoTitle": "Moringa Powder for Iron Deficiency Australia: Iron, Vitamin C & How to Use It",
-    "description": "Moringa powder for iron deficiency in Australia? Leaf powder adds iron and vitamin C as food. $11 for 100g. Not a treatment — see your GP first.",
+    "description": "Moringa powder for iron deficiency in Australia? Leaf powder adds iron and vitamin C as food. $11 for 100g. Not a treatment. See your GP first.",
     "category": "Moringa",
     "href": "/blog/moringa-powder-iron-deficiency-australia-2026",
     "image": "/assets/images/product_webp/moringa-powder-texture.webp"
@@ -497,7 +497,7 @@ window.NT_BLOG_ARTICLES = [
     "slug": "moringa-tablets-vs-powder-australia-2026",
     "title": "Moringa Tablets vs Powder Australia: Price Per 100g Compared",
     "seoTitle": "Moringa Tablets vs Powder Australia: Price Per 100g Compared",
-    "description": "Moringa tablets vs powder in Australia, compared on price per 100g. NutriThrive powder is $11 for 100g — see the maths before you buy.",
+    "description": "Moringa tablets vs powder in Australia, compared on price per 100g. NutriThrive powder is $11 for 100g. See the maths before you buy.",
     "category": "Moringa",
     "href": "/blog/moringa-tablets-vs-powder-australia-2026",
     "image": "/assets/images/product_webp/moringa-powder-texture.webp"
